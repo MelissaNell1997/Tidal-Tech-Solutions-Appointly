@@ -398,12 +398,12 @@ async function sendBookingEmail(appt, type){
   try {
     const { data } = await _supa.auth.getSession();
     const token = data.session ? data.session.access_token : SUPABASE_ANON;
-    const subjects = { booking:'Meeting confirmed', cancel:'Meeting cancelled', reschedule:'Meeting moved' };
+    const subjects = { booking:'Your meeting is confirmed', cancel:'Your meeting is cancelled', reschedule:'Your meeting has moved' };
     const res = await fetch(SEND_EMAIL_FN, {
       method:'POST',
       headers:{ 'Content-Type':'application/json', 'Authorization':`Bearer ${token}`, 'apikey':SUPABASE_ANON },
       // booking_id + type are used by the new secure function; to/subject/html keep the old one working.
-      body: JSON.stringify({ booking_id:appt.id, type, to:appt.email, subject:`${subjects[type]||subjects.booking} — ${BUSINESS.name}`, html:_buildEmailHTML(appt, type) }),
+      body: JSON.stringify({ booking_id:appt.id, type, to:appt.email, subject:`Tidal Tech Solutions – Appointly: ${subjects[type]||subjects.booking}`, html:_buildEmailHTML(appt, type) }),
     });
     if (!res.ok) { console.warn('[Email] failed:', await res.text()); return false; }
     return true;
