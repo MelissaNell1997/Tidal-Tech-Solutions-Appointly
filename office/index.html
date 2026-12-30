@@ -513,6 +513,10 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.005em
 .pp-sign b{display:block;font-size:14px;margin-bottom:4px}.pp-sl{border-bottom:1px solid #aaa;height:36px}
 .pp-sll{display:block;color:#888;font-size:11px;margin:3px 0 4px}
 @media(max-width:640px){.pp-sign{grid-template-columns:1fr;gap:24px}}
+
+.trash{flex:0 0 auto;margin-left:14px;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:12px;font-weight:700}
+.trash svg{width:18px;height:18px}.trash:hover{color:var(--bad,#e5484d);border-color:var(--bad,#e5484d)}
+.trash.armed{width:auto;padding:0 12px;background:var(--bad,#e5484d);border-color:var(--bad,#e5484d);color:#fff}
 </style>
 
 <div class="shell">
@@ -1093,7 +1097,7 @@ function agrPaper(a){
  </div><div class="pp-foot"><b>Thank you for choosing ${esc(P.name||"Tidal Tech Solutions")}</b><span>${PP_WEB} · ${PP_TAG}</span></div></div>`;
 }
 function agrRow(a){const[s,c]=AGS[a.status]||AGS.draft,t=agrTot(a);
- return `<div class="row" data-go="agreement" data-id="${a.id}"><div class="grow"><div class="t">Agreement ${agrNo(a)} · ${esc(cli(a.clientId).name)}</div><div class="m">${esc(agrName(a))} · starts ${fd(a.start)}</div></div><div style="text-align:right"><b>${R(t.monthly)}<small style="font-weight:500;color:var(--mute)"> /month</small></b><div><span class="pill ${c}">${s}</span></div></div></div>`}
+ return `<div class="row" data-go="agreement" data-id="${a.id}"><div class="grow"><div class="t">Agreement ${agrNo(a)} · ${esc(cli(a.clientId).name)}</div><div class="m">${esc(agrName(a))} · starts ${fd(a.start)}</div></div><div style="text-align:right"><b>${R(t.monthly)}<small style="font-weight:500;color:var(--mute)"> /month</small></b><div><span class="pill ${c}">${s}</span></div></div><button class="trash${route.del===a.id?" armed":""}" data-act="agrdel" data-id="${a.id}" aria-label="Delete agreement ${agrNo(a)}" title="Delete">${route.del===a.id?"Delete?":'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg>'}</button></div>`}
 function vAgreements(){
  const all=[...S.agreements].sort((a,b)=>b.no-a.no),act=all.filter(a=>a.status==="signed");
  return `<div class="top"><div><h1>Agreements</h1><p class="sub">${act.length} signed · ${R(act.reduce((t,a)=>t+agrTot(a).monthly,0))} a month in signed agreements</p></div><button class="btn" data-act="newagr">+ New agreement</button></div>
@@ -1454,7 +1458,7 @@ document.addEventListener("click",e=>{
   else if(k==="agrsigned"){const x=S.agreements.find(y=>y.id===id);x.status="signed";x.signed=today();render();toast("Marked as signed")}
   else if(k==="agrend"){S.agreements.find(y=>y.id===id).status="ended";render();toast("Marked as ended")}
   else if(k==="agrreopen"){const x=S.agreements.find(y=>y.id===id);x.status=x.sent?"sent":"draft";x.signed=null;render()}
-  else if(k==="agrdel"){if(route.del!==id){route.del=id;render();return}S.agreements=S.agreements.filter(y=>y.id!==id);route.del=null;go("agreements");toast("Agreement deleted")}
+  else if(k==="agrdel"){if(route.del!==id){route.del=id;render();clearTimeout(window._delT);window._delT=setTimeout(()=>{if(route.del===id){route.del=null;render()}},4000);return}S.agreements=S.agreements.filter(y=>y.id!==id);route.del=null;if(route.v==="agreement")go("agreements");else render();toast("Agreement deleted")}
   else if(k==="newquotefor")newQuote(id);
   else if(k==="qaccept"){S.quotes.find(x=>x.id===id).status="accepted";render();toast("Marked as accepted – create the invoice below")}
   else if(k==="qdecline"){S.quotes.find(x=>x.id===id).status="declined";render();toast("Marked as declined")}
