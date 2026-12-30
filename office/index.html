@@ -517,6 +517,13 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.005em
 .trash{flex:0 0 auto;margin-left:14px;width:38px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mute);cursor:pointer;font:inherit;font-size:12px;font-weight:700}
 .trash svg{width:18px;height:18px}.trash:hover{color:var(--bad,#e5484d);border-color:var(--bad,#e5484d)}
 .trash.armed{width:auto;padding:0 12px;background:var(--bad,#e5484d);border-color:var(--bad,#e5484d);color:#fff}
+
+.acc{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.acc .m{color:var(--mute);font-size:12.5px}.acc .m a{color:inherit}
+.acc.fz b{color:var(--bad,#e5484d)}
+.sw2{flex:0 0 auto;width:52px;height:30px;border-radius:999px;border:0;background:var(--bad,#e5484d);position:relative;cursor:pointer;transition:background .2s}
+.sw2 span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.sw2.on{background:#1d8a55}.sw2.on span{left:25px}
+.acc-k{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mute);padding-bottom:10px}.acc-k code{font-size:11.5px;background:var(--c-line);color:inherit;padding:3px 6px;border-radius:6px}
 </style>
 
 <div class="shell">
@@ -910,9 +917,40 @@ function vClient(){
   <div class="cli-sub">Company details <span>(optional)</span></div>
   <div class="grid g2" style="gap:12px">${fld("VAT number","vatNo")}${fld("Company registration number","regNo")}</div>
   <label class="f" style="margin:0">Client notes<textarea data-cf="notes"${dis}${ed?"":` placeholder="—"`}>${esc(c.notes)}</textarea></label></div>
-  <div class="grid" style="align-content:start">${meetingsCard(c)}<div class="card"><h2>Invoices</h2>${inv.map(invRow).join("")||`<p class="sub">None yet.</p>`}</div>
+  <div class="grid" style="align-content:start">${accessCard(c)}${meetingsCard(c)}<div class="card"><h2>Invoices</h2>${inv.map(invRow).join("")||`<p class="sub">None yet.</p>`}</div>
   <div class="card"><h2>Quotes</h2>${S.quotes.filter(q=>q.clientId===c.id).sort((a,b)=>b.no-a.no).map(quoteRow).join("")||`<p class="sub">None yet.</p>`}</div></div></div>`;
 }
+
+/* ================= App access: freeze / unfreeze a client's app ================= */
+let LIC=[];
+async function loadLic(){try{const r=await sb.from("tt_licences").select("*").order("created_at");LIC=r.error?[]:r.data||[]}catch(e){LIC=[]}}
+function accessCard(c){
+ const L=LIC.filter(x=>x.client_id===c.id);
+ const row=x=>{const fz=x.status==="frozen";return `<div class="acc ${fz?"fz":""}"><div class="grow"><b>${esc(x.app_name)}</b><div class="m">${x.app_url?`<a href="${esc(x.app_url)}" target="_blank" rel="noopener">${esc(x.app_url.replace(/^https?:\/\//,""))}</a> · `:""}${fz?`Frozen ${x.frozen_at?fd(x.frozen_at.slice(0,10)):""}`:"Active"}${x.checked_at?` · last opened ${fd(x.checked_at.slice(0,10))}`:""}</div></div>
+  <button class="sw2 ${fz?"":"on"}" data-act="${fz?"licon":"licoff"}" data-id="${x.id}" aria-label="${fz?"Switch the app back on":"Freeze the app"}"><span></span></button></div>
+  <div class="acc-k"><span>Setup code</span><code>${esc(x.app_key)}</code><button class="btn ghost sm" data-act="liccopy" data-id="${x.id}">Copy script</button></div>`};
+ return `<div class="card"><h2>App access</h2><p class="sub" style="margin:-6px 0 10px">Switch off to freeze the client's app until they pay. Switch on to give access back.</p>
+ ${L.map(row).join("")||`<p class="sub">No app connected yet.</p>`}
+ <div class="acts" style="margin-top:10px"><button class="btn ghost sm" data-act="licadd" data-id="${c.id}">+ Connect an app</button></div></div>`;
+}
+function licFreezeModal(id){const x=LIC.find(l=>l.id===id);if(!x)return;
+ modal(`<div class="mh"><h2 style="margin:0">Freeze ${esc(x.app_name)}?</h2><button class="btn del" data-act="close" aria-label="Close">✕</button></div>
+ <p class="sub" style="margin:0 0 12px">The client sees an <b>Account paused</b> screen and can't use the app until you switch it back on. Their data stays safe.</p>
+ <label class="f">Note the client will see (optional)<textarea id="licR" placeholder="e.g. January rental of R499 is outstanding.">${esc(x.reason||"")}</textarea></label>
+ <button class="btn wide" style="background:var(--bad,#e5484d);border-color:var(--bad,#e5484d);color:#fff" data-act="licfreeze" data-id="${x.id}">Freeze the app</button>`)}
+function licAddModal(cid){modal(`<div class="mh"><h2 style="margin:0">Connect an app</h2><button class="btn del" data-act="close" aria-label="Close">✕</button></div>
+ <label class="f">App name<input id="licN" placeholder="e.g. QS Auto Electrical – booking app"></label>
+ <label class="f">Web address<input id="licU" type="url" placeholder="https://…"></label>
+ <button class="btn wide" data-act="licsave" data-id="${cid}">Connect</button>`)}
+async function licSet(id,frozen,reason){
+ const x=LIC.find(l=>l.id===id);if(!x)return;
+ reason=frozen?(reason||"").trim():(x.reason||"");
+ const r=await sb.from("tt_licences").update({status:frozen?"frozen":"active",reason,frozen_at:frozen?new Date().toISOString():null}).eq("id",id).select().single();
+ if(r.error){toast("Couldn't change access: "+r.error.message);return}
+ Object.assign(x,r.data);render();toast(frozen?x.app_name+" is frozen. The client sees the 'Account paused' screen.":x.app_name+" is switched back on.");
+}
+const licScript=x=>`<script src="https://appointly.tidaltech.co.za/licence.js" data-key="${x.app_key}"></`+`script>`;
+
 function meetingsCard(c){
  const em=String(c.email||"").toLowerCase(),list=BOOKINGS.filter(b=>(c.appointlyUserId&&b.user_id===c.appointlyUserId)||(em&&String(b.email||"").toLowerCase()===em));
  const t=today(),up=list.filter(b=>b.date>=t&&b.status!=="cancelled").sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot)),past=list.filter(b=>!(b.date>=t&&b.status!=="cancelled"));
@@ -1462,6 +1500,13 @@ document.addEventListener("click",e=>{
   else if(k==="toinv")jobToInv(id);
   else if(k==="newquote")newQuote();
   else if(k==="newagr")newAgreement();
+  else if(k==="licoff")licFreezeModal(id);
+  else if(k==="licfreeze"){const r=$("#licR").value;close();licSet(id,true,r)}
+  else if(k==="licon")licSet(id,false);
+  else if(k==="liccopy"){const x=LIC.find(l=>l.id===id);if(x)navigator.clipboard.writeText(licScript(x)).then(()=>toast("Script copied – paste it into the app's index.html, just before </head>"),()=>toast("Copy this: "+licScript(x)))}
+  else if(k==="licadd")licAddModal(id);
+  else if(k==="licsave"){const n=$("#licN").value.trim(),u=$("#licU").value.trim();if(!n){toast("Give the app a name");return}close();
+   sb.from("tt_licences").insert({client_id:id,app_name:n,app_url:u}).select().single().then(r=>{if(r.error){toast("Couldn't connect: "+r.error.message);return}LIC.push(r.data);render();toast("App connected – copy its script into the app once")})}
   else if(k==="newagrfor")newAgreement(id);
   else if(k==="agrsigned"){const x=S.agreements.find(y=>y.id===id);x.status="signed";x.signed=today();render();toast("Marked as signed")}
   else if(k==="agrend"){S.agreements.find(y=>y.id===id).status="ended";render();toast("Marked as ended")}
@@ -1613,6 +1658,7 @@ async function uploadLogo(file){
 function toPng(src){return new Promise(r=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,600/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/png"))};im.onerror=()=>r(src);im.src=src})}
 
 async function load(){
+ await loadLic();
  const all=t=>sb.from(t).select("*");
  const res=await Promise.all([sb.from("profiles").select("*").eq("id",USER.id).maybeSingle(),all("clients").order("name"),all("job_cards"),all("invoices"),all("line_items").order("sort_order"),all("payments"),all("price_items").order("sort_order"),all("quotes"),all("agreements")]);
  const err=res.find(r=>r.error);if(err)throw err.error;
