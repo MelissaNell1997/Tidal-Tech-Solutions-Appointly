@@ -369,7 +369,7 @@ input[type=date]{color-scheme:dark}
 
 /* ── Office Buddy inside the admin portal ── */
 .ob-frame-wrap{margin:-8px -4px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f6f4f1}
-#ob-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;background:#f6f4f1}
+#ob-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;background:#0b0b0b}
 @media (max-width:760px){.ob-frame-wrap{margin:-8px -12px 0;border-radius:0;border-left:0;border-right:0}#ob-frame{height:calc(100vh - 190px)}}
 /* ── Client documents ── */
 .doc-card{display:flex;align-items:center;gap:14px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;cursor:pointer}
@@ -382,3 +382,42 @@ input[type=date]{color-scheme:dark}
 .doc-modal{max-width:820px;width:100%;padding:0;overflow:hidden}
 .doc-modal-bar{display:flex;gap:10px;justify-content:flex-end;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card)}
 #doc-view{background:#fff;max-height:75vh;overflow:auto}
+
+/* ═══ One platform: admin side menu (Appointly + Office Buddy) ═══ */
+.adm-side{display:none}
+body.is-admin .adm-side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:240px;z-index:160;background:linear-gradient(180deg,#141414,#0b0b0b);border-right:1px solid var(--line);padding:22px 14px 18px}
+body.is-admin .adm-side::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--sun)}
+.adm-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
+.adm-brand img{border-radius:50%;flex:0 0 auto}
+.adm-brand b{display:block;font-size:.98rem;line-height:1.2}.adm-brand small{display:block;color:var(--sun3);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.adm-nav{display:flex;flex-direction:column;gap:2px}
+.adm-item{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border:0;border-radius:10px;background:none;color:var(--soft);cursor:pointer;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-align:left;position:relative}
+.adm-item svg{width:20px;height:20px;flex:0 0 auto;opacity:.85}
+.adm-item:hover{background:rgba(255,255,255,.05);color:#fff}
+.adm-item.on{background:rgba(255,138,31,.12);color:#fff}
+.adm-item.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--sun)}
+.adm-item.on svg{color:var(--sun3);opacity:1}
+.adm-out{margin-top:auto;color:var(--muted)}
+body.is-admin #admin-nav{display:none!important}
+@media (min-width:761px){
+  body.is-admin #screen-app .topbar,body.is-admin #screen-app .site-footer{margin-left:240px}
+  body.is-admin #screen-app .app-body{margin-left:240px;max-width:none;width:auto;padding-left:32px;padding-right:32px}
+  body.is-admin #screen-app .topbar .brand{visibility:hidden}
+}
+.stat-box.click{cursor:pointer}.stat-box.click:hover{border-color:var(--line2)}
+.money-row .sv{font-size:1.35rem}
+/* Office Buddy fills the page, no frame */
+body.ob-on #screen-app .app-body{padding:0!important}
+body.ob-on #screen-app .site-footer{display:none}
+body.ob-on .ob-frame-wrap{margin:0!important;border:0!important;border-radius:0!important}
+body.ob-on #ob-frame{height:calc(100vh - 66px)!important;min-height:0!important}
+/* mobile */
+@media (max-width:760px){
+  body.is-admin #bottom-nav-admin{grid-template-columns:repeat(5,1fr)}
+  #bottom-nav-admin button{display:flex;flex-direction:column;align-items:center;gap:3px}
+  #bottom-nav-admin svg{width:22px;height:22px}
+  #bottom-nav-admin button.on{color:var(--sun3)}
+  body.ob-on #ob-frame{height:calc(100vh - 60px - 72px)!important}
+}
+.adm-more{max-width:420px;padding:10px}
+.adm-more .adm-item{padding:15px 16px}

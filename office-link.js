@@ -20,7 +20,9 @@ function _obSend(msg){
   else _obQueue.push(msg);
 }
 window.addEventListener('message', e => {
-  if (e.origin !== location.origin || !e.data || e.data.ob !== 'loaded') return;
+  if (e.origin !== location.origin || !e.data) return;
+  if (e.data.ob === 'route') { if (document.body.classList.contains('ob-on')) admMark(OB_SIDE[e.data.v] || null); return; }
+  if (e.data.ob !== 'loaded') return;
   _obLoaded = true;
   const q = _obQueue.splice(0); q.forEach(m => _obFrame().contentWindow.postMessage(m, location.origin));
 });
@@ -37,6 +39,47 @@ function obFromBooking(id, kind){
 function obOpenClient(c){
   showTab('admin-office');
   _obSend({ ob:'client', user_id:c.user_id || null, email:c.email || '', name:c.name || '', phone:c.phone || '', company:c.company || '' });
+}
+
+/* ───────── One admin menu for Appointly + Office Buddy ───────── */
+const OB_SIDE = { dash:'dashboard', quotes:'quotes', quote:'quotes', invoices:'invoices', invoice:'invoices', clients:'clients', client:'clients', payments:'payments', sales:'sales', profile:'profile' };
+let _obView = 'dash';
+function admMark(key){
+  document.querySelectorAll('[data-side]').forEach(b => b.classList.toggle('on', b.dataset.side === key));
+  const more = ['clients','payments','sales','profile'].includes(key);
+  document.querySelectorAll('#bottom-nav-admin [data-side="more"]').forEach(b => b.classList.toggle('on', more));
+}
+function admGo(key){
+  if (key === 'dashboard') { showTab('admin-home'); admMark('dashboard'); return; }
+  if (key === 'bookings')  { showTab('admin-schedule'); admMark('bookings'); return; }
+  showTab('admin-office'); admMark(key);
+  _obView = key; _obSend({ ob:'go', v:key });
+}
+
+/* Money summary on the Dashboard (from Office Buddy) */
+async function renderAdminMoney(){
+  const el = id => document.getElementById(id); if (!el('adm-m-out')) return;
+  try {
+    const [i, l, p, q] = await Promise.all([
+      _supa.from('ob_invoices').select('id,invoice_date,vat_enabled,vat_rate'),
+      _supa.from('ob_line_items').select('invoice_id,quote_id,qty,unit_price'),
+      _supa.from('ob_payments').select('invoice_id,amount,payment_date'),
+      _supa.from('ob_quotes').select('id,status'),
+    ]);
+    if ([i, l, p, q].some(r => r.error)) return;
+    const month = todayStr().slice(0, 7), lines = l.data || [], pays = p.data || [];
+    let out = 0, billed = 0;
+    (i.data || []).forEach(inv => {
+      const sub = lines.filter(x => x.invoice_id === inv.id).reduce((t, x) => t + (+x.qty || 0) * (+x.unit_price || 0), 0);
+      const tot = sub + (inv.vat_enabled ? Math.round(sub * (+inv.vat_rate || 15)) / 100 : 0);
+      const paid = pays.filter(x => x.invoice_id === inv.id).reduce((t, x) => t + (+x.amount || 0), 0);
+      out += Math.max(tot - paid, 0); if (String(inv.invoice_date).slice(0, 7) === month) billed += tot;
+    });
+    el('adm-m-out').textContent = money(out);
+    el('adm-m-billed').textContent = money(billed);
+    el('adm-m-paid').textContent = money(pays.filter(x => String(x.payment_date).slice(0, 7) === month).reduce((t, x) => t + (+x.amount || 0), 0));
+    el('adm-m-quotes').textContent = (q.data || []).filter(x => x.status === 'sent' || x.status === 'draft').length;
+  } catch (e) { console.warn('money summary', e); }
 }
 
 /* ───────── Client: Documents tab ───────── */

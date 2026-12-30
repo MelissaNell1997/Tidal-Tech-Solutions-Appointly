@@ -155,12 +155,14 @@ function showTab(id){
   const panel=document.getElementById('tab-'+id); if(!panel) return;
   panel.classList.add('active');
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
+  document.body.classList.toggle('ob-on', id==='admin-office');
+  if (typeof admMark==='function' && id!=='admin-office') admMark({ 'admin-home':'dashboard','admin-schedule':'bookings','admin-bookings':'bookings','admin-clients':'clients' }[id]);
   window.scrollTo({top:0,behavior:'smooth'});
   if (id==='dashboard') renderDashboard();
   if (id==='book'){ refreshTaken().then(()=>{ renderDepartments(); renderCalendar(); renderSlots(); }); renderDepartments(); renderCalendar(); renderSlots(); }
   if (id==='my-appts') renderMyAppointments();
   if (id==='profile') prefillClientForms();
-  if (id==='admin-home') renderAdminHome();
+  if (id==='admin-home'){ renderAdminHome(); if (typeof renderAdminMoney==='function') renderAdminMoney(); }
   if (id==='admin-schedule'){ if(!document.getElementById('adm-date-picker').value) setAdminDateToday(); else renderAdminScheduleForDate(); }
   if (id==='admin-bookings') renderAdminBookings();
   if (id==='admin-clients') renderAdminClients();
@@ -195,6 +197,7 @@ function enterClientApp(){
   S.userType='client';
   document.getElementById('client-nav').classList.remove('hidden');
   document.getElementById('admin-nav').classList.add('hidden');
+  document.body.classList.remove('is-admin','ob-on');
   document.getElementById('bottom-nav-client').classList.remove('hidden');
   document.getElementById('bottom-nav-admin').classList.add('hidden');
   document.getElementById('role-pill').classList.add('hidden');
@@ -206,6 +209,7 @@ function enterClientApp(){
 }
 function enterAdminApp(){
   S.userType='admin';
+  document.body.classList.add('is-admin');
   document.getElementById('client-nav').classList.add('hidden');
   document.getElementById('admin-nav').classList.remove('hidden');
   document.getElementById('bottom-nav-client').classList.add('hidden');

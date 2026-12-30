@@ -45,7 +45,13 @@ textarea{min-height:110px;resize:vertical}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<style>#aSw,#aAltT{display:none!important}</style>
+<style>#aSw,#aAltT{display:none!important}
+/* Inside the Appointly admin portal: Appointly's menu is the only menu */
+html.embed .side,html.embed .mhead,html.embed .bnav,html.embed .drawer,html.embed .appfoot{display:none!important}
+html.embed .shell{grid-template-columns:minmax(0,1fr)!important}
+html.embed main{padding-bottom:28px!important}
+</style>
+<script>if(window.top!==window.self)document.documentElement.classList.add("embed")</script>
 </head>
 <body>
 <style>
@@ -1041,6 +1047,7 @@ function render(){BRAND();if(!__codesDone&&S.clients.length){__codesDone=true;if
  navs();
  const v={sales:vSales,dash:vDash,quotes:vQuotes,quote:vQuote,jobs:vJobs,job:vJob,invoices:vInvoices,invoice:vInvoice,clients:vClients,client:vClient,payments:vPayments,profile:vProfile}[route.v]||vDash;
  $("#view").innerHTML=v();
+ try{if(window.top!==window.self)parent.postMessage({ob:"route",v:route.v},location.origin)}catch(e){}
  h?.snapshot(()=>({S,route}));
 }
 
