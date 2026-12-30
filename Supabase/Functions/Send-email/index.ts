@@ -86,6 +86,31 @@ function buildICS(b: Booking, type: string) {
   return { ics: lines.join('\r\n'), method }
 }
 
+function emailShell(title: string, inner: string) {
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>${title}</title></head>
+<body style="margin:0;padding:0;background-color:#111111;font-family:'Georgia',serif;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#111111;"><tr><td align="center" style="padding:40px 16px;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#000000;border-radius:20px;border:1px solid rgba(255,165,0,0.35);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);">
+<tr><td style="height:5px;background-color:#f5a623;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8);"></td></tr>
+<tr><td align="center" style="padding:44px 40px 28px;background:#000000;">
+<a href="https://tidaltech.co.za/"><img src="https://tidaltech.co.za/email/tidaltech-emblem.png?v=3" width="96" height="96" alt="Tidal Tech Solutions" style="display:block;border:0;border-radius:48px;margin:0 auto"></a>
+<div style="padding-top:16px;font-family:Georgia,serif;font-size:24px;font-weight:900;color:#ffffff;letter-spacing:3px;text-transform:uppercase;line-height:1.2;">TIDAL TECH SOLUTIONS</div>
+<div style="font-family:Arial,sans-serif;font-size:9px;color:#f5c842;letter-spacing:5px;text-transform:uppercase;margin-top:7px;">CREATING WAVES OF INNOVATION</div>
+</td></tr>
+<tr><td style="padding:0 40px;"><div style="height:1px;background:linear-gradient(90deg,transparent,#f5a623,transparent);"></div></td></tr>
+${inner}
+<tr><td style="padding:28px 40px 0;background:#000000;"><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(245,166,35,0.35),transparent);"></div></td></tr>
+<tr><td align="center" style="padding:24px 40px 40px;background:#000000;">
+<p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.32);line-height:1.7;">&#128205; Durban, KwaZulu-Natal &nbsp;&middot;&nbsp; &#128222; +27 81 518 9577</p>
+<p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.22);line-height:1.7;">Mon&ndash;Fri &nbsp;&middot;&nbsp; 08:30 am &ndash; 05:00 pm</p>
+<p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,0.18);">&copy; 2026 Tidal Tech Solutions &middot; Powered by Appointly</p>
+</td></tr>
+<tr><td style="height:5px;background-color:#00c9b1;background:linear-gradient(90deg,#00b4d8,#00c9b1,#f5c842,#f5a623,#e85d04);"></td></tr>
+</table></td></tr></table>
+</body></html>`
+}
+
 function buildEmail(b: Booking, type: string) {
   const first = esc((b.name || '').split(' ')[0] || 'there')
   const when = `${esc(fmtDate(b.date))} at ${esc(String(b.slot).slice(0, 5))}`
@@ -99,19 +124,7 @@ function buildEmail(b: Booking, type: string) {
   const calNote = type === 'cancel'
     ? `<p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:14px;color:rgba(255,255,255,0.6);line-height:1.7;">If you added it to your calendar, open the attached file to remove it.</p>`
     : `<table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:18px;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.1);"><tr><td style="padding:16px 20px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;">&#128197; &nbsp;<strong style="color:#f5c842;">Add it to your phone calendar:</strong> tap the attached <strong style="color:#ffffff;">invite.ics</strong> (or "Add to calendar" in Gmail). You'll get a reminder <strong style="color:#ffffff;">1 hour before</strong>.</td></tr></table>`
-  const html = `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>${heading}</title></head>
-<body style="margin:0;padding:0;background-color:#111111;font-family:'Georgia',serif;">
-<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#111111;"><tr><td align="center" style="padding:40px 16px;">
-<table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#000000;border-radius:20px;border:1px solid rgba(255,165,0,0.35);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);">
-<tr><td style="height:5px;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8);"></td></tr>
-<tr><td align="center" style="padding:44px 40px 28px;background:#000000;">
-<a href="https://tidaltech.co.za/"><img src="https://tidaltech.co.za/email/tidaltech-emblem.png?v=3" width="96" height="96" alt="Tidal Tech Solutions" style="display:block;border:0;border-radius:48px;margin:0 auto"></a>
-<div style="padding-top:16px;font-family:Georgia,serif;font-size:24px;font-weight:900;color:#ffffff;letter-spacing:3px;text-transform:uppercase;line-height:1.2;">TIDAL TECH SOLUTIONS</div>
-<div style="font-family:Arial,sans-serif;font-size:9px;color:#f5c842;letter-spacing:5px;text-transform:uppercase;margin-top:7px;">CREATING WAVES OF INNOVATION</div>
-</td></tr>
-<tr><td style="padding:0 40px;"><div style="height:1px;background:linear-gradient(90deg,transparent,#f5a623,transparent);"></div></td></tr>
-<tr><td style="padding:36px 40px 20px;background:#000000;">
+  const html = emailShell(heading, `<tr><td style="padding:36px 40px 20px;background:#000000;">
 <div style="display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:50px;border:1px solid ${colour};font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${colour};">${status}</div>
 <h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">${heading}</h1>
 <p style="margin:0 0 22px;font-family:Arial,sans-serif;font-size:15px;color:rgba(255,255,255,0.72);line-height:1.75;">Hi ${first},<br>${line}</p>
@@ -120,22 +133,38 @@ ${row('With', esc(b.department_name))}${row('Day', esc(fmtDate(b.date)))}${row('
 </table></td></tr></table>
 ${calNote}
 <table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" style="padding:30px 0 6px;">
-<a href="${PORTAL}" style="display:inline-block;background:linear-gradient(135deg,#e85d04,#f5a623,#f5c842);color:#000000;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;padding:16px 44px;border-radius:50px;letter-spacing:0.5px;box-shadow:0 4px 24px rgba(245,166,35,0.5);">${type !== 'cancel' ? '&#128197; &nbsp; Manage My Booking' : '&#128197; &nbsp; Book a New Time'}</a>
+<a href="${PORTAL}" style="display:inline-block;background-color:#f5a623;background:linear-gradient(135deg,#e85d04,#f5a623,#f5c842);color:#000000;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;padding:16px 44px;border-radius:50px;letter-spacing:0.5px;box-shadow:0 4px 24px rgba(245,166,35,0.5);">${type !== 'cancel' ? '&#128197; &nbsp; Manage My Booking' : '&#128197; &nbsp; Book a New Time'}</a>
 ${type !== 'cancel' ? `<p style="margin:16px 0 0;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.42);line-height:1.7;">Need to move or cancel? Use the button above or call/WhatsApp ${PHONE}.</p>` : ''}
 </td></tr></table>
 <p style="margin:22px 0 0;font-family:Arial,sans-serif;font-size:14px;color:rgba(255,255,255,0.72);line-height:1.7;">Kind regards,<br><strong style="color:#f5c842;">Tidal Tech Solutions &ndash; Appointly</strong></p>
-</td></tr>
-<tr><td style="padding:28px 40px 0;background:#000000;"><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(245,166,35,0.35),transparent);"></div></td></tr>
-<tr><td align="center" style="padding:24px 40px 40px;background:#000000;">
-<p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.32);line-height:1.7;">&#128205; Durban, KwaZulu-Natal &nbsp;&middot;&nbsp; &#128222; +27 81 518 9577</p>
-<p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.22);line-height:1.7;">Mon&ndash;Fri &nbsp;&middot;&nbsp; 08:30 am &ndash; 05:00 pm</p>
-<p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,0.18);">&copy; 2026 Tidal Tech Solutions &middot; Powered by Appointly</p>
-</td></tr>
-<tr><td style="height:5px;background:linear-gradient(90deg,#00b4d8,#00c9b1,#f5c842,#f5a623,#e85d04);"></td></tr>
-</table></td></tr></table>
-</body></html>`
+</td></tr>`)
   const subject = `Tidal Tech Solutions – Appointly: ${heading} — ${fmtDate(b.date)} at ${String(b.slot).slice(0, 5)}`
   return { subject, html }
+}
+
+// ── The business's own alert for a new online booking or a cancellation ──
+function buildAdminEmail(b: Booking, type: string) {
+  const isNew = type === 'booking'
+  const colour = isNew ? '#00c9b1' : '#ef4444'
+  const status = isNew ? 'New booking' : 'Cancelled'
+  const digits = String(b.phone || '').replace(/[^0-9]/g, '')
+  const wa = digits.startsWith('0') ? '27' + digits.slice(1) : digits
+  const lk = 'color:#00c9b1;text-decoration:none;'
+  const row = (k: string, v: string) => v ? `<tr><td style="padding:7px 16px 7px 0;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.42);width:80px;vertical-align:top;">${k}</td><td style="padding:7px 0;font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;word-break:break-word;">${v}</td></tr>` : ''
+  const phone = b.phone ? `${esc(b.phone)}<br><a href="tel:${esc(b.phone)}" style="${lk}font-size:13px;">Call</a>${wa ? ` &nbsp;&middot;&nbsp; <a href="https://wa.me/${wa}" style="${lk}font-size:13px;">WhatsApp</a>` : ''}` : ''
+  const inner = `<tr><td style="padding:36px 40px 20px;background:#000000;">
+<div style="display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:50px;border:1px solid ${colour};font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${colour};">${status}</div>
+<h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">${esc(b.name || 'A client')}</h1>
+<p style="margin:0 0 22px;font-family:Arial,sans-serif;font-size:15px;color:rgba(255,255,255,0.72);line-height:1.75;">${isNew ? 'just booked a meeting online.' : 'cancelled their meeting.'}</p>
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.1);"><tr><td style="padding:12px 20px;"><table cellpadding="0" cellspacing="0" border="0" width="100%">
+${row('Day', esc(fmtDate(b.date)))}${row('Time', esc(String(b.slot).slice(0, 5)) + ' (' + MINUTES + ' min)')}${row('With', esc(b.department_name))}${row('Phone', phone)}${row('Email', b.email ? `<a href="mailto:${esc(b.email)}" style="${lk}">${esc(b.email)}</a>` : '')}${row('Company', esc(b.company))}${row('About', esc(b.reason))}
+</table></td></tr></table>
+<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" style="padding:30px 0 6px;">
+<a href="${PORTAL}" style="display:inline-block;background-color:#f5a623;background:linear-gradient(135deg,#e85d04,#f5a623,#f5c842);color:#000000;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;padding:16px 44px;border-radius:50px;letter-spacing:0.5px;box-shadow:0 4px 24px rgba(245,166,35,0.5);">&#128197; &nbsp; Open Appointly</a>
+</td></tr></table>
+</td></tr>`
+  const subject = `${isNew ? 'New booking' : 'Cancelled'}: ${b.name} · ${fmtDate(b.date)} ${String(b.slot).slice(0, 5)}`
+  return { subject, html: emailShell(subject, inner) }
 }
 
 // ── Sending: Gmail (free) first, Resend as a fallback ──
@@ -195,9 +224,8 @@ Deno.serve(async (req) => {
 
     // 4. Let the business know about new online bookings and cancellations
     if (ADMIN_NOTIFY && !isAdmin && (type === 'booking' || type === 'cancel')) {
-      const what = type === 'booking' ? 'New booking' : 'Cancelled'
-      const note = `<p><b>${what}</b>: ${esc(b.name)} (${esc(b.phone)}, ${esc(b.email)})<br>${esc(fmtDate(b.date))} at ${esc(String(b.slot).slice(0, 5))} with ${esc(b.department_name)}<br>${esc(b.company)} ${esc(b.reason)}</p>`
-      await send(ADMIN_NOTIFY, `${what}: ${b.name} · ${fmtDate(b.date)} ${String(b.slot).slice(0, 5)}`, note).catch(e => console.error('notify failed', e))
+      const alert = buildAdminEmail(b as Booking, type)
+      await send(ADMIN_NOTIFY, alert.subject, alert.html).catch(e => console.error('notify failed', e))
     }
     return json({ success: true, id: result.id })
   } catch (err) {
