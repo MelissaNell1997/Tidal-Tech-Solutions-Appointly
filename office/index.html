@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#0d3a63">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Office Buddy">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="logo.png?v=3">
+<link rel="icon" href="logo.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
 /* ===== Default palette (standard Office Buddy blue). Change colours in config.js, not here. ===== */
@@ -533,16 +533,16 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.005em
   <div class="as-foot"><span class="obw"><img src="office-buddy.png" alt="Office Buddy" width="140" height="26"></span><span>A product of Tidal Tech Solutions</span></div>
  </form>
 </div>
-<div id="boot" class="auth"><div class="boot-in"><img src="logo.png?v=2" alt="" width="72" height="72"><p class="sub">Loading…</p></div></div>
+<div id="boot" class="auth"><div class="boot-in"><img src="logo.png?v=3" alt="" width="72" height="72"><p class="sub">Loading…</p></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <script>
 {
-let LOGO="logo.png?v=2";
+let LOGO="logo.png?v=3";
 const BRAND=()=>{const c=(window.APP_CONFIG||{});let pn="";try{pn=S.profile.name}catch(e){}const n=pn||c.businessName||"Office Buddy",l1=c.nameLine1||n,l2=c.nameLine2||"";document.querySelectorAll(".bn1").forEach(e=>e.textContent=l1);document.querySelectorAll(".bn2").forEach(e=>e.textContent=l2);document.querySelectorAll(".bnf").forEach(e=>e.textContent=n);document.title=n};
-fetch("logo.png?v=2").then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const f=new FileReader();f.onload=()=>{if(LOGO==="logo.png?v=2"){LOGO=f.result;setLogo()}};f.readAsDataURL(b)}).catch(()=>{});
+fetch("logo.png?v=3").then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const f=new FileReader();f.onload=()=>{if(LOGO==="logo.png?v=3"){LOGO=f.result;setLogo()}};f.readAsDataURL(b)}).catch(()=>{});
 const setLogo=()=>{BRAND();document.getElementById('lg1').src=LOGO;document.getElementById('lg2').src=LOGO};setLogo();
 
 const I={
@@ -612,7 +612,7 @@ const setInst=v=>{try{localStorage.setItem(IK,v)}catch(e){}};
 function installBanner(){
  if(isStandalone()||instState()==="installed"||instState()==="dismissed")return"";
  if(!deferredInstall&&!isIOS()&&!isAndroid())return"";
- return `<div class="card inst" style="margin-bottom:16px"><img src="icon-192.png" alt=""><div class="grow"><b>Install the app on your phone</b><div class="sub" style="margin:2px 0 0">Opens straight from your home screen, full screen, like a normal app.</div></div>
+ return `<div class="card inst" style="margin-bottom:16px"><img src="logo.png?v=3" alt=""><div class="grow"><b>Install the app on your phone</b><div class="sub" style="margin:2px 0 0">Opens straight from your home screen, full screen, like a normal app.</div></div>
  <div class="instb"><button class="btn" data-act="install">Install app</button><button class="lnk" data-act="instno">Not now</button></div></div>`;
 }
 async function doInstall(){
@@ -924,7 +924,7 @@ function stmtDoc(c){
  return{title:"STATEMENT",meta:[["ACCOUNT NO.",c.code||"-"],["STATEMENT DATE",fd(today())]],c,rows,inv,pd,due:run,ageing:[["Current",R(bk[0])],["31-60 days",R(bk[1])],["61-90 days",R(bk[2])],["90+ days",R(bk[3])]],ref:c.name,file:`Statement_${c.name}_${today()}`.replace(/[^\w]+/g,"_")+".pdf"}
 }
 
-const DOCLOGO_URL="logo-full.png?v=1";let DOCLOGO=DOCLOGO_URL;
+const DOCLOGO_URL="logo-full.png?v=2";let DOCLOGO=DOCLOGO_URL;
 (()=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);DOCLOGO=c.toDataURL("image/jpeg",.92)}catch(e){}};im.src=DOCLOGO_URL})();
 const PP_WEB="tidaltech.co.za",PP_TAG="Creating waves of innovation";
 function ppLines(a){return a.filter(Boolean).map(esc).join("<br>")}
@@ -987,7 +987,7 @@ function makePDF(D,kind){
  const cap=s=>String(s).toLowerCase().replace(/^./,x=>x.toUpperCase());
  // header band
  d.setFillColor(...BLK);d.rect(0,0,W,44,"F");
- if(String(DOCLOGO).startsWith("data:"))try{d.addImage(DOCLOGO,"JPEG",M-4,3,70,70/1.726)}catch(e){}
+ if(String(DOCLOGO).startsWith("data:"))try{d.addImage(DOCLOGO,"JPEG",M-4,3,70,70/1.897)}catch(e){}
  d.setFont("helvetica","bold");d.setFontSize(24);d.setTextColor(255,255,255);
  const cs=1.2,tw=d.getTextWidth(D.title)+cs*(D.title.length-1);T(D.title,W-M-tw,22,{charSpace:cs});
  const no=D.meta[0]?D.meta[0][1]:"";if(no&&no!=="-"){d.setFontSize(11);d.setTextColor(...AMB);T("No. "+no,W-M,30,{align:"right"})}

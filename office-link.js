@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ───────── Admin: Office Buddy tab ───────── */
-const OB_URL = 'office/?v=8';
+const OB_URL = 'office/?v=9';
 let _obLoaded = false, _obQueue = [];
 
 function _obFrame(){ return document.getElementById('ob-frame'); }
@@ -176,7 +176,7 @@ function openDoc(kind, id){
     ...(kind === 'invoice' && pays.length ? [`<tr class="bal"><td>BALANCE DUE</td><td>${money(t.bal)}</td></tr>`] : []),
   ].join('');
   _docHTML = `<div class="paper pp">
-    <div class="pp-hd"><img class="pp-logo" src="${location.origin}/office/logo-full.png?v=1" alt="Tidal Tech Solutions"><div class="pp-ttl"><div class="pp-kind">${title}</div><div class="pp-no">No. ${esc(no)}</div></div></div><div class="pp-rule"></div>
+    <div class="pp-hd"><img class="pp-logo" src="${location.origin}/office/logo-full.png?v=2" alt="Tidal Tech Solutions"><div class="pp-ttl"><div class="pp-kind">${title}</div><div class="pp-no">No. ${esc(no)}</div></div></div><div class="pp-rule"></div>
     <div class="pp-body"><div class="pp-info">
       <div><span class="pp-lbl">From</span><b>${esc(B.business_name || 'Tidal Tech Solutions')}</b><p>${L(B.owner_name)}${L(B.phone)}${L(B.email)}tidaltech.co.za${B.vat_number ? '<br>VAT No: ' + esc(B.vat_number) : ''}</p></div>
       <div><span class="pp-lbl">${kind === 'invoice' ? 'Bill to' : 'Quote for'}</span><b>${esc(C.name || '')}</b><p>${C.contact_person ? 'Attn: ' + esc(C.contact_person) + '<br>' : ''}${L(C.phone)}${L(C.email)}${C.customer_code ? 'Account: ' + esc(C.customer_code) : ''}</p></div>
