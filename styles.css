@@ -400,8 +400,8 @@ body.is-admin .adm-side::before{content:"";position:absolute;left:0;right:0;top:
 .adm-out{margin-top:auto;color:var(--muted)}
 body.is-admin #admin-nav{display:none!important}
 @media (min-width:761px){
-  body.is-admin #screen-app .topbar,body.is-admin #screen-app .site-footer{margin-left:240px}
-  body.is-admin #screen-app .app-body{margin-left:240px;max-width:none;width:auto;padding-left:32px;padding-right:32px}
+  body.is-admin #screen-app .topbar,body.is-admin #screen-app .site-footer{margin-left:240px;width:calc(100% - 240px);box-sizing:border-box}
+  body.is-admin #screen-app .app-body{margin-left:240px;max-width:none;width:calc(100% - 240px);box-sizing:border-box;padding-left:32px;padding-right:32px}
   body.is-admin #screen-app .topbar .brand{visibility:hidden}
 }
 .stat-box.click{cursor:pointer}.stat-box.click:hover{border-color:var(--line2)}
