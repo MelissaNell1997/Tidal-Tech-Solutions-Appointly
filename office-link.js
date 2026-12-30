@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ───────── Admin: Office Buddy tab ───────── */
-const OB_URL = 'office/?v=6';
+const OB_URL = 'office/?v=7';
 let _obLoaded = false, _obQueue = [];
 
 function _obFrame(){ return document.getElementById('ob-frame'); }
@@ -21,7 +21,7 @@ function _obSend(msg){
 }
 window.addEventListener('message', e => {
   if (e.origin !== location.origin || !e.data) return;
-  if (e.data.ob === 'route') { if (document.body.classList.contains('ob-on')) admMark(OB_SIDE[e.data.v] || null); return; }
+  if (e.data.ob === 'route') { if (!document.body.classList.contains('ob-on')) return; if (e.data.v === 'dash') { admGo('dashboard'); return; } admMark(OB_SIDE[e.data.v] || null); return; }
   if (e.data.ob !== 'loaded') return;
   _obLoaded = true;
   const q = _obQueue.splice(0); q.forEach(m => _obFrame().contentWindow.postMessage(m, location.origin));

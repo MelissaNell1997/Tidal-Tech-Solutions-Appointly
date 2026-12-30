@@ -1315,7 +1315,7 @@ const OB_T={profiles:"ob_business",clients:"ob_clients",job_cards:"ob_job_cards"
 const _obFrom=sb.from.bind(sb);sb.from=t=>_obFrom(OB_T[t]||t);
 const _obStore=sb.storage.from.bind(sb.storage);sb.storage.from=b=>_obStore({logos:"ob-logos",documents:"ob-documents"}[b]||b);
 const OB_ADMIN="melissa@tidaltech.co.za";
-let BOOKINGS=[],_obReady,OB_READY=new Promise(r=>_obReady=r);
+let OB_WANT=null,BOOKINGS=[],_obReady,OB_READY=new Promise(r=>_obReady=r);
 let USER=null,shadow={},syncing=false,pending=false,timer=null,retry=null;
 const KM={materials:"material",labour:"labour",sundries:"sundry"},KB={material:"materials",labour:"labour",sundry:"sundries"};
 const JM={open:"open",prog:"in_progress",done:"completed",inv:"invoiced"},JB={open:"open",in_progress:"prog",completed:"done",invoiced:"inv"};
@@ -1406,7 +1406,7 @@ async function enter(session){
  if(!USER&&window.top!==window.self){document.body.innerHTML='<div style="font-family:system-ui;padding:40px;text-align:center"><p>Please sign in to Appointly again.</p></div>';return}
  if(!USER){$("#boot").classList.remove("on");$("#auth").classList.add("on");return}
  $("#auth").classList.remove("on");$("#boot").classList.add("on");
- try{await load();route={v:"dash",id:null,tab:"edit"};render();setSave("saved");schedule();if(recovering)pinModal();_obReady()}
+ try{await load();route={v:OB_WANT||"dash",id:null,tab:"edit"};render();setSave("saved");schedule();if(recovering)pinModal();_obReady()}
  catch(e){console.error(e);toast("Couldn't load your data: "+(e.message||e))}
  $("#boot").classList.remove("on");
 }
@@ -1457,6 +1457,7 @@ async function obClientFor(m){
 }
 window.addEventListener("message",async e=>{
  if(e.origin!==location.origin)return;const m=e.data||{};if(!m.ob)return;
+ if(m.ob==="go")OB_WANT=m.v||null;
  await OB_READY;
  if(m.ob==="go"){go(m.v||"dash");return}
  if(m.ob==="doc"){
