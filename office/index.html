@@ -944,7 +944,7 @@ function licAddModal(cid){modal(`<div class="mh"><h2 style="margin:0">Connect an
  <button class="btn wide" data-act="licsave" data-id="${cid}">Connect</button>`)}
 async function licSet(id,frozen,reason){
  const x=LIC.find(l=>l.id===id);if(!x)return;
- reason=frozen?(reason||"").trim():(x.reason||"");
+ reason=frozen?(reason||"").trim():"";
  const r=await sb.from("tt_licences").update({status:frozen?"frozen":"active",reason,frozen_at:frozen?new Date().toISOString():null}).eq("id",id).select().single();
  if(r.error){toast("Couldn't change access: "+r.error.message);return}
  Object.assign(x,r.data);render();toast(frozen?x.app_name+" is frozen. The client sees the 'Account paused' screen.":x.app_name+" is switched back on.");

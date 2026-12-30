@@ -13,6 +13,7 @@
     if (document.getElementById('tt-lock-css')) return;
     var s = document.createElement('style'); s.id = 'tt-lock-css';
     s.textContent = '#tt-lock{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 0,#2a1405 0,#0b0b0b 55%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;text-align:center}'
+      + '#tt-lock,#tt-lock *{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;box-sizing:border-box;letter-spacing:normal}'
       + '#tt-lock .c{max-width:440px;width:100%;background:#141414;border:1px solid #2a2a2a;border-radius:20px;padding:34px 26px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);position:relative;overflow:hidden}'
       + '#tt-lock .c:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8)}'
       + '#tt-lock img{width:84px;height:84px;border-radius:50%;display:block;margin:0 auto 18px}'
