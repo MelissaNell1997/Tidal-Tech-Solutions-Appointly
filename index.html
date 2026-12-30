@@ -98,6 +98,7 @@
       <button class="tnav-btn" data-tab="dashboard" onclick="showTab('dashboard')">Home</button>
       <button class="tnav-btn" data-tab="book" onclick="showTab('book')">Book</button>
       <button class="tnav-btn" data-tab="my-appts" onclick="showTab('my-appts')">My bookings</button>
+      <button class="tnav-btn" data-tab="docs" onclick="showTab('docs')">Documents</button>
       <button class="tnav-btn" data-tab="profile" onclick="showTab('profile')">Profile</button>
     </nav>
     <nav class="tnav hidden" id="admin-nav">
@@ -105,6 +106,7 @@
       <button class="tnav-btn" data-tab="admin-schedule" onclick="showTab('admin-schedule')">Schedule</button>
       <button class="tnav-btn" data-tab="admin-bookings" onclick="showTab('admin-bookings')">Bookings</button>
       <button class="tnav-btn" data-tab="admin-clients" onclick="showTab('admin-clients')">Clients</button>
+      <button class="tnav-btn" data-tab="admin-office" onclick="showTab('admin-office')">Quotes &amp; invoices</button>
     </nav>
     <div class="topbar-right">
       <div class="av-btn" id="top-avatar" title="Your profile">?</div>
@@ -191,6 +193,19 @@
         </div>
       </div>
       <div id="my-appt-list"></div>
+    </div>
+
+    <!-- ──────── CLIENT: DOCUMENTS (quotes & invoices from Office Buddy) ──────── -->
+    <div class="tab-panel" id="tab-docs">
+      <div class="title-row">
+        <h2 class="section-title">My documents</h2>
+        <div class="seg seg-sm">
+          <button class="seg-btn active" data-docfilter="invoices" onclick="setDocFilter('invoices')">Invoices</button>
+          <button class="seg-btn" data-docfilter="quotes" onclick="setDocFilter('quotes')">Quotes</button>
+        </div>
+      </div>
+      <div id="doc-summary"></div>
+      <div id="doc-list"><p class="fine">Loading…</p></div>
     </div>
 
     <!-- ──────── CLIENT: PROFILE ──────── -->
@@ -289,13 +304,29 @@
         </table>
       </div></div>
     </div>
+    <!-- ──────── ADMIN: QUOTES & INVOICES (Office Buddy) ──────── -->
+    <div class="tab-panel" id="tab-admin-office">
+      <div class="ob-frame-wrap"><iframe id="ob-frame" title="Office Buddy: quotes and invoices" loading="lazy"></iframe></div>
+    </div>
   </main>
+
+  <!-- document viewer -->
+  <div class="modal-overlay" id="doc-modal" role="dialog" aria-modal="true" aria-label="Document">
+    <div class="modal doc-modal">
+      <div class="doc-modal-bar">
+        <button class="btn btn-sun btn-sm" onclick="printDoc()">Download PDF</button>
+        <button class="btn btn-line btn-sm" onclick="closeModal('doc-modal')">Close</button>
+      </div>
+      <div id="doc-view"></div>
+    </div>
+  </div>
 
   <!-- mobile bottom nav -->
   <nav class="bottom-nav" id="bottom-nav-client">
     <button data-tab="dashboard" onclick="showTab('dashboard')"><i>🏠</i>Home</button>
     <button data-tab="book" onclick="showTab('book')"><i>➕</i>Book</button>
     <button data-tab="my-appts" onclick="showTab('my-appts')"><i>📋</i>Bookings</button>
+    <button data-tab="docs" onclick="showTab('docs')"><i>🧾</i>Documents</button>
     <button data-tab="profile" onclick="showTab('profile')"><i>👤</i>Profile</button>
   </nav>
   <nav class="bottom-nav hidden" id="bottom-nav-admin">
@@ -303,6 +334,7 @@
     <button data-tab="admin-schedule" onclick="showTab('admin-schedule')"><i>📆</i>Schedule</button>
     <button data-tab="admin-bookings" onclick="showTab('admin-bookings')"><i>📋</i>Bookings</button>
     <button data-tab="admin-clients" onclick="showTab('admin-clients')"><i>👥</i>Clients</button>
+    <button data-tab="admin-office" onclick="showTab('admin-office')"><i>🧾</i>Invoices</button>
   </nav>
 
   <footer class="site-footer">
@@ -439,5 +471,6 @@
 
 <script src="Java.js?v=3"></script>
 <script src="supabase.js?v=3"></script>
+<script src="office-link.js?v=1"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
 // Secrets to set (Supabase → Edge Functions → Secrets):
 //   GMAIL_USER          appointly.software@gmail.com
 //   GMAIL_APP_PASSWORD  the 16-letter Google App Password (NOT your normal password)
-//   ADMIN_EMAIL         melissanell1234@gmail.com   (optional; the staff login)
+//   ADMIN_EMAIL         melissa@tidaltech.co.za   (optional; the staff login)
 //   ADMIN_NOTIFY_EMAIL  appointly.software@gmail.com (optional; copy of every new booking)
 // Optional instead of Gmail: RESEND_API_KEY + FROM_EMAIL (needs your own domain).
 // SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided automatically.
@@ -29,7 +29,7 @@ const SENDER_EMAIL   = Deno.env.get('SENDER_EMAIL') ?? 'appointly@tidaltech.co.z
 const REPLY_TO       = Deno.env.get('REPLY_TO') ?? ''   // empty = no-reply
 const NOREPLY_FOOTER = `<div class="gm-screen"><div class="gm-diff"><div style="max-width:560px;margin:0 auto;padding:18px 16px 30px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#8a8a8a;text-align:center">This is an automated message from a no-reply address, so please don't reply to this email.<br>Questions? WhatsApp us on <a href="https://wa.me/27815189577" style="color:#00c9b1">081 518 9577</a> or email <a href="mailto:melissa@tidaltech.co.za" style="color:#00c9b1">melissa@tidaltech.co.za</a>.</div></div></div>`
 const withFooter = (h: string) => h.includes('<!--NOREPLY-->') ? h.replace('<!--NOREPLY-->', NOREPLY_FOOTER) : h.includes('</body>') ? h.replace('</body>', NOREPLY_FOOTER + '</body>') : h + NOREPLY_FOOTER
-const ADMIN_EMAIL    = (Deno.env.get('ADMIN_EMAIL') ?? 'melissanell1234@gmail.com').toLowerCase()
+const ADMIN_EMAIL    = (Deno.env.get('ADMIN_EMAIL') ?? 'melissa@tidaltech.co.za').toLowerCase()
 const ADMIN_NOTIFY   = Deno.env.get('ADMIN_NOTIFY_EMAIL') ?? ''
 const SUPABASE_URL   = Deno.env.get('SUPABASE_URL')!
 const ANON_KEY       = Deno.env.get('SUPABASE_ANON_KEY')!

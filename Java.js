@@ -164,6 +164,8 @@ function showTab(id){
   if (id==='admin-schedule'){ if(!document.getElementById('adm-date-picker').value) setAdminDateToday(); else renderAdminScheduleForDate(); }
   if (id==='admin-bookings') renderAdminBookings();
   if (id==='admin-clients') renderAdminClients();
+  if (id==='admin-office' && typeof openOffice==='function') openOffice();
+  if (id==='docs' && typeof renderDocs==='function') renderDocs();
 }
 
 /* ════ AUTH SCREEN ════ */
@@ -474,7 +476,8 @@ function rowActions(a,past){
   const wa = a.phone ? `<a class="btn btn-wa btn-xs" href="${esc(waLink(a.phone,msg))}" target="_blank" rel="noopener" title="Send a WhatsApp reminder">WhatsApp</a>` : '';
   const call = a.phone ? `<a class="btn btn-line btn-xs" href="tel:${esc(a.phone)}">Call</a>` : '';
   const cancel = a.status!=='cancelled' && !past ? `<button class="btn btn-line btn-xs" onclick="adminCancelAppt('${esc(a.id)}')">Cancel</button>` : '';
-  return `<div class="acts appt-acts">${wa}${call}${cancel}</div>`;
+  const ob = `<button class="btn btn-line btn-xs" onclick="obFromBooking('${esc(a.id)}','quote')" title="Create a quote for this client">Quote</button><button class="btn btn-line btn-xs" onclick="obFromBooking('${esc(a.id)}','invoice')" title="Create an invoice for this client">Invoice</button>`;
+  return `<div class="acts appt-acts">${wa}${call}${cancel}${ob}</div>`;
 }
 function sourceChip(s){
   const map={online:['chip-navy','Online'],phone:['chip-gold','Phone'],'walk-in':['chip-gold','Walk-in'],whatsapp:['chip-green','WhatsApp']};
@@ -542,10 +545,10 @@ function renderAdminBookings(){
 /* ════ ADMIN: CLIENTS ════ */
 function allClients(){
   const map=new Map();
-  (S.profiles||[]).forEach(p=>{ if(p.email===ADMIN_EMAIL) return; map.set((p.email||p.id).toLowerCase(),{name:p.full_name||p.email,phone:p.phone,email:p.email,company:p.company,count:0}); });
+  (S.profiles||[]).forEach(p=>{ if(p.email===ADMIN_EMAIL) return; map.set((p.email||p.id).toLowerCase(),{id:p.id,name:p.full_name||p.email,phone:p.phone,email:p.email,company:p.company,count:0}); });
   S.appointments.forEach(a=>{
     const key=(a.email||a.phone||a.name||'').toLowerCase(); if(!key) return;
-    if (!map.has(key)) map.set(key,{name:a.name,phone:a.phone,email:a.email,company:a.company,count:0});
+    if (!map.has(key)) map.set(key,{id:a.user_id||null,name:a.name,phone:a.phone,email:a.email,company:a.company,count:0});
     const c=map.get(key); if(a.status!=='cancelled') c.count++;
     if(!c.phone) c.phone=a.phone; if(!c.company) c.company=a.company;
   });
@@ -559,7 +562,7 @@ function renderAdminClients(){
     <td><b>${esc(c.name)}</b></td><td>${esc(c.phone||'—')}</td>
     <td>${c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:'—'}</td>
     <td>${esc(c.company||'—')}</td><td>${c.count}</td>
-    <td><div class="acts">${c.phone?`<a class="btn btn-wa btn-xs" href="${esc(waLink(c.phone,'Hi '+String(c.name||'').split(' ')[0]+', '))}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></td></tr>`).join('')
+    <td><div class="acts">${c.phone?`<a class="btn btn-wa btn-xs" href="${esc(waLink(c.phone,'Hi '+String(c.name||'').split(' ')[0]+', '))}" target="_blank" rel="noopener">WhatsApp</a>`:''}<button class="btn btn-line btn-xs" onclick="obOpenClient(${esc(JSON.stringify({user_id:c.id||null,email:c.email||'',name:c.name||'',phone:c.phone||'',company:c.company||''}))})">Quotes &amp; invoices</button></div></td></tr>`).join('')
     || `<tr class="free-row"><td colspan="6" class="center">No clients yet.</td></tr>`;
 }
 

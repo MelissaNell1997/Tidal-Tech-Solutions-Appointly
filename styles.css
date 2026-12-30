@@ -366,3 +366,19 @@ input[type=date]{color-scheme:dark}
   .stats-row{grid-template-columns:1fr 1fr}
   .stat-box .sv{font-size:1.6rem}
 }
+
+/* ── Office Buddy inside the admin portal ── */
+.ob-frame-wrap{margin:-8px -4px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#f6f4f1}
+#ob-frame{display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;background:#f6f4f1}
+@media (max-width:760px){.ob-frame-wrap{margin:-8px -12px 0;border-radius:0;border-left:0;border-right:0}#ob-frame{height:calc(100vh - 190px)}}
+/* ── Client documents ── */
+.doc-card{display:flex;align-items:center;gap:14px;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;cursor:pointer}
+.doc-card:hover{border-color:var(--line2)}
+.doc-card .doc-t{font-weight:800}.doc-card .doc-m{color:var(--muted);font-size:.9rem}
+.doc-card .doc-amt{font-weight:800;text-align:right;white-space:nowrap}
+.doc-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.doc-sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.doc-sum b{display:block;font-size:1.2rem}.doc-sum span{color:var(--muted);font-size:.85rem}
+.doc-modal{max-width:820px;width:100%;padding:0;overflow:hidden}
+.doc-modal-bar{display:flex;gap:10px;justify-content:flex-end;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--card)}
+#doc-view{background:#fff;max-height:75vh;overflow:auto}

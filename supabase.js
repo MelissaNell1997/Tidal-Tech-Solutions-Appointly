@@ -8,7 +8,7 @@ const SUPABASE_URL  = 'https://gitptdhmojjoiednwglw.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdpdHB0ZGhtb2pqb2llZG53Z2x3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczNzQ1OTYsImV4cCI6MjA5Mjk1MDU5Nn0.PO-ODy7AkmtgWZYRi9NDJqcqoIuOJa6cjHPawUIuhSc';
 const SEND_EMAIL_FN = `${SUPABASE_URL}/functions/v1/send-email`;
 const SITE_URL      = window.location.origin + window.location.pathname.replace(/index\.html$/,'');
-const ADMIN_EMAIL   = 'melissanell1234@gmail.com';   // the staff login; must match your RLS policies
+const ADMIN_EMAIL   = 'melissa@tidaltech.co.za';   // the staff login; must match your RLS policies
 
 const _supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
