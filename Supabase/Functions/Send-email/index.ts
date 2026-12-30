@@ -27,8 +27,8 @@ const FROM_EMAIL     = Deno.env.get('FROM_EMAIL') ?? 'onboarding@resend.dev'
 const FROM_NAME      = Deno.env.get('FROM_NAME') ?? 'Tidal Tech Solutions – Appointly (no-reply)'
 const SENDER_EMAIL   = Deno.env.get('SENDER_EMAIL') ?? 'appointly@tidaltech.co.za'   // must be a verified 'Send mail as' address in Gmail
 const REPLY_TO       = Deno.env.get('REPLY_TO') ?? ''   // empty = no-reply
-const NOREPLY_FOOTER = `<div style="max-width:560px;margin:0 auto;padding:18px 16px 30px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#8a8a8a;text-align:center">This is an automated message from a no-reply address, so please don't reply to this email.<br>Questions? WhatsApp us on <a href="https://wa.me/27815189577" style="color:#00c9b1">081 518 9577</a> or email <a href="mailto:melissa@tidaltech.co.za" style="color:#00c9b1">melissa@tidaltech.co.za</a>.</div>`
-const withFooter = (h: string) => h.includes('</body>') ? h.replace('</body>', NOREPLY_FOOTER + '</body>') : h + NOREPLY_FOOTER
+const NOREPLY_FOOTER = `<div class="gm-screen"><div class="gm-diff"><div style="max-width:560px;margin:0 auto;padding:18px 16px 30px;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#8a8a8a;text-align:center">This is an automated message from a no-reply address, so please don't reply to this email.<br>Questions? WhatsApp us on <a href="https://wa.me/27815189577" style="color:#00c9b1">081 518 9577</a> or email <a href="mailto:melissa@tidaltech.co.za" style="color:#00c9b1">melissa@tidaltech.co.za</a>.</div></div></div>`
+const withFooter = (h: string) => h.includes('<!--NOREPLY-->') ? h.replace('<!--NOREPLY-->', NOREPLY_FOOTER) : h.includes('</body>') ? h.replace('</body>', NOREPLY_FOOTER + '</body>') : h + NOREPLY_FOOTER
 const ADMIN_EMAIL    = (Deno.env.get('ADMIN_EMAIL') ?? 'melissanell1234@gmail.com').toLowerCase()
 const ADMIN_NOTIFY   = Deno.env.get('ADMIN_NOTIFY_EMAIL') ?? ''
 const SUPABASE_URL   = Deno.env.get('SUPABASE_URL')!
@@ -86,28 +86,41 @@ function buildICS(b: Booking, type: string) {
   return { ics: lines.join('\r\n'), method }
 }
 
+const keep = (h: string) => `<div class="gm-screen"><div class="gm-diff">${h}</div></div>`
 function emailShell(title: string, inner: string) {
   return `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>${title}</title></head>
-<body style="margin:0;padding:0;background-color:#111111;font-family:'Georgia',serif;">
-<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#111111;"><tr><td align="center" style="padding:40px 16px;">
-<table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#000000;border-radius:20px;border:1px solid rgba(255,165,0,0.35);overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.8);">
-<tr><td style="height:5px;background-color:#f5a623;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8);"></td></tr>
-<tr><td align="center" style="padding:44px 40px 28px;background:#000000;">
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="color-scheme" content="dark"/><meta name="supported-color-schemes" content="dark"/>
+<style>
+:root{color-scheme:dark;supported-color-schemes:dark}
+@media only screen and (max-width:600px){
+ .outer{padding:14px 8px !important}
+ .px{padding-left:22px !important;padding-right:22px !important}
+ .hd{padding:32px 22px 22px !important}
+ .brand{font-size:19px !important;letter-spacing:2px !important}
+ .tag{font-size:8px !important;letter-spacing:3px !important}
+ .h1{font-size:22px !important}
+ .btn{display:block !important;padding:15px 18px !important}
+ .lbl{width:64px !important}
+}
+u + .body .gm-screen{background:#000;mix-blend-mode:screen}
+u + .body .gm-diff{background:#000;mix-blend-mode:difference}
+</style><title>${title}</title></head>
+<body class="body" style="margin:0;padding:0;background-color:#111111;background-image:linear-gradient(#111111,#111111);font-family:Georgia,serif;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#111111" style="background-color:#111111;background-image:linear-gradient(#111111,#111111);"><tr><td class="outer" align="center" style="padding:40px 16px;background-color:#111111;background-image:linear-gradient(#111111,#111111);">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#000000" style="max-width:560px;background-color:#000000;background-image:linear-gradient(#000000,#000000);border-radius:20px;border:1px solid #5a3d10;overflow:hidden;">
+<tr><td style="height:5px;line-height:5px;font-size:0;background-color:#f5a623;background-image:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8);">&nbsp;</td></tr>
+<tr><td class="hd" align="center" style="padding:44px 40px 28px;background-color:#000000;background-image:linear-gradient(#000000,#000000);">
 <a href="https://tidaltech.co.za/"><img src="https://tidaltech.co.za/email/tidaltech-emblem.png?v=3" width="96" height="96" alt="Tidal Tech Solutions" style="display:block;border:0;border-radius:48px;margin:0 auto"></a>
-<div style="padding-top:16px;font-family:Georgia,serif;font-size:24px;font-weight:900;color:#ffffff;letter-spacing:3px;text-transform:uppercase;line-height:1.2;">TIDAL TECH SOLUTIONS</div>
-<div style="font-family:Arial,sans-serif;font-size:9px;color:#f5c842;letter-spacing:5px;text-transform:uppercase;margin-top:7px;">CREATING WAVES OF INNOVATION</div>
+<div class="gm-screen"><div class="gm-diff"><div class="brand" style="padding-top:16px;font-family:Georgia,serif;font-size:24px;font-weight:900;color:#ffffff;letter-spacing:3px;text-transform:uppercase;line-height:1.2;">TIDAL TECH SOLUTIONS</div><div class="tag" style="font-family:Arial,sans-serif;font-size:9px;color:#f5c842;letter-spacing:5px;text-transform:uppercase;margin-top:7px;">CREATING WAVES OF INNOVATION</div></div></div>
 </td></tr>
-<tr><td style="padding:0 40px;"><div style="height:1px;background:linear-gradient(90deg,transparent,#f5a623,transparent);"></div></td></tr>
+<tr><td class="px" style="padding:0 40px;background-color:#000000;background-image:linear-gradient(#000000,#000000);"><div style="height:1px;line-height:1px;font-size:0;background-color:#3a2a10;background-image:linear-gradient(90deg,#000000,#f5a623,#000000);">&nbsp;</div></td></tr>
 ${inner}
-<tr><td style="padding:28px 40px 0;background:#000000;"><div style="height:1px;background:linear-gradient(90deg,transparent,rgba(245,166,35,0.35),transparent);"></div></td></tr>
-<tr><td align="center" style="padding:24px 40px 40px;background:#000000;">
-<p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.32);line-height:1.7;">&#128205; Durban, KwaZulu-Natal &nbsp;&middot;&nbsp; &#128222; +27 81 518 9577</p>
-<p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.22);line-height:1.7;">Mon&ndash;Fri &nbsp;&middot;&nbsp; 08:30 am &ndash; 05:00 pm</p>
-<p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:11px;color:rgba(255,255,255,0.18);">&copy; 2026 Tidal Tech Solutions &middot; Powered by Appointly</p>
-</td></tr>
-<tr><td style="height:5px;background-color:#00c9b1;background:linear-gradient(90deg,#00b4d8,#00c9b1,#f5c842,#f5a623,#e85d04);"></td></tr>
-</table></td></tr></table>
+<tr><td class="px" style="padding:28px 40px 0;background-color:#000000;background-image:linear-gradient(#000000,#000000);"><div style="height:1px;line-height:1px;font-size:0;background-color:#2a2010;background-image:linear-gradient(90deg,#000000,#5a4320,#000000);">&nbsp;</div></td></tr>
+<tr><td class="px" align="center" style="padding:24px 40px 40px;background-color:#000000;background-image:linear-gradient(#000000,#000000);"><div class="gm-screen"><div class="gm-diff"><p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:#7a7a7a;line-height:1.7;">&#128205; Durban, KwaZulu-Natal &nbsp;&middot;&nbsp; &#128222; +27 81 518 9577</p><p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:#5c5c5c;line-height:1.7;">Mon&ndash;Fri &nbsp;&middot;&nbsp; 08:30 am &ndash; 05:00 pm</p><p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:11px;color:#4a4a4a;">&copy; 2026 Tidal Tech Solutions &middot; Powered by Appointly</p></div></div></td></tr>
+<tr><td style="height:5px;line-height:5px;font-size:0;background-color:#00c9b1;background-image:linear-gradient(90deg,#00b4d8,#00c9b1,#f5c842,#f5a623,#e85d04);">&nbsp;</td></tr>
+</table>
+<!--NOREPLY-->
+</td></tr></table>
 </body></html>`
 }
 
@@ -120,26 +133,23 @@ function buildEmail(b: Booking, type: string) {
     cancel    : ['Your meeting is cancelled', '#ef4444', 'Cancelled', `Your meeting on <strong style="color:#ffffff;">${when}</strong> has been cancelled. You're welcome to book a new time any time.`],
   }
   const [heading, colour, status, line] = titles[type] ?? titles.booking
-  const row = (k: string, v: string) => v ? `<tr><td style="padding:7px 16px 7px 0;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.42);width:70px;">${k}</td><td style="padding:7px 0;font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;">${v}</td></tr>` : ''
+  const row = (k: string, v: string) => v ? `<tr><td class="lbl" style="padding:7px 16px 7px 0;font-family:Arial,sans-serif;font-size:13px;color:#7a7a7a;width:80px;vertical-align:top;">${k}</td><td style="padding:7px 0;font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;word-break:break-word;">${v}</td></tr>` : ''
   const calNote = type === 'cancel'
-    ? `<p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:14px;color:rgba(255,255,255,0.6);line-height:1.7;">If you added it to your calendar, open the attached file to remove it.</p>`
-    : `<table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:18px;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.1);"><tr><td style="padding:16px 20px;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.6);line-height:1.7;">&#128197; &nbsp;<strong style="color:#f5c842;">Add it to your phone calendar:</strong> tap the attached <strong style="color:#ffffff;">invite.ics</strong> (or "Add to calendar" in Gmail). You'll get a reminder <strong style="color:#ffffff;">1 hour before</strong>.</td></tr></table>`
-  const html = emailShell(heading, `<tr><td style="padding:36px 40px 20px;background:#000000;">
-<div style="display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:50px;border:1px solid ${colour};font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${colour};">${status}</div>
-<h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">${heading}</h1>
-<p style="margin:0 0 22px;font-family:Arial,sans-serif;font-size:15px;color:rgba(255,255,255,0.72);line-height:1.75;">Hi ${first},<br>${line}</p>
-<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.1);"><tr><td style="padding:12px 20px;"><table cellpadding="0" cellspacing="0" border="0" width="100%">
+    ? `<p style="margin:18px 0 0;font-family:Arial,sans-serif;font-size:14px;color:#9a9a9a;line-height:1.7;">If you added it to your calendar, open the attached file to remove it.</p>`
+    : `<table cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-top:18px;background-color:#0d0d0d;background-image:linear-gradient(#0d0d0d,#0d0d0d);border-radius:12px;border:1px solid #262626;"><tr><td style="padding:16px 20px;font-family:Arial,sans-serif;font-size:13px;color:#9a9a9a;line-height:1.7;">&#128197; &nbsp;<strong style="color:#f5c842;">Add it to your phone calendar:</strong> tap the attached <strong style="color:#ffffff;">invite.ics</strong> (or "Add to calendar" in Gmail). You'll get a reminder <strong style="color:#ffffff;">1 hour before</strong>.</td></tr></table>`
+  const inner = `<tr><td class="px" style="padding:36px 40px 20px;background-color:#000000;background-image:linear-gradient(#000000,#000000);">${keep(`<div style="display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:50px;border:1px solid ${colour};font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${colour};">${status}</div>
+<h1 class="h1" style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">${heading}</h1>
+<p style="margin:0 0 22px;font-family:Arial,sans-serif;font-size:15px;color:#b8b8b8;line-height:1.75;">Hi ${first},<br>${line}</p>
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#0d0d0d;background-image:linear-gradient(#0d0d0d,#0d0d0d);border-radius:12px;border:1px solid #262626;"><tr><td style="padding:12px 20px;"><table cellpadding="0" cellspacing="0" border="0" width="100%">
 ${row('With', esc(b.department_name))}${row('Day', esc(fmtDate(b.date)))}${row('Time', esc(String(b.slot).slice(0, 5)) + ' (' + MINUTES + ' min)')}${row('About', esc(b.reason))}
 </table></td></tr></table>
-${calNote}
-<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" style="padding:30px 0 6px;">
-<a href="${PORTAL}" style="display:inline-block;background-color:#f5a623;background:linear-gradient(135deg,#e85d04,#f5a623,#f5c842);color:#000000;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;padding:16px 44px;border-radius:50px;letter-spacing:0.5px;box-shadow:0 4px 24px rgba(245,166,35,0.5);">${type !== 'cancel' ? '&#128197; &nbsp; Manage My Booking' : '&#128197; &nbsp; Book a New Time'}</a>
-${type !== 'cancel' ? `<p style="margin:16px 0 0;font-family:Arial,sans-serif;font-size:12px;color:rgba(255,255,255,0.42);line-height:1.7;">Need to move or cancel? Use the button above or call/WhatsApp ${PHONE}.</p>` : ''}
-</td></tr></table>
-<p style="margin:22px 0 0;font-family:Arial,sans-serif;font-size:14px;color:rgba(255,255,255,0.72);line-height:1.7;">Kind regards,<br><strong style="color:#f5c842;">Tidal Tech Solutions &ndash; Appointly</strong></p>
-</td></tr>`)
+${calNote}`)}
+<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" style="padding:30px 0 6px;"><a class="btn" href="${PORTAL}" style="display:inline-block;background-color:#f5a623;background-image:linear-gradient(135deg,#e85d04,#f5a623,#f5c842);color:#000000;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;padding:16px 44px;border-radius:50px;letter-spacing:0.5px;text-align:center;">${type !== 'cancel' ? '&#128197; &nbsp; Manage My Booking' : '&#128197; &nbsp; Book a New Time'}</a></td></tr></table>
+${keep(`${type !== 'cancel' ? `<p style="margin:10px 0 0;font-family:Arial,sans-serif;font-size:12px;color:#7a7a7a;line-height:1.7;text-align:center;">Need to move or cancel? Use the button above or call/WhatsApp ${PHONE}.</p>` : ''}
+<p style="margin:22px 0 0;font-family:Arial,sans-serif;font-size:14px;color:#b8b8b8;line-height:1.7;">Kind regards,<br><strong style="color:#f5c842;">Tidal Tech Solutions &ndash; Appointly</strong></p>`)}
+</td></tr>`
   const subject = `Tidal Tech Solutions – Appointly: ${heading} — ${fmtDate(b.date)} at ${String(b.slot).slice(0, 5)}`
-  return { subject, html }
+  return { subject, html: emailShell(heading, inner) }
 }
 
 // ── The business's own alert for a new online booking or a cancellation ──
@@ -150,18 +160,15 @@ function buildAdminEmail(b: Booking, type: string) {
   const digits = String(b.phone || '').replace(/[^0-9]/g, '')
   const wa = digits.startsWith('0') ? '27' + digits.slice(1) : digits
   const lk = 'color:#00c9b1;text-decoration:none;'
-  const row = (k: string, v: string) => v ? `<tr><td style="padding:7px 16px 7px 0;font-family:Arial,sans-serif;font-size:13px;color:rgba(255,255,255,0.42);width:80px;vertical-align:top;">${k}</td><td style="padding:7px 0;font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;word-break:break-word;">${v}</td></tr>` : ''
+  const row = (k: string, v: string) => v ? `<tr><td class="lbl" style="padding:7px 16px 7px 0;font-family:Arial,sans-serif;font-size:13px;color:#7a7a7a;width:80px;vertical-align:top;">${k}</td><td style="padding:7px 0;font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#ffffff;word-break:break-word;">${v}</td></tr>` : ''
   const phone = b.phone ? `${esc(b.phone)}<br><a href="tel:${esc(b.phone)}" style="${lk}font-size:13px;">Call</a>${wa ? ` &nbsp;&middot;&nbsp; <a href="https://wa.me/${wa}" style="${lk}font-size:13px;">WhatsApp</a>` : ''}` : ''
-  const inner = `<tr><td style="padding:36px 40px 20px;background:#000000;">
-<div style="display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:50px;border:1px solid ${colour};font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${colour};">${status}</div>
-<h1 style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">${esc(b.name || 'A client')}</h1>
-<p style="margin:0 0 22px;font-family:Arial,sans-serif;font-size:15px;color:rgba(255,255,255,0.72);line-height:1.75;">${isNew ? 'just booked a meeting online.' : 'cancelled their meeting.'}</p>
-<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.1);"><tr><td style="padding:12px 20px;"><table cellpadding="0" cellspacing="0" border="0" width="100%">
+  const inner = `<tr><td class="px" style="padding:36px 40px 20px;background-color:#000000;background-image:linear-gradient(#000000,#000000);">${keep(`<div style="display:inline-block;margin:0 0 14px;padding:5px 14px;border-radius:50px;border:1px solid ${colour};font-family:Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:${colour};">${status}</div>
+<h1 class="h1" style="margin:0 0 16px;font-family:Georgia,serif;font-size:26px;font-weight:700;color:#ffffff;line-height:1.3;">${esc(b.name || 'A client')}</h1>
+<p style="margin:0 0 22px;font-family:Arial,sans-serif;font-size:15px;color:#b8b8b8;line-height:1.75;">${isNew ? 'just booked a meeting online.' : 'cancelled their meeting.'}</p>
+<table cellpadding="0" cellspacing="0" border="0" width="100%" style="background-color:#0d0d0d;background-image:linear-gradient(#0d0d0d,#0d0d0d);border-radius:12px;border:1px solid #262626;"><tr><td style="padding:12px 20px;"><table cellpadding="0" cellspacing="0" border="0" width="100%">
 ${row('Day', esc(fmtDate(b.date)))}${row('Time', esc(String(b.slot).slice(0, 5)) + ' (' + MINUTES + ' min)')}${row('With', esc(b.department_name))}${row('Phone', phone)}${row('Email', b.email ? `<a href="mailto:${esc(b.email)}" style="${lk}">${esc(b.email)}</a>` : '')}${row('Company', esc(b.company))}${row('About', esc(b.reason))}
-</table></td></tr></table>
-<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" style="padding:30px 0 6px;">
-<a href="${PORTAL}" style="display:inline-block;background-color:#f5a623;background:linear-gradient(135deg,#e85d04,#f5a623,#f5c842);color:#000000;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;padding:16px 44px;border-radius:50px;letter-spacing:0.5px;box-shadow:0 4px 24px rgba(245,166,35,0.5);">&#128197; &nbsp; Open Appointly</a>
-</td></tr></table>
+</table></td></tr></table>`)}
+<table cellpadding="0" cellspacing="0" border="0" width="100%"><tr><td align="center" style="padding:30px 0 6px;"><a class="btn" href="${PORTAL}" style="display:inline-block;background-color:#f5a623;background-image:linear-gradient(135deg,#e85d04,#f5a623,#f5c842);color:#000000;font-family:Arial,sans-serif;font-size:16px;font-weight:800;text-decoration:none;padding:16px 44px;border-radius:50px;letter-spacing:0.5px;text-align:center;">&#128197; &nbsp; Open Appointly</a></td></tr></table>
 </td></tr>`
   const subject = `${isNew ? 'New booking' : 'Cancelled'}: ${b.name} · ${fmtDate(b.date)} ${String(b.slot).slice(0, 5)}`
   return { subject, html: emailShell(subject, inner) }
