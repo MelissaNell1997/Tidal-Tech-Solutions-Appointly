@@ -343,6 +343,57 @@ async function doLogin(){
   if (error) toast(friendlyError(error), 'error');
 }
 
+/* ── Google sign-in ──
+   Uses Google's own button on appointly.tidaltech.co.za, so Google's pop-up says
+   "Sign in to continue to appointly.tidaltech.co.za" instead of showing the Supabase address.
+   The signed Google token is then handed to Supabase, so it is the same account as before. */
+const GOOGLE_CLIENT_ID = '5543258118-a2p1sunaui726l2943m8dkm2bp9qb9dn.apps.googleusercontent.com';
+let _gRawNonce = null, _gReady = false;
+
+async function _sha256Hex(text){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function _newGoogleNonce(){
+  _gRawNonce = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(24))));
+  return _sha256Hex(_gRawNonce);
+}
+async function initGoogleButton(){
+  try {
+    if (!(window.google && google.accounts && google.accounts.id)) return;
+    google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: _onGoogleCredential,
+      nonce: await _newGoogleNonce(),
+      ux_mode: 'popup',
+      auto_select: false,
+      cancel_on_tap_outside: true,
+      context: 'signin',
+      itp_support: true,
+    });
+    const host = document.getElementById('gsi-btn');
+    if (!host) return;
+    host.innerHTML = '';
+    const width = Math.max(220, Math.min(400, (host.parentElement && host.parentElement.clientWidth) || window.innerWidth - 64));
+    google.accounts.id.renderButton(host, { type:'standard', theme:'outline', size:'large', shape:'pill', text:'continue_with', logo_alignment:'center', width });
+    const fb = document.getElementById('google-fallback'); if (fb) fb.style.display = 'none';
+    _gReady = true;
+  } catch (e) { console.warn('[Google] button not ready, using the backup sign-in:', e); }
+}
+async function _onGoogleCredential(resp){
+  loading(true, 'Signing you in…');
+  const { error } = await _supa.auth.signInWithIdToken({ provider:'google', token: resp.credential, nonce: _gRawNonce });
+  loading(false);
+  if (error) { toast(friendlyError(error), 'error'); }
+  initGoogleButton();   // fresh one-time code for next time
+}
+window.onGoogleLibraryLoad = initGoogleButton;
+window.addEventListener('load', () => { if (!_gReady) initGoogleButton(); });
+// Re-draw the button at the right width when the sign-in screen opens or the phone rotates.
+window.addEventListener('resize', () => { if (_gReady) initGoogleButton(); });
+if (typeof openAuth === 'function') { const _openAuth = openAuth; openAuth = function(t){ _openAuth(t); if (_gReady) setTimeout(initGoogleButton, 0); }; }
+
+// Backup: the old redirect sign-in, used only if Google's button can't load.
 async function googleLogin(){
   const { error } = await _supa.auth.signInWithOAuth({ provider:'google', options:{ redirectTo:SITE_URL } });
   if (error) toast(friendlyError(error), 'error');
