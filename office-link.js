@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ───────── Admin: Office Buddy tab ───────── */
-const OB_URL = 'office/?v=5';
+const OB_URL = 'office/?v=6';
 let _obLoaded = false, _obQueue = [];
 
 function _obFrame(){ return document.getElementById('ob-frame'); }
@@ -162,40 +162,78 @@ function openDoc(kind, id){
   const bank = kind === 'invoice' && B.bank_name ? `<div class="box"><b>Banking details</b><br>${esc(B.bank_name)} · ${esc(B.account_name || B.business_name || '')}<br>Account ${esc(B.account_no || '')}${B.branch_code ? ' · Branch ' + esc(B.branch_code) : ''}<br>Reference: ${esc(no)}</div>` : '';
   const terms = kind === 'invoice' ? B.terms : B.quote_terms;
   _docTitle = `${title} ${no} – ${B.business_name || 'Tidal Tech Solutions'}`;
-  _docHTML = `<div class="doc">
-    <div class="bar"></div>
-    <div class="hd"><div><img src="https://tidaltech.co.za/email/tidaltech-emblem.png?v=3" alt="" width="64" height="64"><div class="biz"><b>${esc(B.business_name || 'Tidal Tech Solutions')}</b><br>${esc(B.phone || '')}${B.email ? ' · ' + esc(B.email) : ''}${B.vat_number ? '<br>VAT No: ' + esc(B.vat_number) : ''}</div></div>
-      <div class="ttl"><h1>${title}</h1><table class="meta"><tr><td>${kind === 'invoice' ? 'Invoice no.' : 'Quote no.'}</td><td>${esc(no)}</td></tr><tr><td>Date</td><td>${esc(dShort(date))}</td></tr>${kind === 'quote' && d.valid_until ? `<tr><td>Valid until</td><td>${esc(dShort(d.valid_until))}</td></tr>` : ''}</table></div></div>
-    <div class="to"><span>${kind === 'invoice' ? 'BILL TO' : 'QUOTE FOR'}</span><b>${esc(C.name || '')}</b>${C.contact_person ? '<br>' + esc(C.contact_person) : ''}${C.email ? '<br>' + esc(C.email) : ''}${C.phone ? '<br>' + esc(C.phone) : ''}${C.customer_code ? '<br>Account: ' + esc(C.customer_code) : ''}</div>
-    ${d.description ? `<p class="desc">${esc(d.description)}</p>` : ''}
-    <table class="lines"><thead><tr><th>Description</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr></thead><tbody>${rows || '<tr><td colspan="4">—</td></tr>'}</tbody></table>
-    <table class="tots">${d.vat_enabled ? `<tr><td>Subtotal</td><td>${money(t.sub)}</td></tr><tr><td>VAT ${+d.vat_rate || 15}%</td><td>${money(t.vat)}</td></tr>` : ''}
-      <tr class="big"><td>${kind === 'invoice' ? 'Total' : 'Quote total'}</td><td>${money(t.total)}</td></tr>
-      ${pays.map(p => `<tr><td>Paid ${esc(dShort(p.payment_date))}${p.reference ? ' (' + esc(p.reference) + ')' : ''}</td><td>-${money(p.amount)}</td></tr>`).join('')}
-      ${kind === 'invoice' ? `<tr class="big"><td>Balance due</td><td>${money(t.bal)}</td></tr>` : ''}</table>
-    ${d.notes ? `<p class="notes">${esc(d.notes).replace(/\n/g, '<br>')}</p>` : ''}
-    ${bank}${terms ? `<p class="terms">${esc(terms).replace(/\n/g, '<br>')}</p>` : ''}
-    <p class="foot">Thank you for your business · Tidal Tech Solutions – Appointly</p></div>`;
+  const L = s => s ? esc(s) + '<br>' : '';
+  const kv = (k, v, b) => v ? `<dt>${k}</dt><dd>${b ? '<b>' + esc(v) + '</b>' : esc(v)}</dd>` : '';
+  const bankBox = kind === 'invoice' && (B.bank_name || B.account_no)
+    ? `<div class="pp-bank"><span class="pp-lbl">Banking details</span><dl>${kv('Account name', B.account_name || B.business_name)}${kv('Bank', B.bank_name)}${kv('Account no.', B.account_no)}${kv('Branch code', B.branch_code)}${kv('Reference', no, true)}</dl></div>`
+    : `<div class="pp-bank"><span class="pp-lbl">Payment</span><p>${kind === 'invoice' ? 'Please use this reference when you pay' : 'Banking details are supplied with your invoice.'}<br>Reference: <b>${esc(no)}</b></p></div>`;
+  let n = 0;
+  const items = t.lines.map(x => `<tr><td class="pp-n">${++n}</td><td>${esc(x.description || '') || '<span class="pp-mute">—</span>'}</td><td class="num">${+x.qty}</td><td class="num">${money(x.unit_price)}</td><td class="num">${money((+x.qty || 0) * (+x.unit_price || 0))}</td></tr>`).join('');
+  const tots = [
+    ...(d.vat_enabled ? [`<tr><td>Subtotal (excl. VAT)</td><td>${money(t.sub)}</td></tr>`, `<tr><td>VAT ${+d.vat_rate || 15}%</td><td>${money(t.vat)}</td></tr>`] : []),
+    kind === 'invoice' ? `<tr class="${pays.length ? 'tot' : 'bal'}"><td>${pays.length ? 'TOTAL' : 'BALANCE DUE'}</td><td>${money(t.total)}</td></tr>` : `<tr class="bal"><td>QUOTE TOTAL</td><td>${money(t.total)}</td></tr>`,
+    ...pays.map(p => `<tr class="pd"><td>Less: ${esc(p.reference || 'Payment')} (${esc(dShort(p.payment_date))})</td><td>-${money(p.amount)}</td></tr>`),
+    ...(kind === 'invoice' && pays.length ? [`<tr class="bal"><td>BALANCE DUE</td><td>${money(t.bal)}</td></tr>`] : []),
+  ].join('');
+  _docHTML = `<div class="paper pp">
+    <div class="pp-hd"><img class="pp-logo" src="${location.origin}/office/logo-full.png?v=1" alt="Tidal Tech Solutions"><div class="pp-ttl"><div class="pp-kind">${title}</div><div class="pp-no">No. ${esc(no)}</div></div></div><div class="pp-rule"></div>
+    <div class="pp-body"><div class="pp-info">
+      <div><span class="pp-lbl">From</span><b>${esc(B.business_name || 'Tidal Tech Solutions')}</b><p>${L(B.owner_name)}${L(B.phone)}${L(B.email)}tidaltech.co.za${B.vat_number ? '<br>VAT No: ' + esc(B.vat_number) : ''}</p></div>
+      <div><span class="pp-lbl">${kind === 'invoice' ? 'Bill to' : 'Quote for'}</span><b>${esc(C.name || '')}</b><p>${C.contact_person ? 'Attn: ' + esc(C.contact_person) + '<br>' : ''}${L(C.phone)}${L(C.email)}${C.customer_code ? 'Account: ' + esc(C.customer_code) : ''}</p></div>
+      <div class="pp-meta"><span class="pp-lbl">Details</span><dl><dt>${kind === 'invoice' ? 'Invoice no.' : 'Quote no.'}</dt><dd>${esc(no)}</dd><dt>Date</dt><dd>${esc(dShort(date))}</dd>${kind === 'quote' && d.valid_until ? `<dt>Valid until</dt><dd>${esc(dShort(d.valid_until))}</dd>` : ''}</dl></div>
+    </div>
+    ${d.description || d.notes ? `<div class="pp-desc"><span class="pp-lbl">Description</span>${d.description ? `<p class="pp-dt">${esc(d.description)}</p>` : ''}${d.notes ? `<p>${esc(d.notes).replace(/\n/g, '<br>')}</p>` : ''}</div>` : ''}
+    <table class="pp-items"><thead><tr><th class="pp-n">#</th><th>Service</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>${items || '<tr><td colspan="5" class="pp-mute">—</td></tr>'}</tbody></table>
+    <div class="pp-sum">${bankBox}<table class="pp-tot">${tots}</table></div>
+    ${terms ? `<div class="pp-terms"><span class="pp-lbl">Terms &amp; conditions</span><p>${esc(terms).replace(/\n/g, '<br>')}</p></div>` : ''}
+    </div><div class="pp-foot"><b>Thank you for your business</b><span>tidaltech.co.za · Creating waves of innovation</span></div></div>`;
   document.getElementById('doc-view').innerHTML = `<style>${DOC_CSS}</style>` + _docHTML;
   openModal('doc-modal');
 }
-const DOC_CSS = `.doc{font-family:Arial,Helvetica,sans-serif;color:#141414;padding:28px 30px;font-size:14px;line-height:1.45}
-.doc .bar{height:5px;margin:-28px -30px 22px;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8)}
-.doc .hd{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-start}
-.doc .hd img{border-radius:50%;display:block;margin-bottom:8px}.doc .biz{color:#444;font-size:13px}.doc .biz b{color:#141414;font-size:16px}
-.doc h1{margin:0 0 8px;font-size:24px;letter-spacing:2px;color:#d9480f;text-align:right}
-.doc .meta td{padding:2px 0 2px 14px;font-size:13px}.doc .meta td:first-child{color:#777}
-.doc .to{margin:22px 0 14px;padding:12px 14px;background:#fff3e6;border-radius:10px}.doc .to span{display:block;font-size:11px;letter-spacing:1.5px;color:#d9480f;font-weight:700;margin-bottom:4px}
-.doc .desc{font-weight:700;margin:6px 0 10px}
-.doc table.lines{width:100%;border-collapse:collapse;margin-top:6px}.doc .lines th{background:#141414;color:#fff;text-align:left;padding:8px 10px;font-size:12px}
-.doc .lines td{padding:8px 10px;border-bottom:1px solid #eee}.doc .r,.doc .lines th.r{text-align:right}
-.doc table.tots{margin:12px 0 0 auto;min-width:260px;border-collapse:collapse}.doc .tots td{padding:5px 10px}.doc .tots td:last-child{text-align:right;white-space:nowrap}
-.doc .tots .big td{font-weight:800;font-size:15px;border-top:2px solid #141414}
-.doc .box{margin-top:18px;padding:12px 14px;border:1px solid #eadfd3;border-radius:10px;font-size:13px}
-.doc .notes,.doc .terms{font-size:12.5px;color:#555;margin-top:14px}.doc .foot{margin-top:22px;text-align:center;color:#999;font-size:11.5px}
-@media print{.doc{padding:0}.doc .bar{margin:0 0 22px}}`;
+const DOC_CSS = `/* ═══ Tidal Tech document design (quotes, invoices, statements) ═══ */
+.paper.pp{padding:0!important;overflow:hidden;border-top:0!important;border-radius:10px;font-family:Helvetica,Arial,sans-serif;color:#141414;font-size:13px;line-height:1.5;background:#fff}
+.pp-hd{background:#000;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 34px}
+.pp-logo{height:128px;width:auto;display:block;margin-left:-8px}
+.pp-ttl{text-align:right}
+.pp-kind{color:#fff;font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:.14em;line-height:1}
+.pp-no{color:#ff8a1f;font-weight:700;font-size:14px;margin-top:10px;letter-spacing:.04em}
+.pp-rule{height:5px;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8)}
+.pp-body{padding:30px 34px 8px}
+.pp-lbl{display:block;color:#d9480f;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.pp-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding-bottom:22px;border-bottom:1px solid #ebe6df}
+.pp-info b{font-size:15px;display:block;margin-bottom:3px}.pp-info p{margin:0;color:#666;font-size:12.5px;line-height:1.6}
+.pp-meta dl,.pp-bank dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:12.5px}
+.pp-meta dt,.pp-bank dt{color:#777}.pp-meta dd,.pp-bank dd{margin:0;text-align:right;font-weight:700}
+.pp-bank dd{text-align:left;font-weight:500}
+.pp-desc{padding:20px 0 4px}.pp-desc p{margin:0 0 4px;color:#555}.pp-desc .pp-dt{color:#141414;font-weight:700;font-size:14px}
+.pp-items{width:100%;border-collapse:collapse;margin-top:22px;font-size:13px}
+.pp-items th{background:#111;color:#fff;text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;font-weight:700}
+.pp-items th:first-child{border-radius:6px 0 0 6px}.pp-items th:last-child{border-radius:0 6px 6px 0}
+.pp-items td{padding:11px 12px;border-bottom:1px solid #eee}.pp-items tbody tr:nth-child(even) td{background:#fcfaf7}
+.pp-items .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pp-items td.num:last-child{font-weight:700}
+.pp-items .pp-n{width:28px;color:#999}.pp-items .grp td{background:#f8f5f1;color:#d9480f;font-weight:700;font-size:11px;letter-spacing:.08em}
+.pp-mute{color:#aaa}
+.pp-sum{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:20px}
+.pp-bank{flex:1;max-width:340px;background:#f8f5f1;border-radius:10px;padding:14px 16px}.pp-bank p{margin:0;color:#666;font-size:12.5px;line-height:1.6}
+.pp-tot{min-width:290px;border-collapse:collapse;font-size:13px}
+.pp-tot td{vertical-align:middle;padding:8px 12px;border-bottom:1px solid #eee}.pp-tot td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pp-tot tr.tot td{font-weight:800;font-size:14px}.pp-tot tr.pd td{color:#1d8a55}
+.pp-tot tr.bal td{background:#000;color:#fff;border:0;padding:14px 16px;font-weight:800;letter-spacing:.06em;font-size:12.5px}
+.pp-tot tr.bal td:first-child{border-radius:8px 0 0 8px}.pp-tot tr.bal td:last-child{border-radius:0 8px 8px 0;color:#ff8a1f;font-size:20px;letter-spacing:0}
+.pp-terms{margin-top:26px;padding-top:18px;border-top:1px solid #ebe6df}.pp-terms p{margin:0;color:#666;font-size:12px}
+.pp-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.pp-tiles div{background:#f8f5f1;border-radius:10px;padding:12px 14px}.pp-tiles small{display:block;color:#777;font-size:11.5px}.pp-tiles b{font-size:18px}
+.pp-tiles .due{background:#000}.pp-tiles .due small{color:#bbb}.pp-tiles .due b{color:#ff8a1f}
+.pp-age th{background:#f8f5f1;color:#777;text-align:center}.pp-age td{text-align:center}
+.pp-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding:16px 34px;border-top:3px solid transparent;border-image:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8) 1;font-size:12px;color:#777}
+.pp-foot b{color:#141414}
+@media(max-width:640px){.pp-hd{padding:16px 18px}.pp-logo{height:70px}.pp-body{padding:20px 18px 6px}.pp-info{grid-template-columns:1fr;gap:16px}
+ .pp-sum{flex-direction:column-reverse;align-items:stretch}.pp-bank{max-width:none}.pp-tot{min-width:0;width:100%}.pp-items{font-size:12px}.pp-items td,.pp-items th{padding:8px 7px}.pp-foot{padding:14px 18px}.paper.pp{margin:0!important;border-radius:8px}}
+
+#doc-view .paper.pp{border-radius:0}
+@media print{body{margin:0}.paper.pp{border-radius:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}`;
 function printDoc(){
   const w = window.open('', '_blank'); if (!w) { toast('Please allow pop-ups to download the PDF.', 'error'); return; }
-  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(_docTitle)}</title><style>${DOC_CSS}@page{margin:16mm}</style></head><body>${_docHTML}<script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script></body></html>`);
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${esc(_docTitle)}</title><style>${DOC_CSS}@page{size:A4;margin:0}</style></head><body>${_docHTML}<script>window.onload=()=>{setTimeout(()=>window.print(),300)}<\/script></body></html>`);
   w.document.close();
 }

@@ -453,6 +453,46 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.005em
  .top .acts{width:100%}}
 @media(min-width:760px){.ah-bg{display:block!important;position:absolute;inset:-60px -40px;width:calc(100% + 80px);height:calc(100% + 120px)}}
 #boot{background:var(--c-dark)}.boot-in{display:flex;flex-direction:column;align-items:center;gap:14px}.boot-in img{animation:bootp 1.6s ease-in-out infinite}.boot-in .sub{color:var(--c-accent-light)!important;letter-spacing:.3em;text-transform:uppercase;font-size:11px;font-weight:600}@keyframes bootp{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ═══ Tidal Tech document design (quotes, invoices, statements) ═══ */
+.paper.pp{padding:0!important;overflow:hidden;border-top:0!important;border-radius:10px;font-family:Helvetica,Arial,sans-serif;color:#141414;font-size:13px;line-height:1.5;background:#fff}
+.pp-hd{background:#000;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 34px}
+.pp-logo{height:128px;width:auto;display:block;margin-left:-8px}
+.pp-ttl{text-align:right}
+.pp-kind{color:#fff;font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:.14em;line-height:1}
+.pp-no{color:#ff8a1f;font-weight:700;font-size:14px;margin-top:10px;letter-spacing:.04em}
+.pp-rule{height:5px;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8)}
+.pp-body{padding:30px 34px 8px}
+.pp-lbl{display:block;color:#d9480f;font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.pp-info{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;padding-bottom:22px;border-bottom:1px solid #ebe6df}
+.pp-info b{font-size:15px;display:block;margin-bottom:3px}.pp-info p{margin:0;color:#666;font-size:12.5px;line-height:1.6}
+.pp-meta dl,.pp-bank dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:12.5px}
+.pp-meta dt,.pp-bank dt{color:#777}.pp-meta dd,.pp-bank dd{margin:0;text-align:right;font-weight:700}
+.pp-bank dd{text-align:left;font-weight:500}
+.pp-desc{padding:20px 0 4px}.pp-desc p{margin:0 0 4px;color:#555}.pp-desc .pp-dt{color:#141414;font-weight:700;font-size:14px}
+.pp-items{width:100%;border-collapse:collapse;margin-top:22px;font-size:13px}
+.pp-items th{background:#111;color:#fff;text-align:left;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;font-weight:700}
+.pp-items th:first-child{border-radius:6px 0 0 6px}.pp-items th:last-child{border-radius:0 6px 6px 0}
+.pp-items td{padding:11px 12px;border-bottom:1px solid #eee}.pp-items tbody tr:nth-child(even) td{background:#fcfaf7}
+.pp-items .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.pp-items td.num:last-child{font-weight:700}
+.pp-items .pp-n{width:28px;color:#999}.pp-items .grp td{background:#f8f5f1;color:#d9480f;font-weight:700;font-size:11px;letter-spacing:.08em}
+.pp-mute{color:#aaa}
+.pp-sum{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:20px}
+.pp-bank{flex:1;max-width:340px;background:#f8f5f1;border-radius:10px;padding:14px 16px}.pp-bank p{margin:0;color:#666;font-size:12.5px;line-height:1.6}
+.pp-tot{min-width:290px;border-collapse:collapse;font-size:13px}
+.pp-tot td{vertical-align:middle;padding:8px 12px;border-bottom:1px solid #eee}.pp-tot td:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pp-tot tr.tot td{font-weight:800;font-size:14px}.pp-tot tr.pd td{color:#1d8a55}
+.pp-tot tr.bal td{background:#000;color:#fff;border:0;padding:14px 16px;font-weight:800;letter-spacing:.06em;font-size:12.5px}
+.pp-tot tr.bal td:first-child{border-radius:8px 0 0 8px}.pp-tot tr.bal td:last-child{border-radius:0 8px 8px 0;color:#ff8a1f;font-size:20px;letter-spacing:0}
+.pp-terms{margin-top:26px;padding-top:18px;border-top:1px solid #ebe6df}.pp-terms p{margin:0;color:#666;font-size:12px}
+.pp-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.pp-tiles div{background:#f8f5f1;border-radius:10px;padding:12px 14px}.pp-tiles small{display:block;color:#777;font-size:11.5px}.pp-tiles b{font-size:18px}
+.pp-tiles .due{background:#000}.pp-tiles .due small{color:#bbb}.pp-tiles .due b{color:#ff8a1f}
+.pp-age th{background:#f8f5f1;color:#777;text-align:center}.pp-age td{text-align:center}
+.pp-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:26px;padding:16px 34px;border-top:3px solid transparent;border-image:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8) 1;font-size:12px;color:#777}
+.pp-foot b{color:#141414}
+@media(max-width:640px){.pp-hd{padding:16px 18px}.pp-logo{height:70px}.pp-body{padding:20px 18px 6px}.pp-info{grid-template-columns:1fr;gap:16px}
+ .pp-sum{flex-direction:column-reverse;align-items:stretch}.pp-bank{max-width:none}.pp-tot{min-width:0;width:100%}.pp-items{font-size:12px}.pp-items td,.pp-items th{padding:8px 7px}.pp-foot{padding:14px 18px}.paper.pp{margin:0!important;border-radius:8px}}
 </style>
 
 <div class="shell">
@@ -884,13 +924,21 @@ function stmtDoc(c){
  return{title:"STATEMENT",meta:[["ACCOUNT NO.",c.code||"-"],["STATEMENT DATE",fd(today())]],c,rows,inv,pd,due:run,ageing:[["Current",R(bk[0])],["31-60 days",R(bk[1])],["61-90 days",R(bk[2])],["90+ days",R(bk[3])]],ref:c.name,file:`Statement_${c.name}_${today()}`.replace(/[^\w]+/g,"_")+".pdf"}
 }
 
-function headHTML(D){const P=S.profile;return `<div class="ph"><img src="${LOGO}" alt="Business logo">
- <div class="r"><div class="doc">${D.title}</div>
- <table class="meta"><tr>${D.meta.map(m=>`<th>${m[0]}</th>`).join("")}</tr><tr>${D.meta.map(m=>`<td>${esc(m[1])}</td>`).join("")}</tr></table>
- <div class="contact"><b>${esc(P.name)}</b><br>${esc(P.phone)} · ${esc(P.email)}<br>${[P.reg?"Company Reg: "+esc(P.reg):"",P.plumberReg?"Reg: "+esc(P.plumberReg):""].filter(Boolean).join(" · ")}${P.vat&&P.vatNo?`<br>VAT No: ${esc(P.vatNo)}`:""}</div></div></div>
- <div class="sec"><div class="bar">${D.billLabel||(D.title==="STATEMENT"?"ACCOUNT":"BILL TO")}</div><div class="bill"><b>${esc(D.c.name)}</b>${D.c.contact?`<br>Attn: ${esc(D.c.contact)}`:""}<br>${esc(D.c.phone)}${D.c.email?` · ${esc(D.c.email)}`:""}<br>${esc(D.c.address)}${cliRegs(D.c)?`<br>${esc(cliRegs(D.c))}`:""}</div></div>`}
-function bankHTML(D){const P=S.profile;return `<div class="bk"><div class="bar">BANKING DETAILS</div><p>${esc(P.accName)}<br>Bank: ${esc(P.bank)}<br>Account no: ${esc(P.acc)} &nbsp; Branch: ${esc(P.branch)}<br>Reference: <b>${esc(D.ref)}</b></p></div>`}
-function footHTML(D,terms){const P=S.profile,tx=D.terms??P.terms;return `${terms&&tx?`<div class="sec fb"><div class="bar">TERMS</div><p>${esc(tx)}</p></div>`:""}<div class="thanks">Thank you for your business!</div>`}
+const DOCLOGO_URL="logo-full.png?v=1";let DOCLOGO=DOCLOGO_URL;
+(()=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);DOCLOGO=c.toDataURL("image/jpeg",.92)}catch(e){}};im.src=DOCLOGO_URL})();
+const PP_WEB="tidaltech.co.za",PP_TAG="Creating waves of innovation";
+function ppLines(a){return a.filter(Boolean).map(esc).join("<br>")}
+function headHTML(D){const P=S.profile,no=D.meta[0]?D.meta[0][1]:"";return `<div class="pp-hd"><img class="pp-logo" src="${DOCLOGO}" alt="${esc(P.name||"Tidal Tech Solutions")}">
+ <div class="pp-ttl"><div class="pp-kind">${D.title}</div>${no&&no!=="-"?`<div class="pp-no">No. ${esc(no)}</div>`:""}</div></div><div class="pp-rule"></div>
+ <div class="pp-body"><div class="pp-info">
+ <div><span class="pp-lbl">From</span><b>${esc(P.name||"Tidal Tech Solutions")}</b><p>${ppLines([P.owner,P.phone,P.email,PP_WEB,P.reg?"Company Reg: "+P.reg:"",P.vat&&P.vatNo?"VAT No: "+P.vatNo:""])}</p></div>
+ <div><span class="pp-lbl">${esc(D.billLabel?D.billLabel.toLowerCase().replace(/^./,x=>x.toUpperCase()):(D.title==="STATEMENT"?"Account":"Bill to"))}</span><b>${esc(D.c.name)}</b><p>${ppLines([D.c.contact?"Attn: "+D.c.contact:"",D.c.phone,D.c.email,D.c.address,cliRegs(D.c)])}</p></div>
+ <div class="pp-meta"><span class="pp-lbl">Details</span><dl>${D.meta.map(m=>`<dt>${esc(m[0].toLowerCase().replace(/^./,x=>x.toUpperCase()))}</dt><dd>${esc(m[1])}</dd>`).join("")}</dl></div>
+ </div>`}
+function bankHTML(D){const P=S.profile;if(!P.bank&&!P.acc)return `<div class="pp-bank pp-bank-empty"><span class="pp-lbl">Payment</span><p>Banking details are supplied with your invoice.<br>Reference: <b>${esc(D.ref)}</b></p></div>`;
+ return `<div class="pp-bank"><span class="pp-lbl">Banking details</span><dl>${[["Account name",P.accName],["Bank",P.bank],["Account no.",P.acc],["Branch code",P.branch]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}<dt>Reference</dt><dd><b>${esc(D.ref)}</b></dd></dl></div>`}
+function footHTML(D,terms){const P=S.profile,tx=D.terms??P.terms;return `${terms&&tx?`<div class="pp-terms"><span class="pp-lbl">Terms &amp; conditions</span><p>${esc(tx).replace(/\n/g,"<br>")}</p></div>`:""}</div>
+ <div class="pp-foot"><b>Thank you for your business</b><span>${PP_WEB} · ${PP_TAG}</span></div>`}
 
 function quoteDoc(q){
  const P=S.profile,c=cli(q.clientId),t=qtot(q),rows=[];
@@ -904,96 +952,104 @@ function quoteDoc(q){
 }
 function paper(i){return paperDoc(invDoc(i))}
 function paperDoc(D){
- return `<div class="paper">${headHTML(D)}
- <div class="sec"><div class="bar">${D.descLabel||"DESCRIPTION"}</div><div class="desc">${D.desc?`<p><b>${esc(D.desc)}</b></p>`:""}${D.notes.map(n=>`<p>${esc(n)}</p>`).join("")}</div></div>
- <div class="sec"><table class="it"><thead><tr><th>Service</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>
- ${D.rows.map(r=>r.grp?`<tr class="grp"><td colspan="4">${r.grp}</td></tr>`:`<tr><td>${esc(r[0])}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join("")}
+ const hasDesc=D.desc||D.notes.length;let n=0;
+ return `<div class="paper pp">${headHTML(D)}
+ ${hasDesc?`<div class="pp-desc"><span class="pp-lbl">${esc((D.descLabel||"Description").toLowerCase().replace(/^./,x=>x.toUpperCase()))}</span>${D.desc?`<p class="pp-dt">${esc(D.desc)}</p>`:""}${D.notes.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:""}
+ <table class="pp-items"><thead><tr><th class="pp-n">#</th><th>Service</th><th class="num">Qty</th><th class="num">Unit price</th><th class="num">Amount</th></tr></thead><tbody>
+ ${D.rows.map(r=>r.grp?`<tr class="grp"><td colspan="5">${r.grp}</td></tr>`:`<tr><td class="pp-n">${++n}</td><td>${esc(r[0])||'<span class="pp-mute">—</span>'}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td></tr>`).join("")}
  </tbody></table>
- <div class="tw">${bankHTML(D)}<table class="tt">${D.totals.map(t=>`<tr class="${t[2]||""}"><td>${esc(t[0])}</td><td>${t[1]}</td></tr>`).join("")}</table></div></div>
+ <div class="pp-sum">${bankHTML(D)}<table class="pp-tot">${D.totals.map(t=>`<tr class="${t[2]||""}"><td>${esc(t[0])}</td><td>${t[1]}</td></tr>`).join("")}</table></div>
  ${footHTML(D,true)}</div>`;
 }
 
 function statement(c){
  const D=stmtDoc(c);
- return `<div class="paper">${headHTML(D)}
- <div class="sum"><div><small>Total invoiced</small><b>${R(D.inv)}</b></div><div><small>Total paid</small><b>${R(D.pd)}</b></div><div><small>Amount due</small><b>${R(D.due)}</b></div></div>
- <div class="sec"><table class="it st"><thead><tr><th>Date</th><th>Details</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>
- ${D.rows.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td>${esc(r[1])}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td></tr>`).join("")}
+ return `<div class="paper pp">${headHTML(D)}
+ <div class="pp-tiles"><div><small>Total invoiced</small><b>${R(D.inv)}</b></div><div><small>Total paid</small><b>${R(D.pd)}</b></div><div class="due"><small>Amount due</small><b>${R(D.due)}</b></div></div>
+ <table class="pp-items"><thead><tr><th>Date</th><th>Details</th><th class="num">Debit</th><th class="num">Credit</th><th class="num">Balance</th></tr></thead><tbody>
+ ${D.rows.map(r=>`<tr><td style="white-space:nowrap">${r[0]}</td><td>${esc(r[1])}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td></tr>`).join("")||'<tr><td colspan="5" class="pp-mute">No activity yet.</td></tr>'}
  </tbody></table>
- <div class="tw">${bankHTML(D)}<table class="tt"><tr class="bal"><td>AMOUNT DUE</td><td>${R(D.due)}</td></tr></table></div></div>
- <div class="sec"><table class="it ag"><thead><tr>${D.ageing.map(a=>`<th>${a[0]}</th>`).join("")}</tr></thead><tbody><tr>${D.ageing.map(a=>`<td>${a[1]}</td>`).join("")}</tr></tbody></table></div>
+ <div class="pp-sum">${bankHTML(D)}<table class="pp-tot"><tr class="bal"><td>AMOUNT DUE</td><td>${R(D.due)}</td></tr></table></div>
+ <table class="pp-items pp-age"><thead><tr>${D.ageing.map(a=>`<th>${a[0]}</th>`).join("")}</tr></thead><tbody><tr>${D.ageing.map(a=>`<td>${a[1]}</td>`).join("")}</tr></tbody></table>
  ${footHTML(D,false)}</div>`;
 }
 
 /* ---- PDF (jsPDF + autoTable) ---- */
 function makePDF(D,kind){
- const PAL=v=>{let s=getComputedStyle(document.documentElement).getPropertyValue(v).trim().replace("#","");if(s.length===3)s=s.split("").map(c=>c+c).join("");const n=parseInt(s||"888888",16);return[(n>>16)&255,(n>>8)&255,n&255]};const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"mm",format:"a4"});
- const P=S.profile,W=210,M=14,CW=W-2*M,navy=PAL("--c-ink"),blue=PAL("--c-primary"),soft=PAL("--c-tint"),ink=PAL("--c-ink"),grey=PAL("--c-mute"),acc=PAL("--c-accent"),ln=PAL("--c-line");
- const T=(t,x,y,o)=>d.text(String(t),x,y,o);
- const bar=(label,y,x=M,w=CW)=>{d.setFillColor(...soft);d.rect(x,y,w,6.5,"F");d.setFont("helvetica","bold");d.setFontSize(9);d.setTextColor(...ink);T(label,x+2,y+4.5)};
- const room=(y,need)=>{if(y+need>284){d.addPage();return 18}return y};
- if(String(LOGO).startsWith("data:"))try{d.addImage(LOGO,LOGO.startsWith("data:image/jpeg")?"JPEG":"PNG",M,10,32,32.5)}catch(e){}
- d.setDrawColor(...acc);d.setLineWidth(.6);d.line(M,6,W-M,6);d.setLineWidth(.2);d.setFont(((window.APP_CONFIG||{}).fonts||{}).documentTitle==="serif"?"times":"helvetica",((window.APP_CONFIG||{}).fonts||{}).documentTitle==="serif"?"normal":"bold");d.setFontSize(22);d.setTextColor(...blue);T(D.title,W-M,19,{align:"right"});
- const mw=D.meta.length*36;
- d.autoTable({startY:23,margin:{left:W-M-mw},tableWidth:mw,head:[D.meta.map(m=>m[0])],body:[D.meta.map(m=>m[1])],theme:"grid",
-  styles:{fontSize:8.5,cellPadding:1.8,lineColor:ln,lineWidth:.2,textColor:ink},headStyles:{fillColor:soft,textColor:ink,fontStyle:"bold"}});
- let y=d.lastAutoTable.finalY+5;
- d.setFontSize(8.5);d.setTextColor(...grey);d.setFont("helvetica","bold");T(P.name,W-M,y,{align:"right"});d.setFont("helvetica","normal");
- const cl=[P.phone+"  |  "+P.email,[P.reg?"Company Reg: "+P.reg:"",P.plumberReg?"Reg: "+P.plumberReg:""].filter(Boolean).join("  |  ")].filter(Boolean).concat(P.vat&&P.vatNo?["VAT No: "+P.vatNo]:[]);
- cl.forEach((l,k)=>T(l,W-M,y+4.2*(k+1),{align:"right"}));
- y=Math.max(48,y+4.2*cl.length+6);
- bar(D.billLabel||(kind==="statement"?"ACCOUNT":"BILL TO"),y);y+=11;
- d.setTextColor(...ink);d.setFont("helvetica","bold");d.setFontSize(11);T(D.c.name,M+2,y);d.setFont("helvetica","normal");d.setFontSize(9);
- [D.c.contact?"Attn: "+D.c.contact:"",[D.c.phone,D.c.email].filter(Boolean).join("  |  "),D.c.address,cliRegs(D.c)].filter(Boolean).forEach(l=>{y+=4.5;T(l,M+2,y)});
- y+=7;
- const tbl={theme:"plain",styles:{fontSize:9,cellPadding:1.6,textColor:ink,lineColor:ln},headStyles:{fillColor:soft,textColor:blue,fontStyle:"bold"},bodyStyles:{lineWidth:{bottom:.2}}};
+ const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"mm",format:"a4"});
+ const P=S.profile,W=210,M=16,CW=W-2*M;
+ const BLK=[0,0,0],INK=[20,20,20],MUTE=[110,110,110],LINE=[230,226,220],ORG=[217,72,15],AMB=[255,138,31],SOFT=[248,245,241];
+ const T=(t,x,y,o)=>d.text(String(t??""),x,y,o);
+ const lbl=(t,x,y)=>{d.setFont("helvetica","bold");d.setFontSize(7.2);d.setTextColor(...ORG);T(String(t).toUpperCase(),x,y,{charSpace:.6})};
+ const STOPS=[[232,93,4],[245,166,35],[245,200,66],[0,201,177],[0,180,216]];
+ const rule=(y,h)=>{const n=80;for(let k=0;k<n;k++){const f=k/(n-1)*(STOPS.length-1),i=Math.min(Math.floor(f),STOPS.length-2),t=f-i;const c=STOPS[i].map((v,j)=>Math.round(v+(STOPS[i+1][j]-v)*t));d.setFillColor(...c);d.rect(k*W/n,y,W/n+.2,h,"F")}};
+ const room=(y,need)=>{if(y+need>276){d.addPage();return 20}return y};
+ const cap=s=>String(s).toLowerCase().replace(/^./,x=>x.toUpperCase());
+ // header band
+ d.setFillColor(...BLK);d.rect(0,0,W,44,"F");
+ if(String(DOCLOGO).startsWith("data:"))try{d.addImage(DOCLOGO,"JPEG",M-4,3,70,70/1.726)}catch(e){}
+ d.setFont("helvetica","bold");d.setFontSize(24);d.setTextColor(255,255,255);
+ const cs=1.2,tw=d.getTextWidth(D.title)+cs*(D.title.length-1);T(D.title,W-M-tw,22,{charSpace:cs});
+ const no=D.meta[0]?D.meta[0][1]:"";if(no&&no!=="-"){d.setFontSize(11);d.setTextColor(...AMB);T("No. "+no,W-M,30,{align:"right"})}
+ rule(44,1.6);
+ // info: from / client / details
+ let y=56;const cw=CW/3;
+ const col=(x,label,name,lines)=>{lbl(label,x,y);d.setFont("helvetica","bold");d.setFontSize(10.5);d.setTextColor(...INK);let yy=y+6;d.splitTextToSize(name||"",cw-6).forEach(l=>{T(l,x,yy);yy+=4.8});
+  d.setFont("helvetica","normal");d.setFontSize(8.6);d.setTextColor(...MUTE);lines.filter(Boolean).forEach(l=>d.splitTextToSize(l,cw-6).forEach(s=>{T(s,x,yy);yy+=4.2}));return yy};
+ const y1=col(M,"From",P.name||"Tidal Tech Solutions",[P.owner,P.phone,P.email,PP_WEB,P.reg?"Company Reg: "+P.reg:"",P.vat&&P.vatNo?"VAT No: "+P.vatNo:""]);
+ const y2=col(M+cw,D.billLabel?cap(D.billLabel):(kind==="statement"?"Account":"Bill to"),D.c.name,[D.c.contact?"Attn: "+D.c.contact:"",D.c.phone,D.c.email,D.c.address,cliRegs(D.c)]);
+ const mx=M+2*cw;lbl("Details",mx,y);let y3=y+6;
+ D.meta.forEach(m=>{d.setFont("helvetica","normal");d.setFontSize(8.6);d.setTextColor(...MUTE);T(cap(m[0]),mx,y3);d.setFont("helvetica","bold");d.setTextColor(...INK);T(m[1],W-M,y3,{align:"right"});y3+=5});
+ y=Math.max(y1,y2,y3)+4;d.setDrawColor(...LINE);d.setLineWidth(.3);d.line(M,y,W-M,y);y+=8;
+ const tbl={theme:"plain",styles:{fontSize:9,cellPadding:{top:2.6,bottom:2.6,left:2.5,right:2.5},textColor:INK,lineColor:LINE},
+  headStyles:{fillColor:[17,17,17],textColor:[255,255,255],fontStyle:"bold",fontSize:8},bodyStyles:{lineWidth:{bottom:.25}},alternateRowStyles:{fillColor:[252,250,247]}};
  if(kind!=="statement"){
-  bar(D.descLabel||"DESCRIPTION",y);y+=11;d.setFontSize(9);d.setTextColor(...ink);
-  if(D.desc){d.setFont("helvetica","bold");d.splitTextToSize(D.desc,CW-4).forEach(l=>{y=room(y,5);T(l,M+2,y);y+=4.4});y+=1}
-  d.setFont("helvetica","normal");
-  D.notes.forEach(n=>{d.splitTextToSize(n,CW-4).forEach(l=>{y=room(y,5);T(l,M+2,y);y+=4.4});y+=1.2});
-  y+=3;
-  const body=D.rows.map(r=>r.grp?[{content:r.grp,colSpan:4,styles:{fillColor:soft,textColor:blue,fontStyle:"bold",fontSize:8}}]:r);
-  d.autoTable({...tbl,startY:y,margin:{left:M,right:M,top:18},head:[["Service","Qty","Unit price","Amount"]],body,
-   columnStyles:{1:{halign:"right",cellWidth:16},2:{halign:"right",cellWidth:28},3:{halign:"right",cellWidth:30}},
-   didParseCell:x=>{if(x.section==="head"&&x.column.index>0)x.cell.styles.halign="right"}});
+  if(D.desc||D.notes.length){lbl(D.descLabel?cap(D.descLabel):"Description",M,y);y+=6;d.setFontSize(9.5);d.setTextColor(...INK);
+   if(D.desc){d.setFont("helvetica","bold");d.splitTextToSize(D.desc,CW).forEach(l=>{y=room(y,5);T(l,M,y);y+=4.6});y+=1}
+   d.setFont("helvetica","normal");d.setFontSize(9);d.setTextColor(...MUTE);D.notes.forEach(n=>{d.splitTextToSize(n,CW).forEach(l=>{y=room(y,5);T(l,M,y);y+=4.4});y+=1});y+=4}
+  let n=0;const body=D.rows.map(r=>r.grp?[{content:r.grp,colSpan:5,styles:{fillColor:SOFT,textColor:ORG,fontStyle:"bold",fontSize:8}}]:[String(++n),r[0]||"—",r[1],r[2],r[3]]);
+  d.autoTable({...tbl,startY:y,margin:{left:M,right:M,top:20},head:[["#","SERVICE","QTY","UNIT PRICE","AMOUNT"]],body,
+   columnStyles:{0:{cellWidth:9,textColor:MUTE},2:{halign:"right",cellWidth:16},3:{halign:"right",cellWidth:30},4:{halign:"right",cellWidth:32,fontStyle:"bold"}},
+   didParseCell:x=>{if(x.section==="head"&&x.column.index>1)x.cell.styles.halign="right"}});
  }else{
-  const sw=CW/3;[["Total invoiced",R(D.inv)],["Total paid",R(D.pd)],["Amount due",R(D.due)]].forEach((s,k)=>{const x=M+k*sw;
-   if(k===2){d.setFillColor(...soft);d.rect(x,y,sw,13,"F");d.setTextColor(...blue)}else{d.setDrawColor(...soft);d.rect(x,y,sw,13);d.setTextColor(...ink)}
-   d.setFont("helvetica","normal");d.setFontSize(8);T(s[0],x+3,y+5);d.setFont("helvetica","bold");d.setFontSize(11);T(s[1],x+3,y+10.5)});
-  y+=19;
-  d.autoTable({...tbl,startY:y,margin:{left:M,right:M,top:18},head:[["Date","Details","Debit","Credit","Balance"]],body:D.rows,
-   columnStyles:{0:{cellWidth:20},2:{halign:"right",cellWidth:26},3:{halign:"right",cellWidth:26},4:{halign:"right",cellWidth:28}},
+  const sw=(CW-8)/3;[["Total invoiced",R(D.inv)],["Total paid",R(D.pd)],["Amount due",R(D.due)]].forEach((s,k)=>{const x=M+k*(sw+4);
+   d.setFillColor(...(k===2?BLK:SOFT));d.roundedRect(x,y,sw,15,2,2,"F");d.setFont("helvetica","normal");d.setFontSize(7.8);d.setTextColor(...(k===2?[200,200,200]:MUTE));T(s[0],x+4,y+5.5);
+   d.setFont("helvetica","bold");d.setFontSize(12);d.setTextColor(...(k===2?AMB:INK));T(s[1],x+4,y+11.8)});
+  y+=22;
+  d.autoTable({...tbl,startY:y,margin:{left:M,right:M,top:20},head:[["DATE","DETAILS","DEBIT","CREDIT","BALANCE"]],body:D.rows.length?D.rows:[["","No activity yet.","","",""]],
+   columnStyles:{0:{cellWidth:22},2:{halign:"right",cellWidth:26},3:{halign:"right",cellWidth:26},4:{halign:"right",cellWidth:28,fontStyle:"bold"}},
    didParseCell:x=>{if(x.section==="head"&&x.column.index>1)x.cell.styles.halign="right"}});
  }
  const tt=kind!=="statement"?D.totals:[["AMOUNT DUE",R(D.due),"bal"]];
- let ty=d.lastAutoTable.finalY;
- const bankH=31;if(ty+Math.max(bankH,tt.length*8)>282){d.addPage();ty=18}
- const pg=d.getNumberOfPages();
- d.autoTable({startY:ty,margin:{left:W-M-84,right:M,top:18},tableWidth:84,body:tt.map(t=>[t[0],t[1]]),theme:"plain",
-  styles:{fontSize:9.5,cellPadding:1.8,textColor:ink,lineColor:ln},bodyStyles:{lineWidth:{bottom:.2}},columnStyles:{1:{halign:"right",fontStyle:"bold"}},
-  didParseCell:x=>{const k=tt[x.row.index][2];if(k==="tot"){x.cell.styles.fillColor=soft;x.cell.styles.fontStyle="bold";x.cell.styles.fontSize=10.5}
-   if(k==="bal"){x.cell.styles.fillColor=soft;x.cell.styles.textColor=blue;x.cell.styles.fontStyle="bold";x.cell.styles.fontSize=11}
+ let ty=d.lastAutoTable.finalY+4;
+ const bankRows=(P.bank||P.acc)?[P.accName,P.bank,P.acc,P.branch].filter(Boolean).length+1:2,bankH=14+bankRows*4.3;if(ty+Math.max(bankH,tt.length*9)>276){d.addPage();ty=20}
+ const pg=d.getNumberOfPages(),TW=82;
+ d.autoTable({startY:ty,margin:{left:W-M-TW,right:M,top:20},tableWidth:TW,body:tt.map(t=>[t[0],t[1]]),theme:"plain",
+  styles:{fontSize:9.2,cellPadding:{top:2.2,bottom:2.2,left:3,right:3},textColor:INK,lineColor:LINE},bodyStyles:{lineWidth:{bottom:.25}},columnStyles:{1:{halign:"right",fontStyle:"bold"}},
+  didParseCell:x=>{const k=tt[x.row.index][2];if(k==="tot"){x.cell.styles.fontStyle="bold";x.cell.styles.fontSize=10}
+   if(k==="bal"){x.cell.styles.fillColor=BLK;x.cell.styles.textColor=x.column.index?AMB:[255,255,255];x.cell.styles.fontStyle="bold";x.cell.styles.fontSize=x.column.index?12.5:9.5;x.cell.styles.cellPadding={top:4,bottom:4,left:4,right:4};x.cell.styles.lineWidth=0;x.cell.styles.valign="middle"}
    if(k==="pd")x.cell.styles.textColor=[29,138,85]}});
- // banking details sit to the left of the totals
- d.setPage(pg);const by=ty+4,bw=CW-84-8;
- bar("BANKING DETAILS",by,M,bw);
- d.setFont("helvetica","normal");d.setFontSize(8.5);d.setTextColor(...grey);
- [P.accName,"Bank: "+P.bank,"Account no: "+P.acc+"   Branch: "+P.branch].forEach((l,k)=>T(l,M+2,by+11+k*4.2));
- d.setFont("helvetica","bold");d.setTextColor(...ink);T("Reference: "+D.ref,M+2,by+11+3*4.2);
+ // banking / payment box to the left of the totals
+ d.setPage(pg);const by=ty,bw=CW-TW-8;
+ d.setFillColor(...SOFT);d.roundedRect(M,by,bw,bankH-2,2,2,"F");lbl(P.bank||P.acc?"Banking details":"Payment",M+4,by+6);
+ d.setFontSize(8.4);let ly=by+11.5;
+ const kv=(k,v,b)=>{d.setFont("helvetica","normal");d.setTextColor(...MUTE);T(k,M+4,ly);d.setFont("helvetica",b?"bold":"normal");d.setTextColor(...INK);T(v,M+32,ly);ly+=4.3};
+ if(P.bank||P.acc){[["Account name",P.accName],["Bank",P.bank],["Account no.",P.acc],["Branch code",P.branch]].filter(x=>x[1]).forEach(x=>kv(x[0],x[1]))}
+ else{d.setFont("helvetica","normal");d.setTextColor(...MUTE);T("Banking details are supplied with your invoice.",M+4,ly);ly+=4.3}
+ kv("Reference",D.ref,true);
  d.setPage(d.getNumberOfPages());
- y=Math.max(d.lastAutoTable.finalY,by+bankH-4)+5;
+ y=Math.max(d.lastAutoTable.finalY,by+bankH)+6;
  if(kind==="statement"){
   y=room(y,18);
-  d.autoTable({startY:y,margin:{left:M,right:M},head:[D.ageing.map(a=>a[0])],body:[D.ageing.map(a=>a[1])],theme:"grid",
-   styles:{fontSize:8.5,halign:"center",cellPadding:1.8,lineColor:soft,lineWidth:.2,textColor:ink},headStyles:{fillColor:soft,textColor:ink,fontStyle:"bold",halign:"center"}});
+  d.autoTable({startY:y,margin:{left:M,right:M},head:[D.ageing.map(a=>a[0].toUpperCase())],body:[D.ageing.map(a=>a[1])],theme:"plain",
+   styles:{fontSize:8.8,halign:"center",cellPadding:2.4,textColor:INK},headStyles:{fillColor:SOFT,textColor:MUTE,fontStyle:"bold",fontSize:7.5,halign:"center"}});
  }else{
-  const tx=D.terms??P.terms;if(tx){d.setFontSize(8);const terms=d.splitTextToSize(tx,CW-4);y=room(y,10+terms.length*3.8);
-  bar("TERMS",y);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(...grey);terms.forEach((l,k)=>T(l,M+2,y+10.5+k*3.8))}
+  const tx=D.terms??P.terms;if(tx){d.setFontSize(8.2);const terms=d.splitTextToSize(tx,CW);y=room(y,10+terms.length*3.9);
+  lbl("Terms & conditions",M,y);d.setFont("helvetica","normal");d.setFontSize(8.2);d.setTextColor(...MUTE);terms.forEach((l,k)=>T(l,M,y+5.5+k*3.9))}
  }
  const n=d.getNumberOfPages();
- for(let p=1;p<=n;p++){d.setPage(p);d.setDrawColor(...ln);d.line(M,286,W-M,286);d.setFont("helvetica","bold");d.setFontSize(9);d.setTextColor(...blue);
-  T("Thank you for your business!",W/2,291,{align:"center"});d.setFont("helvetica","normal");d.setFontSize(7.5);d.setTextColor(...grey);T(`Page ${p} of ${n}`,W-M,291,{align:"right"})}
+ for(let p=1;p<=n;p++){d.setPage(p);rule(282,.8);d.setFont("helvetica","bold");d.setFontSize(8.6);d.setTextColor(...INK);T("Thank you for your business",M,288);
+  d.setFont("helvetica","normal");d.setFontSize(7.6);d.setTextColor(...MUTE);T(PP_WEB+"  ·  "+PP_TAG,W/2,288,{align:"center"});T(`Page ${p} of ${n}`,W-M,288,{align:"right"})}
  return d;
 }
 const pdfFor=(kind,id)=>{const D=kind==="statement"?stmtDoc(S.clients.find(c=>c.id===id)):kind==="quote"?quoteDoc(S.quotes.find(q=>q.id===id)):invDoc(S.invoices.find(i=>i.id===id));const doc=makePDF(D,kind);const blob=doc.output("blob");return{name:D.file,blob,file:new File([blob],D.file,{type:"application/pdf"})}};
