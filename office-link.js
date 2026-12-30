@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ───────── Admin: Office Buddy tab ───────── */
-const OB_URL = 'office/?v=10';
+const OB_URL = 'office/?v=11';
 let _obLoaded = false, _obQueue = [];
 
 function _obFrame(){ return document.getElementById('ob-frame'); }
@@ -42,11 +42,11 @@ function obOpenClient(c){
 }
 
 /* ───────── One admin menu for Appointly + Office Buddy ───────── */
-const OB_SIDE = { dash:'dashboard', quotes:'quotes', quote:'quotes', invoices:'invoices', invoice:'invoices', clients:'clients', client:'clients', payments:'payments', sales:'sales', profile:'profile' };
+const OB_SIDE = { agreements:'agreements', agreement:'agreements', dash:'dashboard', quotes:'quotes', quote:'quotes', invoices:'invoices', invoice:'invoices', clients:'clients', client:'clients', payments:'payments', sales:'sales', profile:'profile' };
 let _obView = 'dash';
 function admMark(key){
   document.querySelectorAll('[data-side]').forEach(b => b.classList.toggle('on', b.dataset.side === key));
-  const more = ['clients','payments','sales','profile'].includes(key);
+  const more = ['agreements','clients','payments','sales','profile'].includes(key);
   document.querySelectorAll('#bottom-nav-admin [data-side="more"]').forEach(b => b.classList.toggle('on', more));
 }
 function admGo(key){

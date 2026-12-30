@@ -459,7 +459,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.005em
 .pp-hd{background:#000;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 34px}
 .pp-logo{height:128px;width:auto;display:block;margin-left:-8px}
 .pp-ttl{text-align:right}
-.pp-kind{color:#fff;font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:.14em;line-height:1}
+.pp-kind{color:#fff;font-size:clamp(20px,3.2vw,30px);font-weight:800;letter-spacing:.14em;line-height:1}
 .pp-no{color:#ff8a1f;font-weight:700;font-size:14px;margin-top:10px;letter-spacing:.04em}
 .pp-rule{height:5px;background:linear-gradient(90deg,#e85d04,#f5a623,#f5c842,#00c9b1,#00b4d8)}
 .pp-body{padding:30px 34px 8px}
@@ -493,6 +493,26 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.005em
 .pp-foot b{color:#141414}
 @media(max-width:640px){.pp-hd{padding:16px 18px}.pp-logo{height:70px}.pp-body{padding:20px 18px 6px}.pp-info{grid-template-columns:1fr;gap:16px}
  .pp-sum{flex-direction:column-reverse;align-items:stretch}.pp-bank{max-width:none}.pp-tot{min-width:0;width:100%}.pp-items{font-size:12px}.pp-items td,.pp-items th{padding:8px 7px}.pp-foot{padding:14px 18px}.paper.pp{margin:0!important;border-radius:8px}}
+
+/* client search */
+.cpick{position:relative;margin-top:6px}
+.cpick .cp-in{width:100%;padding-left:38px!important}
+.cpick .cp-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--mute);pointer-events:none}.cpick .cp-ic svg{width:18px;height:18px;display:block}
+.cp-list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;max-height:320px;overflow:auto;background:var(--card,#17171a);border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55);padding:6px}
+.cp-opt{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:9px 12px;border-radius:9px;cursor:pointer}
+.cp-opt b{display:block;font-size:14px}.cp-opt small{display:block;color:var(--mute);font-size:12px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cp-opt.hi,.cp-opt:hover{background:color-mix(in srgb,var(--c-accent) 16%,transparent)}
+.cp-opt.cur b::after{content:" ✓";color:var(--c-accent)}
+.cp-new{color:var(--c-accent);font-weight:700;border-top:1px solid var(--line);border-radius:0 0 9px 9px;margin-top:4px}
+.cp-empty{padding:10px 12px;color:var(--mute);font-size:13px}
+/* agreements */
+.pp-clauses{margin-top:28px;padding-top:6px;border-top:1px solid #ebe6df}
+.pp-cl{margin-top:18px;break-inside:avoid}.pp-cl h4{margin:0 0 6px;font-size:14px;color:#141414}.pp-cl h4 span{color:#d9480f;margin-right:4px}
+.pp-cl p{margin:0 0 6px;color:#444;font-size:12.5px;line-height:1.6;display:flex;gap:10px}.pp-cn{flex:0 0 30px;color:#999;font-size:11.5px;padding-top:1px}
+.pp-sign{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px;padding-top:22px;border-top:1px solid #ebe6df;break-inside:avoid}
+.pp-sign b{display:block;font-size:14px;margin-bottom:4px}.pp-sl{border-bottom:1px solid #aaa;height:36px}
+.pp-sll{display:block;color:#888;font-size:11px;margin:3px 0 4px}
+@media(max-width:640px){.pp-sign{grid-template-columns:1fr;gap:24px}}
 </style>
 
 <div class="shell">
@@ -563,7 +583,7 @@ wa:'<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d=
 
 const DEFAULT_PROFILE={name:"",owner:"",phone:"",email:"",reg:"",plumberReg:"",vat:false,vatNo:"",bank:"",acc:"",branch:"",accName:"",prefix:"",nextInv:1,nextJob:0,nextQuote:1,quoteTerms:"This quote is valid for 30 days. Any work outside the agreed scope will be quoted separately.",terms:"Payment is due within 7 days of the invoice date.",logoPath:null,currency:"ZAR"};
 const DEFAULT_ITEMS=[];
-let S={profile:{...DEFAULT_PROFILE},clients:[],jobs:[],invoices:[],quotes:[],items:[],payments:[]};
+let S={profile:{...DEFAULT_PROFILE},clients:[],jobs:[],invoices:[],quotes:[],items:[],payments:[],agreements:[]};
 const h=null;
 let route={v:"dash",id:null,tab:"edit"};
 
@@ -587,9 +607,9 @@ function menu(open){const d=$("#drawer");d.classList.toggle("on",open);d.setAttr
 addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
 function go(v,id=null,tab="edit"){menu(false);route={v,id,tab};render();window.scrollTo(0,0)}
 
-const NAV=[["dash","Dashboard"],["quotes","Quotes"],["invoices","Invoices"],["clients","Clients"],["payments","Payments"],["sales","Sales"],["profile","Profile"]];
-const NI={sales:I.sales,dash:I.dash,quotes:I.quote,jobs:I.jobs,invoices:I.inv,clients:I.cli,payments:I.pay,profile:I.prof};
-const sect=()=>({job:"jobs",invoice:"invoices",quote:"quotes",client:"clients"}[route.v]||route.v);
+const NAV=[["dash","Dashboard"],["quotes","Quotes"],["invoices","Invoices"],["agreements","Agreements"],["clients","Clients"],["payments","Payments"],["sales","Sales"],["profile","Profile"]];
+const NI={agreements:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h4"/><path d="m15 17 1.5 1.5L19 16"/></svg>',sales:I.sales,dash:I.dash,quotes:I.quote,jobs:I.jobs,invoices:I.inv,clients:I.cli,payments:I.pay,profile:I.prof};
+const sect=()=>({job:"jobs",invoice:"invoices",quote:"quotes",client:"clients",agreement:"agreements"}[route.v]||route.v);
 function navs(){
  $("#sidenav").innerHTML=NAV.map(([k,t])=>`<button class="nav ${sect()===k?"on":""}" data-go="${k}">${NI[k]}${t}</button>`).join("");
  const BN=["dash","quotes","invoices","clients"];
@@ -758,7 +778,7 @@ function vQuote(){
  if(route.tab==="view")return head+paperDoc(quoteDoc(q));
  return head+`<div class="grid">
   <div class="card">
-   <label class="f">Client<select data-qf="clientId">${S.clients.map(x=>`<option value="${x.id}" ${x.id===q.clientId?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+   <label class="f">Client${cliPick("qf",q.clientId)}</label>
    <div class="grid" style="gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))">
     <label class="f">Quote no.<input type="number" data-qf="no" value="${q.no}"></label>
     <label class="f">Date<input type="date" data-qf="date" value="${q.date}"></label>
@@ -805,7 +825,7 @@ function vJob(){
  <div style="display:flex;gap:8px;flex-wrap:wrap">${j.invoiceId?`<button class="btn ghost" data-go="invoice" data-id="${j.invoiceId}">View invoice</button>`:`<button class="btn" data-act="toinv" data-id="${j.id}">Create invoice from job</button>`}</div></div>
  <div class="grid g2">
   <div class="card">
-   <label class="f">Client<select data-jf="clientId">${S.clients.map(c=>`<option value="${c.id}" ${c.id===j.clientId?"selected":""}>${esc(c.name)}</option>`).join("")}</select></label>
+   <label class="f">Client${cliPick("jf",j.clientId)}</label>
    <div class="grid g2" style="gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
     <label class="f">Date<input type="date" data-jf="date" value="${j.date}"></label>
     <label class="f">Status<select data-jf="status">${Object.entries(JS).map(([k,[t]])=>`<option value="${k}" ${k===j.status?"selected":""}>${t}</option>`).join("")}</select></label>
@@ -841,7 +861,7 @@ function vInvoice(){
  if(route.tab==="view")return head+paper(i);
  return head+`<div class="grid g2">
   <div class="card">
-   <label class="f">Client<select data-if="clientId">${S.clients.map(x=>`<option value="${x.id}" ${x.id===i.clientId?"selected":""}>${esc(x.name)}</option>`).join("")}</select></label>
+   <label class="f">Client${cliPick("if",i.clientId)}</label>
    <div class="grid" style="gap:0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
     <label class="f">Invoice no.<input type="number" data-if="no" value="${i.no}"></label>
     <label class="f">Date<input type="date" data-if="date" value="${i.date}"></label>
@@ -876,7 +896,7 @@ function vClient(){
  const b=inv.reduce((t,i)=>t+tot(i).bal,0),billed=inv.reduce((t,i)=>t+tot(i).total,0);
  const tabs=`<div class="tabs" style="margin-bottom:16px"><button class="${route.tab!=="stmt"?"on":""}" data-tab="edit">Details</button><button class="${route.tab==="stmt"?"on":""}" data-tab="stmt">Statement</button></div>`;
  const head=`<div class="top"><div><h1>${esc(c.name)}</h1><p class="sub">${c.code?`<b style="letter-spacing:.08em">${esc(c.code)}</b> · `:""}Billed ${R(billed)} · Owes <b style="color:${b>0?"var(--bad)":"var(--ok)"}">${R(b)}</b></p></div>
- <div class="acts"><button class="btn ghost" data-act="newquotefor" data-id="${c.id}">+ Quote</button><button class="btn ghost" data-act="newinvfor" data-id="${c.id}">+ Invoice</button><button class="btn ghost" data-act="pdf" data-id="${c.id}" data-kind="statement">${I.pdf} PDF</button><button class="btn wa" data-act="send" data-id="${c.id}" data-kind="statement">${I.wa} Send statement</button></div></div>${tabs}`;
+ <div class="acts"><button class="btn ghost" data-act="newquotefor" data-id="${c.id}">+ Quote</button><button class="btn ghost" data-act="newinvfor" data-id="${c.id}">+ Invoice</button><button class="btn ghost" data-act="newagrfor" data-id="${c.id}">+ Agreement</button><button class="btn ghost" data-act="pdf" data-id="${c.id}" data-kind="statement">${I.pdf} PDF</button><button class="btn wa" data-act="send" data-id="${c.id}" data-kind="statement">${I.wa} Send statement</button></div></div>${tabs}`;
  if(route.tab==="stmt")return head+statement(c);
  const ed=route.tab==="editcli",dis=ed?"":" disabled";
  const fld=(lab,k,type="text")=>`<label class="f">${lab}<input type="${type}" data-cf="${k}" value="${esc(c[k]||"")}"${dis}${ed?"":` placeholder="—"`}></label>`;
@@ -974,6 +994,202 @@ function statement(c){
  ${footHTML(D,false)}</div>`;
 }
 
+
+
+/* ================= Client search: type and pick from suggestions ================= */
+function cliPick(attr,id){const c=S.clients.find(x=>x.id===id);
+ return `<div class="cpick"><input class="cp-in" data-cpfor="${attr}" value="${esc(c?c.name:"")}" placeholder="Type a name, phone or email…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list"><span class="cp-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input type="hidden" data-${attr}="clientId" value="${id||""}"><div class="cp-list" role="listbox" hidden></div></div>`}
+function cpMatches(q){q=(q||"").trim().toLowerCase();const dig=q.replace(/\D/g,"");
+ const sc=c=>{const n=(c.name||"").toLowerCase();if(!q)return 1;if(n.startsWith(q))return 3;if(n.includes(q)||(c.contact||"").toLowerCase().includes(q))return 2;
+  if((c.email||"").toLowerCase().includes(q)||(c.code||"").toLowerCase().includes(q)||(dig.length>2&&(c.phone||"").replace(/\D/g,"").includes(dig)))return 1;return 0};
+ return S.clients.map(c=>[sc(c),c]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name)).slice(0,8).map(x=>x[1])}
+function cpDraw(box,open=true){const inp=box.querySelector(".cp-in"),list=box.querySelector(".cp-list"),q=inp.value.trim(),cur=box.querySelector("input[type=hidden]").value;
+ const sel=S.clients.find(c=>c.id===cur),m=cpMatches(sel&&sel.name===q?"":q);
+ list.innerHTML=m.map((c,k)=>`<button type="button" class="cp-opt${k===0?" hi":""}${c.id===cur?" cur":""}" data-cpid="${c.id}" role="option"><b>${esc(c.name)}</b><small>${esc([c.contact,c.phone,c.email].filter(Boolean).join(" · ")||"No contact details")}</small></button>`).join("")
+  +(q&&!S.clients.some(c=>c.name.toLowerCase()===q.toLowerCase())?`<button type="button" class="cp-opt cp-new" data-cpnew="1">+ Add “${esc(q)}” as a new client</button>`:"")
+  +(!m.length&&!q?`<div class="cp-empty">No clients yet</div>`:"");
+ list.hidden=!open;inp.setAttribute("aria-expanded",open?"true":"false")}
+function cpChoose(box,cid){const hid=box.querySelector("input[type=hidden]"),c=S.clients.find(x=>x.id===cid);if(!c)return;
+ hid.value=cid;box.querySelector(".cp-in").value=c.name;box.querySelector(".cp-list").hidden=true;
+ hid.dispatchEvent(new Event("input",{bubbles:true}));render();toast("Client: "+c.name)}
+document.addEventListener("focusin",e=>{if(e.target.classList?.contains("cp-in")){e.target.select();cpDraw(e.target.closest(".cpick"))}});
+document.addEventListener("input",e=>{if(e.target.classList?.contains("cp-in"))cpDraw(e.target.closest(".cpick"))});
+document.addEventListener("keydown",e=>{const t=e.target;if(!t.classList?.contains("cp-in"))return;const box=t.closest(".cpick"),o=[...box.querySelectorAll(".cp-opt")],k=o.findIndex(x=>x.classList.contains("hi"));
+ if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(box.querySelector(".cp-list").hidden)cpDraw(box);const n=o.length?(k+(e.key==="ArrowDown"?1:-1)+o.length)%o.length:-1;o.forEach((x,i)=>x.classList.toggle("hi",i===n));o[n]?.scrollIntoView({block:"nearest"})}
+ else if(e.key==="Enter"){e.preventDefault();o[k<0?0:k]?.dispatchEvent(new MouseEvent("mousedown",{bubbles:true}))}
+ else if(e.key==="Escape"){box.querySelector(".cp-list").hidden=true}});
+document.addEventListener("mousedown",e=>{const o=e.target.closest(".cp-opt");if(!o)return;e.preventDefault();const box=o.closest(".cpick");
+ if(o.dataset.cpid)cpChoose(box,o.dataset.cpid);
+ else if(o.dataset.cpnew){const name=box.querySelector(".cp-in").value.trim();if(!name)return;const c={id:uid(),name,contact:"",phone:"",email:"",address:"",vatNo:"",regNo:"",code:"",notes:"",appointlyUserId:null};S.clients.push(c);S.clients.sort((a,b)=>a.name.localeCompare(b.name));cpChoose(box,c.id);toast("New client added: "+name+" – add their details on the Clients page")}});
+document.addEventListener("focusout",e=>{if(!e.target.classList?.contains("cp-in"))return;const box=e.target.closest(".cpick");setTimeout(()=>{if(!box.isConnected||box.contains(document.activeElement))return;box.querySelector(".cp-list").hidden=true;
+ const c=S.clients.find(x=>x.id===box.querySelector("input[type=hidden]").value);e.target.value=c?c.name:""},120)});
+
+/* ================= Service agreements (Appointly / Office Buddy / both) ================= */
+const PLAN_DEF={solo:["Solo","1 staff member / user",499,999],team:["Team","Up to 5 staff members / users",1200,1699],business:["Business","Bigger teams – custom set-up",2500,2999]};
+const PROD={appointly:["Appointly","Online appointment booking"],officebuddy:["Office Buddy","Quotes, invoices & statements"]};
+const PROD_DESC={
+ appointly:"Appointly – a branded online booking page and admin portal: live availability, a diary per staff member, booking confirmations and calendar invites by email, reminders, walk-in and phone bookings, and a client list.",
+ officebuddy:"Office Buddy – quotes, invoices, statements and payment tracking: the client's logo and banking details on every document, a shared client list and price list, PDFs sent by WhatsApp or email, and sales reports."};
+function planPrice(prod,plan,which){ // which: 2 = monthly, 3 = setup. Prices come from the price list when they're there.
+ const n=PROD[prod][0].toLowerCase(),p=PLAN_DEF[plan][0].toLowerCase();
+ const it=S.items.find(t=>{const d=(t.d||"").toLowerCase();return d.startsWith(n)&&d.includes(p)&&(which===3?d.includes("setup"):!d.includes("setup"))});
+ return it?+it.p:PLAN_DEF[plan][which];
+}
+const agrNo=a=>"SA"+a.no;
+const agrProds=a=>a.products==="both"?["appointly","officebuddy"]:[a.products];
+const agrName=a=>a.products==="both"?"Appointly & Office Buddy":PROD[a.products][0];
+const AGS={draft:["Draft","p-open"],sent:["Sent","p-prog"],signed:["Signed","p-done"],ended:["Ended","p-inv"]};
+function agrLines(a){return agrProds(a).map(p=>{const pl=p==="appointly"?a.aPlan:a.oPlan;return{p,plan:pl,name:PROD[p][0]+" – "+PLAN_DEF[pl][0]+" plan",sub:PLAN_DEF[pl][1],setup:+(p==="appointly"?a.aSetup:a.oSetup)||0,monthly:+(p==="appointly"?a.aMonthly:a.oMonthly)||0}})}
+function agrTotHTML(a){const T=agrTot(a);return `<div><span>Total once-off setup</span><b>${R(T.setup)}</b></div><div class="big"><span>Monthly fee</span><span>${R(T.monthly)}</span></div>`}
+function agrTot(a){const L=agrLines(a);return{setup:L.reduce((t,x)=>t+x.setup,0),monthly:L.reduce((t,x)=>t+x.monthly,0)}}
+function newAgreement(cid){
+ if(!S.clients.length){toast("Add your first client, then create the agreement");go("clients");return}
+ const a={id:uid(),no:Math.max(1,...S.agreements.map(x=>+x.no+1)),clientId:cid||S.clients[0].id,products:"appointly",aPlan:"solo",oPlan:"solo",
+  aMonthly:planPrice("appointly","solo",2),aSetup:planPrice("appointly","solo",3),oMonthly:planPrice("officebuddy","solo",2),oSetup:planPrice("officebuddy","solo",3),
+  start:today(),term:"monthly",trial:0,notice:30,notes:"",status:"draft",signed:null,sent:null};
+ S.agreements.push(a);go("agreement",a.id);toast("New agreement "+agrNo(a))}
+function agrClauses(a){
+ const P=S.profile,biz=P.name||"Tidal Tech Solutions",c=cli(a.clientId),T=agrTot(a),L=agrLines(a),n=+a.notice||30,tr=+a.trial||0;
+ const fixed=a.term==="12months";
+ return [
+  ["The services",[`${biz} ("we", "us") will provide ${c.name} ("you", "the client") with the software listed in the schedule above, on the plan(s) shown.`,...L.map(x=>PROD_DESC[x.p]),"The software runs online. We host it, keep it updated and back it up. You use it through a web browser on a phone, tablet or computer."]],
+  ["Start date and term",[`This agreement starts on ${fdl(a.start)}.`,
+   tr?`The first ${tr} month${tr>1?"s are":" is"} a free trial: no monthly fee is charged during the trial. The monthly fee starts on ${fdl(addMonths(a.start,tr))}.`:"",
+   fixed?`After ${tr?"the trial":"the start date"}, the agreement runs for a fixed term of 12 months. After the 12 months it carries on month to month, and either party can end it by giving ${n} days' written notice.`
+        :`The agreement runs month to month. There is no long contract: either party can end it at any time by giving ${n} days' written notice.`].filter(Boolean)],
+  ["Fees and payment",[`The once-off setup fee of ${R(T.setup)} is payable before setup starts. It covers setting up your branding, business details, staff, services and banking details. Once setup has started, the setup fee is not refundable.`,
+   `The monthly fee of ${R(T.monthly)} is payable in advance, by the 7th day of each month, by EFT into the bank account on our invoice, using your invoice number as the reference.`,
+   P.vat?"Prices include VAT where shown.":`${biz} is not registered for VAT, so no VAT is charged.`,
+   "Prices stay the same for the first 12 months. After that we may change them, but only after giving you at least 30 days' written notice."]],
+  ["Late payment",["If a monthly fee is not paid within 14 days of its due date, we will remind you in writing. If it is still unpaid 7 days after that reminder, we may pause your access until the account is up to date. Your data is kept safe while access is paused."]],
+  ["What we do",["We set up the software for you and show you how to use it.",`We give support by WhatsApp, phone or email, Monday to Friday, 08:00–16:00 (public holidays excluded). We aim to reply within one business day.`,"We take reasonable care to keep the software running, secure and backed up. Planned maintenance is done outside business hours where possible.","Changes or extra features that are not part of your plan are quoted separately before any work is done."]],
+  ["What you do",["Give us correct business details, and keep them up to date.","Keep your passwords private, and tell us straight away if you think someone else has used your account.","Use the software lawfully, and get your own clients' permission before you message them or store their details."]],
+  ["Your data and privacy",["Your business information and your clients' details belong to you. We only use them to provide the services to you, and we treat them as confidential, in line with the Protection of Personal Information Act (POPIA).",`If this agreement ends, we will give you an export of your data if you ask within 30 days. After that, we delete it.`]],
+  ["Ownership of the software",[`The software, its design and code belong to ${biz}. While this agreement is active and paid up, you have the right to use it for your business. Your logo, content and data stay yours.`]],
+  ["Liability",["We do our best to keep the software available and correct, but we cannot promise it will never be interrupted. We are not responsible for indirect losses such as lost profits, or for problems caused by your internet connection, devices or third-party services.","Our total responsibility under this agreement is limited to the fees you paid us in the 3 months before the claim."]],
+  ["Ending the agreement",[`Either party can end the agreement by giving ${n} days' written notice${fixed?" once the 12-month fixed term has passed":""}.`,"Either party can also end it straight away by written notice if the other party seriously breaks this agreement and does not fix it within 14 days of being asked to.","Fees for the notice period are still payable. Fees already paid are not refunded."]],
+  ...(a.notes?[["Special terms",a.notes.split("\n").map(x=>x.trim()).filter(Boolean)]]:[]),
+  ["General",["This document is the whole agreement between the parties. Any change must be in writing and accepted by both parties. Written notice can be given by email to the addresses in this agreement.","This agreement is governed by the laws of the Republic of South Africa."]]
+ ];
+}
+const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function fdl(s){if(!s)return"";const[y,m,d]=s.split("-");return `${+d} ${MON[+m-1]} ${y}`}
+function addMonths(s,n){const[y,m,d]=s.split("-").map(Number);const x=new Date(Date.UTC(y,m-1+n,d));return x.toISOString().slice(0,10)}
+function agrDoc(a){const c=cli(a.clientId);return{title:"SERVICE AGREEMENT",billLabel:"CLIENT",meta:[["AGREEMENT NO.",agrNo(a)],["DATE",fd(a.signed||a.sent||today())],["START DATE",fd(a.start)],["TERM",a.term==="12months"?"12 months":"Month to month"]],c,file:`Service_Agreement_${agrNo(a)}_${c.name}`.replace(/[^\w]+/g,"_")+".pdf"}}
+function agrPaper(a){
+ const D=agrDoc(a),T=agrTot(a),L=agrLines(a),P=S.profile,c=cli(a.clientId),tr=+a.trial||0;
+ return `<div class="paper pp">${headHTML(D)}
+ <div class="pp-desc"><span class="pp-lbl">Schedule of services</span><p class="pp-dt">${esc(agrName(a))}</p></div>
+ <table class="pp-items"><thead><tr><th>Product &amp; plan</th><th class="num">Once-off setup</th><th class="num">Monthly fee</th></tr></thead><tbody>
+ ${L.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="pp-mute">${esc(x.sub)}</span></td><td class="num">${R(x.setup)}</td><td class="num">${R(x.monthly)}</td></tr>`).join("")}
+ </tbody></table>
+ <div class="pp-sum"><div class="pp-bank"><span class="pp-lbl">Payment</span><p>Setup fee: before setup starts<br>Monthly fee: in advance, by the 7th${tr?`<br>Free trial: ${tr} month${tr>1?"s":""}, monthly fee from ${esc(fd(addMonths(a.start,tr)))}`:""}</p></div>
+ <table class="pp-tot"><tr><td>Total once-off setup</td><td>${R(T.setup)}</td></tr><tr class="bal"><td>MONTHLY FEE</td><td>${R(T.monthly)}</td></tr></table></div>
+ <div class="pp-clauses">${agrClauses(a).map(([h,ps],k)=>`<div class="pp-cl"><h4><span>${k+1}.</span> ${esc(h)}</h4>${ps.map((p,j)=>`<p><span class="pp-cn">${k+1}.${j+1}</span>${esc(p)}</p>`).join("")}</div>`).join("")}</div>
+ <div class="pp-sign">
+  <div><span class="pp-lbl">For the client</span><b>${esc(c.name)}</b><div class="pp-sl"></div><small class="pp-sll">Full name</small><div class="pp-sl"></div><small class="pp-sll">Signature</small><div class="pp-sl"></div><small class="pp-sll">Date</small></div>
+  <div><span class="pp-lbl">For ${esc(P.name||"Tidal Tech Solutions")}</span><b>${esc(P.owner||"Melissa Nell")}, Director</b><div class="pp-sl"></div><small class="pp-sll">Signature</small><div class="pp-sl"></div><small class="pp-sll">Date</small></div>
+ </div>
+ </div><div class="pp-foot"><b>Thank you for choosing ${esc(P.name||"Tidal Tech Solutions")}</b><span>${PP_WEB} · ${PP_TAG}</span></div></div>`;
+}
+function agrRow(a){const[s,c]=AGS[a.status]||AGS.draft,t=agrTot(a);
+ return `<div class="row" data-go="agreement" data-id="${a.id}"><div class="grow"><div class="t">Agreement ${agrNo(a)} · ${esc(cli(a.clientId).name)}</div><div class="m">${esc(agrName(a))} · starts ${fd(a.start)}</div></div><div style="text-align:right"><b>${R(t.monthly)}<small style="font-weight:500;color:var(--mute)"> /month</small></b><div><span class="pill ${c}">${s}</span></div></div></div>`}
+function vAgreements(){
+ const all=[...S.agreements].sort((a,b)=>b.no-a.no),act=all.filter(a=>a.status==="signed");
+ return `<div class="top"><div><h1>Agreements</h1><p class="sub">${act.length} signed · ${R(act.reduce((t,a)=>t+agrTot(a).monthly,0))} a month in signed agreements</p></div><button class="btn" data-act="newagr">+ New agreement</button></div>
+ ${all.length?`<div class="card">${all.map(agrRow).join("")}</div>`:`<div class="card"><p class="sub" style="margin:0">No agreements yet. Tap <b>+ New agreement</b> to set one up for Appointly, Office Buddy, or both together.</p></div>`}`;
+}
+function vAgreement(){
+ const a=S.agreements.find(x=>x.id===route.id);if(!a)return vAgreements();
+ const[s,c]=AGS[a.status]||AGS.draft,T=agrTot(a);
+ const tabs=`<div class="tabs"><button class="${route.tab==="edit"?"on":""}" data-tab="edit">Edit</button><button class="${route.tab==="view"?"on":""}" data-tab="view">Preview</button></div>`;
+ const dec=a.status==="signed"?`<div class="card qdec ok"><div class="grow"><b>Signed${a.signed?" on "+fd(a.signed):""}.</b> This agreement is active.</div><div class="acts"><button class="btn ghost sm" data-act="agrend" data-id="${a.id}">Mark as ended</button><button class="btn ghost sm" data-act="agrreopen" data-id="${a.id}">Undo</button></div></div>`
+  :a.status==="ended"?`<div class="card qdec"><div class="grow"><b>Ended.</b> Kept for your records.</div><button class="btn ghost sm" data-act="agrreopen" data-id="${a.id}">Reopen</button></div>`
+  :`<div class="card qdec"><div class="grow"><b>Has the client signed?</b></div><div class="acts"><button class="btn" data-act="agrsigned" data-id="${a.id}">Signed</button></div></div>`;
+ const head=`<div class="top"><div><h1>Agreement ${agrNo(a)}</h1><p class="sub">${esc(cli(a.clientId).name)} · <span class="pill ${c}">${s}</span></p></div>
+  <div class="acts"><button class="btn ghost" data-act="pdf" data-id="${a.id}" data-kind="agreement">${I.pdf} PDF</button><button class="btn wa" data-act="send" data-id="${a.id}" data-kind="agreement">${I.wa} Send agreement</button></div></div>
+  ${dec}<div style="margin:16px 0">${tabs}</div>`;
+ if(route.tab==="view")return head+agrPaper(a);
+ const planSel=(f,v)=>`<select data-af="${f}">${Object.entries(PLAN_DEF).map(([k,p])=>`<option value="${k}" ${k===v?"selected":""}>${p[0]} – ${p[1]}</option>`).join("")}</select>`;
+ const prodCard=(p,plf,mf,sf)=>`<div class="card"><h2>${PROD[p][0]}</h2><p class="sub" style="margin:-6px 0 12px">${PROD[p][1]}</p>
+  <label class="f">Plan${planSel(plf,a[plf])}</label>
+  <div class="grid" style="gap:0 12px;grid-template-columns:repeat(2,minmax(0,1fr))"><label class="f">Monthly fee (${CS()})<input type="number" inputmode="decimal" data-af="${mf}" value="${a[mf]}"></label><label class="f">Once-off setup (${CS()})<input type="number" inputmode="decimal" data-af="${sf}" value="${a[sf]}"></label></div></div>`;
+ return head+`<div class="grid">
+  <div class="card"><h2>Agreement</h2>
+   <label class="f">Client${cliPick("af",a.clientId)}</label>
+   <label class="f">Products<select data-af="products"><option value="appointly" ${a.products==="appointly"?"selected":""}>Appointly only</option><option value="officebuddy" ${a.products==="officebuddy"?"selected":""}>Office Buddy only</option><option value="both" ${a.products==="both"?"selected":""}>Both – Appointly &amp; Office Buddy</option></select></label>
+   <div class="grid" style="gap:0 12px;grid-template-columns:repeat(2,minmax(0,1fr))">
+    <label class="f">Agreement no.<input type="number" data-af="no" value="${a.no}"></label><label class="f">Start date<input type="date" data-af="start" value="${a.start}"></label>
+    <label class="f">Term<select data-af="term"><option value="monthly" ${a.term==="monthly"?"selected":""}>Month to month</option><option value="12months" ${a.term==="12months"?"selected":""}>12-month fixed term</option></select></label>
+    <label class="f">Free trial (months)<input type="number" min="0" max="12" data-af="trial" value="${a.trial}"></label>
+    <label class="f">Notice period (days)<input type="number" min="0" data-af="notice" value="${a.notice}"></label>
+   </div>
+   <label class="f">Special terms (optional, one per line)<textarea data-af="notes" placeholder="e.g. Includes 2 extra staff diaries at no cost">${esc(a.notes)}</textarea></label>
+  </div>
+  <div>${agrProds(a).map(p=>p==="appointly"?prodCard(p,"aPlan","aMonthly","aSetup"):prodCard(p,"oPlan","oMonthly","oSetup")).join("")}
+   <div class="card" style="margin-top:16px"><div class="totals" id="agtot">${agrTotHTML(a)}</div></div>
+   ${S.agreements.length>1||a.status==="draft"?`<button class="btn ghost sm" style="color:var(--bad);margin-top:6px" data-act="agrdel" data-id="${a.id}">${route.del===a.id?"Tap again to delete":"Delete agreement"}</button>`:""}
+  </div></div>`;
+}
+/* PDF */
+function makeAgreementPDF(a){
+ const D=agrDoc(a),kind="agreement";
+ const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"mm",format:"a4"});
+ const P=S.profile,W=210,M=16,CW=W-2*M;
+ const BLK=[0,0,0],INK=[20,20,20],MUTE=[110,110,110],LINE=[230,226,220],ORG=[217,72,15],AMB=[255,138,31],SOFT=[248,245,241];
+ const T=(t,x,y,o)=>d.text(String(t??""),x,y,o);
+ const lbl=(t,x,y)=>{d.setFont("helvetica","bold");d.setFontSize(7.2);d.setTextColor(...ORG);T(String(t).toUpperCase(),x,y,{charSpace:.6})};
+ const STOPS=[[232,93,4],[245,166,35],[245,200,66],[0,201,177],[0,180,216]];
+ const rule=(y,h)=>{const n=80;for(let k=0;k<n;k++){const f=k/(n-1)*(STOPS.length-1),i=Math.min(Math.floor(f),STOPS.length-2),t=f-i;const c=STOPS[i].map((v,j)=>Math.round(v+(STOPS[i+1][j]-v)*t));d.setFillColor(...c);d.rect(k*W/n,y,W/n+.2,h,"F")}};
+ const room=(y,need)=>{if(y+need>276){d.addPage();return 20}return y};
+ const cap=s=>String(s).toLowerCase().replace(/^./,x=>x.toUpperCase());
+ // header band
+ d.setFillColor(...BLK);d.rect(0,0,W,44,"F");
+ if(String(DOCLOGO).startsWith("data:"))try{d.addImage(DOCLOGO,"JPEG",M-4,3,70,70/1.897)}catch(e){}
+ d.setFont("helvetica","bold");d.setFontSize(D.title.length>12?19:24);d.setTextColor(255,255,255);
+ const cs=1.2,tw=d.getTextWidth(D.title)+cs*(D.title.length-1);T(D.title,W-M-tw,22,{charSpace:cs});
+ const no=D.meta[0]?D.meta[0][1]:"";if(no&&no!=="-"){d.setFontSize(11);d.setTextColor(...AMB);T("No. "+no,W-M,30,{align:"right"})}
+ rule(44,1.6);
+ // info: from / client / details
+ let y=56;const cw=CW/3;
+ const col=(x,label,name,lines)=>{lbl(label,x,y);d.setFont("helvetica","bold");d.setFontSize(10.5);d.setTextColor(...INK);let yy=y+6;d.splitTextToSize(name||"",cw-6).forEach(l=>{T(l,x,yy);yy+=4.8});
+  d.setFont("helvetica","normal");d.setFontSize(8.6);d.setTextColor(...MUTE);lines.filter(Boolean).forEach(l=>d.splitTextToSize(l,cw-6).forEach(s=>{T(s,x,yy);yy+=4.2}));return yy};
+ const y1=col(M,"From",P.name||"Tidal Tech Solutions",[P.owner,P.phone,P.email,PP_WEB,P.reg?"Company Reg: "+P.reg:"",P.vat&&P.vatNo?"VAT No: "+P.vatNo:""]);
+ const y2=col(M+cw,D.billLabel?cap(D.billLabel):(kind==="statement"?"Account":"Bill to"),D.c.name,[D.c.contact?"Attn: "+D.c.contact:"",D.c.phone,D.c.email,D.c.address,cliRegs(D.c)]);
+ const mx=M+2*cw;lbl("Details",mx,y);let y3=y+6;
+ D.meta.forEach(m=>{d.setFont("helvetica","normal");d.setFontSize(8.6);d.setTextColor(...MUTE);T(cap(m[0]),mx,y3);d.setFont("helvetica","bold");d.setTextColor(...INK);T(m[1],W-M,y3,{align:"right"});y3+=5});
+ y=Math.max(y1,y2,y3)+4;d.setDrawColor(...LINE);d.setLineWidth(.3);d.line(M,y,W-M,y);y+=8;
+ const tbl={theme:"plain",styles:{fontSize:9,cellPadding:{top:2.6,bottom:2.6,left:2.5,right:2.5},textColor:INK,lineColor:LINE},
+  headStyles:{fillColor:[17,17,17],textColor:[255,255,255],fontStyle:"bold",fontSize:8},bodyStyles:{lineWidth:{bottom:.25}},alternateRowStyles:{fillColor:[252,250,247]}};
+ const L=agrLines(a),Tt=agrTot(a);
+ lbl("Schedule of services",M,y);y+=6;d.setFont("helvetica","bold");d.setFontSize(10.5);d.setTextColor(...INK);T(agrName(a),M,y);y+=5;
+ d.autoTable({...tbl,startY:y,margin:{left:M,right:M,top:20},head:[["PRODUCT & PLAN","ONCE-OFF SETUP","MONTHLY FEE"]],
+  body:L.map(x=>[{content:x.name+"\n"+x.sub},R(x.setup),R(x.monthly)]),
+  columnStyles:{1:{halign:"right",cellWidth:36},2:{halign:"right",cellWidth:36,fontStyle:"bold"}},
+  didParseCell:x=>{if(x.section==="head"&&x.column.index>0)x.cell.styles.halign="right"}});
+ let ty=d.lastAutoTable.finalY+4;const TW=82,tr=+a.trial||0;
+ const tt=[["Total once-off setup",R(Tt.setup)],["MONTHLY FEE",R(Tt.monthly),"bal"]];
+ d.autoTable({startY:ty,margin:{left:W-M-TW,right:M},tableWidth:TW,body:tt.map(t=>[t[0],t[1]]),theme:"plain",
+  styles:{fontSize:9.2,cellPadding:{top:2.2,bottom:2.2,left:3,right:3},textColor:INK,lineColor:LINE},bodyStyles:{lineWidth:{bottom:.25}},columnStyles:{1:{halign:"right",fontStyle:"bold"}},
+  didParseCell:x=>{if(tt[x.row.index][2]==="bal"){x.cell.styles.fillColor=BLK;x.cell.styles.textColor=x.column.index?AMB:[255,255,255];x.cell.styles.fontStyle="bold";x.cell.styles.fontSize=x.column.index?12.5:9.5;x.cell.styles.cellPadding={top:4,bottom:4,left:4,right:4};x.cell.styles.lineWidth=0;x.cell.styles.valign="middle"}}});
+ const bw=CW-TW-8,pl=["Setup fee: before setup starts","Monthly fee: in advance, by the 7th"].concat(tr?[`Free trial: ${tr} month${tr>1?"s":""}, monthly fee from ${fd(addMonths(a.start,tr))}`]:[]);
+ d.setFillColor(...SOFT);d.roundedRect(M,ty,bw,12+pl.length*4.4,2,2,"F");lbl("Payment",M+4,ty+6);d.setFont("helvetica","normal");d.setFontSize(8.4);d.setTextColor(...INK);pl.forEach((l,k)=>T(l,M+4,ty+11.5+k*4.4));
+ y=Math.max(d.lastAutoTable.finalY,ty+12+pl.length*4.4)+9;
+ agrClauses(a).forEach(([h,ps],k)=>{
+  y=room(y,13);d.setFont("helvetica","bold");d.setFontSize(9.4);d.setTextColor(...ORG);T(`${k+1}.`,M,y);d.setTextColor(...INK);T(h,M+7,y);y+=4.6;
+  d.setFont("helvetica","normal");d.setFontSize(8.3);
+  ps.forEach((p,j)=>{const ls=d.splitTextToSize(p,CW-12);y=room(y,ls.length*3.7+1);d.setTextColor(...MUTE);T(`${k+1}.${j+1}`,M+1,y);d.setTextColor(50,50,50);ls.forEach((l,q)=>T(l,M+12,y+q*3.7));y+=ls.length*3.7+1.3});
+  y+=1.8});
+ y=room(y,46)+4;const half=(CW-10)/2,c=cli(a.clientId);
+ [[M,"For the client",c.name,["Full name","Signature","Date"]],[M+half+10,"For "+(P.name||"Tidal Tech Solutions"),(P.owner||"Melissa Nell")+", Director",["Signature","Date"]]].forEach(([x,lab,nm,ls])=>{
+  lbl(lab,x,y);d.setFont("helvetica","bold");d.setFontSize(10);d.setTextColor(...INK);T(nm,x,y+6);
+  ls.forEach((l,k)=>{const yy=y+18+k*10;d.setDrawColor(170,170,170);d.setLineWidth(.3);d.line(x,yy,x+half,yy);d.setFont("helvetica","normal");d.setFontSize(7.5);d.setTextColor(...MUTE);T(l,x,yy+3.5)})});
+ const n=d.getNumberOfPages();
+ for(let p=1;p<=n;p++){d.setPage(p);rule(282,.8);d.setFont("helvetica","bold");d.setFontSize(8.6);d.setTextColor(...INK);T("Thank you for your business",M,288);
+  d.setFont("helvetica","normal");d.setFontSize(7.6);d.setTextColor(...MUTE);T(PP_WEB+"  ·  "+PP_TAG,W/2,288,{align:"center"});T(`Page ${p} of ${n}`,W-M,288,{align:"right"})}
+ return d;
+}
+
 /* ---- PDF (jsPDF + autoTable) ---- */
 function makePDF(D,kind){
  const {jsPDF}=window.jspdf;const d=new jsPDF({unit:"mm",format:"a4"});
@@ -988,7 +1204,7 @@ function makePDF(D,kind){
  // header band
  d.setFillColor(...BLK);d.rect(0,0,W,44,"F");
  if(String(DOCLOGO).startsWith("data:"))try{d.addImage(DOCLOGO,"JPEG",M-4,3,70,70/1.897)}catch(e){}
- d.setFont("helvetica","bold");d.setFontSize(24);d.setTextColor(255,255,255);
+ d.setFont("helvetica","bold");d.setFontSize(D.title.length>12?19:24);d.setTextColor(255,255,255);
  const cs=1.2,tw=d.getTextWidth(D.title)+cs*(D.title.length-1);T(D.title,W-M-tw,22,{charSpace:cs});
  const no=D.meta[0]?D.meta[0][1]:"";if(no&&no!=="-"){d.setFontSize(11);d.setTextColor(...AMB);T("No. "+no,W-M,30,{align:"right"})}
  rule(44,1.6);
@@ -1052,7 +1268,7 @@ function makePDF(D,kind){
   d.setFont("helvetica","normal");d.setFontSize(7.6);d.setTextColor(...MUTE);T(PP_WEB+"  ·  "+PP_TAG,W/2,288,{align:"center"});T(`Page ${p} of ${n}`,W-M,288,{align:"right"})}
  return d;
 }
-const pdfFor=(kind,id)=>{const D=kind==="statement"?stmtDoc(S.clients.find(c=>c.id===id)):kind==="quote"?quoteDoc(S.quotes.find(q=>q.id===id)):invDoc(S.invoices.find(i=>i.id===id));const doc=makePDF(D,kind);const blob=doc.output("blob");return{name:D.file,blob,file:new File([blob],D.file,{type:"application/pdf"})}};
+const pdfFor=(kind,id)=>{if(kind==="agreement"){const a=S.agreements.find(x=>x.id===id),D=agrDoc(a),blob=makeAgreementPDF(a).output("blob");return{name:D.file,blob,file:new File([blob],D.file,{type:"application/pdf"})}}const D=kind==="statement"?stmtDoc(S.clients.find(c=>c.id===id)):kind==="quote"?quoteDoc(S.quotes.find(q=>q.id===id)):invDoc(S.invoices.find(i=>i.id===id));const doc=makePDF(D,kind);const blob=doc.output("blob");return{name:D.file,blob,file:new File([blob],D.file,{type:"application/pdf"})}};
 window.__pdfFor=pdfFor;
 let DL=null;try{window.claude?.use?.("downloads").then(x=>DL=x).catch(()=>{})}catch(e){}
 async function savePDF(p){
@@ -1101,7 +1317,7 @@ document.addEventListener("input",e=>{if(e.target.id==="cliq"){route.q=e.target.
 let __codesDone=false;
 function render(){BRAND();if(!__codesDone&&S.clients.length){__codesDone=true;if(fixCodes())setTimeout(()=>{try{schedule()}catch(e){}},50)}
  navs();
- const v={sales:vSales,dash:vDash,quotes:vQuotes,quote:vQuote,jobs:vJobs,job:vJob,invoices:vInvoices,invoice:vInvoice,clients:vClients,client:vClient,payments:vPayments,profile:vProfile}[route.v]||vDash;
+ const v={sales:vSales,dash:vDash,quotes:vQuotes,quote:vQuote,agreements:vAgreements,agreement:vAgreement,jobs:vJobs,job:vJob,invoices:vInvoices,invoice:vInvoice,clients:vClients,client:vClient,payments:vPayments,profile:vProfile}[route.v]||vDash;
  $("#view").innerHTML=v();
  try{if(window.top!==window.self)parent.postMessage({ob:"route",v:route.v},location.origin)}catch(e){}
  h?.snapshot(()=>({S,route}));
@@ -1177,14 +1393,16 @@ function sendModal(id,kind){
  const P=S.profile;let c,msg;
  if(kind==="statement"){c=S.clients.find(x=>x.id===id);const D=stmtDoc(c);
   msg=`Hi ${c.contact||c.name},\n\nPlease find your statement from ${P.name} attached (PDF).\nAmount due: ${R(D.due)}\n\nBanking: ${P.bank} | Acc ${P.acc} | Branch ${P.branch}\n\nThank you,\n${P.owner}`}
+ else if(kind==="agreement"){const a=S.agreements.find(x=>x.id===id),t=agrTot(a);c=cli(a.clientId);
+  msg=`Hi ${c.contact||c.name},\n\nThank you for choosing ${P.name}. Please find service agreement ${agrNo(a)} for ${agrName(a)} attached (PDF).\nOnce-off setup: ${R(t.setup)}\nMonthly fee: ${R(t.monthly)}${+a.trial?`\nFree trial: ${a.trial} month${a.trial>1?"s":""}`:""}\nStart date: ${fd(a.start)}\n\nPlease read through it, sign and send a copy back to me. Let me know if you have any questions.\n\nThank you,\n${P.owner}`}
  else if(kind==="quote"){const q=S.quotes.find(x=>x.id===id),t=qtot(q);c=cli(q.clientId);
   msg=`Hi ${c.contact||c.name},\n\nThank you for the opportunity. Please find quote ${qno(q)} from ${P.name} attached (PDF).\n${q.description?q.description+"\n":""}Quote total: ${R(t.total)}${q.validUntil?`\nValid until: ${fd(q.validUntil)}`:""}\n\nJust reply to this message to accept, or let me know if you have any questions.\n\nThank you,\n${P.owner}`}
  else{const i=S.invoices.find(x=>x.id===id),t=tot(i);c=cli(i.clientId);
   msg=kind==="reminder"?`Hi ${c.contact||c.name},\n\nFriendly reminder that invoice ${P.prefix}${i.no} has a balance of ${R(t.bal)} outstanding. The invoice is attached again (PDF).\n\nBanking: ${P.bank} | Acc ${P.acc} | Branch ${P.branch} | Ref INV ${P.prefix}${i.no}\n\nThank you,\n${P.owner}`
   :`Hi ${c.contact||c.name},\n\nPlease find invoice ${P.prefix}${i.no} from ${P.name} attached (PDF).\nTotal: ${R(t.total)}${t.paid?`\nPaid: ${R(t.paid)}\nBalance due: ${R(t.bal)}`:""}\n\nBanking: ${P.bank} | Acc ${P.acc} | Branch ${P.branch} | Ref INV ${P.prefix}${i.no}\n\nThank you,\n${P.owner}`}
- const docKind=kind==="statement"?"statement":kind==="quote"?"quote":"invoice";
+ const docKind=kind==="statement"?"statement":kind==="quote"?"quote":kind==="agreement"?"agreement":"invoice";
  let pdf=null;try{if(window.jspdf)pdf=pdfFor(docKind,id)}catch(e){console.error(e)}
- modal(`<div class="mh"><h2 style="margin:0">Send ${kind==="statement"?"statement":kind==="reminder"?"reminder":kind==="quote"?"quote":"invoice"}</h2><button class="btn del" data-act="close" aria-label="Close">✕</button></div>
+ modal(`<div class="mh"><h2 style="margin:0">Send ${kind==="statement"?"statement":kind==="reminder"?"reminder":kind==="quote"?"quote":kind==="agreement"?"agreement":"invoice"}</h2><button class="btn del" data-act="close" aria-label="Close">✕</button></div>
  <p class="sub" style="margin:0 0 12px">To ${esc(c.name)}</p>
  <div class="att">${I.pdf}<div class="grow"><b>${esc(pdf?pdf.name:"PDF loading…")}</b><div class="m">${pdf?Math.max(1,Math.round(pdf.blob.size/1024))+" KB · A4 PDF":""}</div></div><button class="btn ghost sm" data-act="pdf" data-id="${id}" data-kind="${docKind}">Save</button></div>
  <label class="f">WhatsApp number<input id="sPh" type="tel" value="${esc(c.phone)}"></label>
@@ -1198,7 +1416,7 @@ function sendModal(id,kind){
  $("#sGo").addEventListener("click",async()=>{
   if(!pdf){try{pdf=pdfFor(docKind,id)}catch(e){toast("PDF tools still loading – try again");return}}
   const em=$("#sEm").checked&&$("#sEa").value.trim();
-  if(kind==="quote"){const q=S.quotes.find(x=>x.id===id);q.sent=today();if(q.status==="draft")q.status="sent"}else if(kind!=="statement"){S.invoices.find(x=>x.id===id).sent=today()}
+  if(kind==="agreement"){const x=S.agreements.find(y=>y.id===id);x.sent=today();if(x.status==="draft")x.status="sent"}else if(kind==="quote"){const q=S.quotes.find(x=>x.id===id);q.sent=today();if(q.status==="draft")q.status="sent"}else if(kind!=="statement"){S.invoices.find(x=>x.id===id).sent=today()}
   const emNote=em?` · PDF emailed to ${em}`:"";
   // On a phone this opens the share sheet with the PDF attached -> pick WhatsApp
   logSend(kind,id,c,"whatsapp",$("#sPh").value);if(em)logSend(kind,id,c,"email",em);
@@ -1231,6 +1449,12 @@ document.addEventListener("click",e=>{
   else if(k==="newjobfor")newJob(id);
   else if(k==="toinv")jobToInv(id);
   else if(k==="newquote")newQuote();
+  else if(k==="newagr")newAgreement();
+  else if(k==="newagrfor")newAgreement(id);
+  else if(k==="agrsigned"){const x=S.agreements.find(y=>y.id===id);x.status="signed";x.signed=today();render();toast("Marked as signed")}
+  else if(k==="agrend"){S.agreements.find(y=>y.id===id).status="ended";render();toast("Marked as ended")}
+  else if(k==="agrreopen"){const x=S.agreements.find(y=>y.id===id);x.status=x.sent?"sent":"draft";x.signed=null;render()}
+  else if(k==="agrdel"){if(route.del!==id){route.del=id;render();return}S.agreements=S.agreements.filter(y=>y.id!==id);route.del=null;go("agreements");toast("Agreement deleted")}
   else if(k==="newquotefor")newQuote(id);
   else if(k==="qaccept"){S.quotes.find(x=>x.id===id).status="accepted";render();toast("Marked as accepted – create the invoice below")}
   else if(k==="qdecline"){S.quotes.find(x=>x.id===id).status="declined";render();toast("Marked as declined")}
@@ -1261,7 +1485,7 @@ document.addEventListener("click",e=>{
   else if(k==="install"){menu(false);doInstall()}
   else if(k==="instno"){setInst("dismissed");render();toast("You can still install it later from Profile")}
   else if(k==="instdone"){setInst("installed");close();render()}
-  else if(k==="doout"){close();sync().finally(()=>sb.auth.signOut().then(()=>{S={profile:{...DEFAULT_PROFILE},clients:[],jobs:[],invoices:[],items:[],payments:[]};shadow={};$("#view").innerHTML="";toast("Logged out")}))}
+  else if(k==="doout"){close();sync().finally(()=>sb.auth.signOut().then(()=>{S={profile:{...DEFAULT_PROFILE},clients:[],jobs:[],invoices:[],quotes:[],items:[],payments:[],agreements:[]};shadow={};$("#view").innerHTML="";toast("Logged out")}))}
   else if(k==="signout"){menu(false);if(confirmOut())return}
   else if(k==="savepay"){const amt=+$("#pA").value;if(!(amt>0)){toast("Enter an amount");return}S.payments.push({id:uid("p"),invoiceId:$("#pI").value,date:$("#pD").value,amount:amt,method:$("#pM").value,ref:$("#pR").value});close();render();toast("Payment of "+R(amt)+" recorded")}
   else if(k==="newcli")cliModal();
@@ -1295,6 +1519,11 @@ document.addEventListener("input",e=>{
  if(d.jf){S.jobs.find(x=>x.id===route.id)[d.jf]=val}
  if(d.qf){const q=S.quotes.find(x=>x.id===route.id);q[d.qf]=val;if(d.qf==="vat")$("#qtot").innerHTML=qtotalsHTML(q)}
  if(d.if){const i=S.invoices.find(x=>x.id===route.id);i[d.if]=val;if(d.if==="vat")$("#itot").innerHTML=totalsHTML(tot(i),i)}
+ if(d.af){const a=S.agreements.find(x=>x.id===route.id);if(a){a[d.af]=val;
+  if(d.af==="aPlan"){a.aMonthly=planPrice("appointly",val,2);a.aSetup=planPrice("appointly",val,3)}
+  if(d.af==="oPlan"){a.oMonthly=planPrice("officebuddy",val,2);a.oSetup=planPrice("officebuddy",val,3)}
+  if(["aPlan","oPlan","products","clientId"].includes(d.af)){render();h?.snapshot(()=>({S,route}));return}
+  const at=document.getElementById("agtot");if(at)at.innerHTML=agrTotHTML(a)}}
  if(d.cf){S.clients.find(x=>x.id===route.id)[d.cf]=val}
  if(d.it){const t=S.items.find(x=>x.id===d.it);if(t)t[d.f]=d.f==="p"?+t.value||0:t.value}
  if(d.pf){S.profile[d.pf]=val;if(d.pf==="currency"){render();toast("Currency set to "+(CUR[val]||CUR.ZAR)[1]);h?.snapshot(()=>({S,route}));return}if(d.pf==="vat"){render();toast(val?"VAT on – 15% added to new invoices":"VAT off")}}
@@ -1311,7 +1540,7 @@ document.addEventListener("change",e=>{
 const CFG=window.APP_CONFIG||{};
 const sb=window.supabase.createClient(CFG.url,CFG.anonKey);
 /* Office Buddy lives inside Tidal Tech Solutions – Appointly: its tables start with ob_ */
-const OB_T={profiles:"ob_business",clients:"ob_clients",job_cards:"ob_job_cards",invoices:"ob_invoices",line_items:"ob_line_items",payments:"ob_payments",price_items:"ob_price_items",send_log:"ob_send_log",quotes:"ob_quotes"};
+const OB_T={agreements:"ob_agreements",profiles:"ob_business",clients:"ob_clients",job_cards:"ob_job_cards",invoices:"ob_invoices",line_items:"ob_line_items",payments:"ob_payments",price_items:"ob_price_items",send_log:"ob_send_log",quotes:"ob_quotes"};
 const _obFrom=sb.from.bind(sb);sb.from=t=>_obFrom(OB_T[t]||t);
 const _obStore=sb.storage.from.bind(sb.storage);sb.storage.from=b=>_obStore({logos:"ob-logos",documents:"ob-documents"}[b]||b);
 const OB_ADMIN="melissa@tidaltech.co.za";
@@ -1319,7 +1548,7 @@ let OB_WANT=null,BOOKINGS=[],_obReady,OB_READY=new Promise(r=>_obReady=r);
 let USER=null,shadow={},syncing=false,pending=false,timer=null,retry=null;
 const KM={materials:"material",labour:"labour",sundries:"sundry"},KB={material:"materials",labour:"labour",sundry:"sundries"};
 const JM={open:"open",prog:"in_progress",done:"completed",inv:"invoiced"},JB={open:"open",in_progress:"prog",completed:"done",invoiced:"inv"};
-const ORDER=["profiles","clients","price_items","job_cards","invoices","quotes","payments"];
+const ORDER=["profiles","clients","price_items","job_cards","invoices","quotes","payments","agreements"];
 const lineRows=(o,fk)=>[...o.materials.map(l=>["materials",l]),...o.labour.map(l=>["labour",l]),...(o.sundries||[]).map(l=>["sundries",l])].map(([k,l],n)=>({[fk]:o.id,kind:KM[k],description:l.d||"",qty:+l.q||0,unit_price:+l.p||0,sort_order:n}));
 function rowsOf(){
  const o={},P=S.profile,put=(t,id,row,lines)=>o[t+":"+id]={t,row,lines};
@@ -1329,6 +1558,7 @@ function rowsOf(){
  S.jobs.forEach(j=>put("job_cards",j.id,{id:j.id,job_no:+j.no,client_id:j.clientId,job_date:j.date||null,site:j.site||"",status:JM[j.status]||"open",description:j.description||"",work_notes:j.notes||"",invoice_id:j.invoiceId||null},lineRows(j,"job_card_id")));
  S.invoices.forEach(i=>put("invoices",i.id,{id:i.id,invoice_no:+i.no,client_id:i.clientId,job_card_id:i.jobId||null,invoice_date:i.date||today(),description:i.description||"",notes:i.notes||"",vat_enabled:!!i.vat,sent_at:i.sent||null},lineRows(i,"invoice_id")));
  S.quotes.forEach(q=>put("quotes",q.id,{id:q.id,quote_no:+q.no,client_id:q.clientId,quote_date:q.date||today(),valid_until:q.validUntil||null,status:q.status||"draft",description:q.description||"",notes:q.notes||"",vat_enabled:!!q.vat,job_card_id:q.jobId||null,invoice_id:q.invoiceId||null,sent_at:q.sent||null},lineRows(q,"quote_id")));
+ S.agreements.forEach(a=>put("agreements",a.id,{id:a.id,agreement_no:+a.no||1,client_id:a.clientId,products:a.products,appointly_plan:a.aPlan,officebuddy_plan:a.oPlan,appointly_monthly:+a.aMonthly||0,appointly_setup:+a.aSetup||0,officebuddy_monthly:+a.oMonthly||0,officebuddy_setup:+a.oSetup||0,start_date:a.start||today(),term:a.term,trial_months:Math.max(0,+a.trial||0),notice_days:Math.max(0,+a.notice||0),special_terms:a.notes||"",status:a.status,signed_date:a.signed||null,sent_at:a.sent||null}));
  S.payments.forEach(p=>put("payments",p.id,{id:p.id,invoice_id:p.invoiceId,payment_date:p.date||today(),amount:+p.amount,method:p.method||"EFT",reference:p.ref||""}));
  return o;
 }
@@ -1357,7 +1587,7 @@ async function sync(){
 ["input","change","click","submit"].forEach(ev=>document.addEventListener(ev,schedule));
 window.addEventListener("beforeunload",e=>{if(syncing||timer&&document.getElementById("svst1").textContent==="Saving…"){sync()}});
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")sync()});
-async function logSend(kind,id,c,channel,to){try{await sb.from("send_log").insert({doc_type:kind,invoice_id:kind==="statement"||kind==="quote"?null:id,quote_id:kind==="quote"?id:null,client_id:c.id||null,channel,sent_to:String(to||"")})}catch(e){}}
+async function logSend(kind,id,c,channel,to){try{await sb.from("send_log").insert({doc_type:kind,invoice_id:kind==="invoice"||kind==="reminder"?id:null,quote_id:kind==="quote"?id:null,client_id:c.id||null,channel,sent_to:String(to||"")})}catch(e){}}
 
 async function blobToData(b){return await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)})}
 async function uploadLogo(file){
@@ -1372,10 +1602,10 @@ function toPng(src){return new Promise(r=>{const im=new Image();im.onload=()=>{c
 
 async function load(){
  const all=t=>sb.from(t).select("*");
- const res=await Promise.all([sb.from("profiles").select("*").eq("id",USER.id).maybeSingle(),all("clients").order("name"),all("job_cards"),all("invoices"),all("line_items").order("sort_order"),all("payments"),all("price_items").order("sort_order"),all("quotes")]);
+ const res=await Promise.all([sb.from("profiles").select("*").eq("id",USER.id).maybeSingle(),all("clients").order("name"),all("job_cards"),all("invoices"),all("line_items").order("sort_order"),all("payments"),all("price_items").order("sort_order"),all("quotes"),all("agreements")]);
  const err=res.find(r=>r.error);if(err)throw err.error;
  try{const b=await sb.from("bookings").select("id,name,email,user_id,date,slot,department_name,reason,status").order("date",{ascending:false});BOOKINGS=b.data||[]}catch(e){BOOKINGS=[]}
- const [p,c,j,i,l,pay,it,qq]=res.map(r=>r.data||[]);
+ const [p,c,j,i,l,pay,it,qq,ag]=res.map(r=>r.data||[]);
  const lines=(fk,id)=>{const L=l.filter(x=>x[fk]===id),m=x=>({d:x.description,q:+x.qty,p:+x.unit_price});return{materials:L.filter(x=>x.kind==="material").map(m),labour:L.filter(x=>x.kind==="labour").map(m),sundries:L.filter(x=>x.kind==="sundry").map(m)}};
  const fresh=!p||(!p.business_name&&!p.owner_name&&!p.bank_name&&!p.phone);
  S={
@@ -1385,7 +1615,8 @@ async function load(){
   invoices:i.map(x=>({id:x.id,no:x.invoice_no,clientId:x.client_id,jobId:x.job_card_id,date:x.invoice_date,vat:x.vat_enabled,description:x.description,notes:x.notes,sent:x.sent_at?x.sent_at.slice(0,10):null,...lines("invoice_id",x.id)})),
   quotes:qq.map(x=>({id:x.id,no:x.quote_no,clientId:x.client_id,date:x.quote_date,validUntil:x.valid_until||"",status:x.status,vat:x.vat_enabled,description:x.description,notes:x.notes,jobId:x.job_card_id,invoiceId:x.invoice_id,sent:x.sent_at?x.sent_at.slice(0,10):null,...lines("quote_id",x.id)})),
   items:it.map(x=>({id:x.id,kind:KB[x.kind],d:x.description,unit:x.unit,p:+x.unit_price})),
-  payments:pay.map(x=>({id:x.id,invoiceId:x.invoice_id,date:x.payment_date,amount:+x.amount,method:x.method,ref:x.reference}))
+  payments:pay.map(x=>({id:x.id,invoiceId:x.invoice_id,date:x.payment_date,amount:+x.amount,method:x.method,ref:x.reference})),
+  agreements:ag.map(x=>({id:x.id,no:x.agreement_no,clientId:x.client_id,products:x.products,aPlan:x.appointly_plan,oPlan:x.officebuddy_plan,aMonthly:+x.appointly_monthly,aSetup:+x.appointly_setup,oMonthly:+x.officebuddy_monthly,oSetup:+x.officebuddy_setup,start:x.start_date,term:x.term,trial:x.trial_months,notice:x.notice_days,notes:x.special_terms||"",status:x.status,signed:x.signed_date,sent:x.sent_at?x.sent_at.slice(0,10):null}))
  };
  shadow={};if(p)Object.entries(rowsOf()).forEach(([k,v])=>shadow[k]=snap(v));
  if(fresh){S.profile={...DEFAULT_PROFILE,email:USER.email||""};if(!S.items.length)S.items=DEFAULT_ITEMS.map(([kind,d,unit,p])=>({id:uid(),kind,d,unit,p}))}
