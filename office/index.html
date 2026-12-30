@@ -1056,22 +1056,30 @@ function agrClauses(a){
  const P=S.profile,biz=P.name||"Tidal Tech Solutions",c=cli(a.clientId),T=agrTot(a),L=agrLines(a),n=+a.notice||30,tr=+a.trial||0;
  const fixed=a.term==="12months";
  return [
-  ["The services",[`${biz} ("we", "us") will provide ${c.name} ("you", "the client") with the software listed in the schedule above, on the plan(s) shown.`,...L.map(x=>PROD_DESC[x.p]),"The software runs online. We host it, keep it updated and back it up. You use it through a web browser on a phone, tablet or computer."]],
+  ["The services",[`${biz} ("we", "us") rents the software platform listed in the schedule above to ${c.name} ("you", "the client"), on the plan(s) shown, on a monthly basis. You are paying for the right to use the platform each month. You are not buying the software.`,...L.map(x=>PROD_DESC[x.p]),"The software runs online. We host it, keep it updated and back it up. You use it through a web browser on a phone, tablet or computer."]],
   ["Start date and term",[`This agreement starts on ${fdl(a.start)}.`,
    tr?`The first ${tr} month${tr>1?"s are":" is"} a free trial: no monthly fee is charged during the trial. The monthly fee starts on ${fdl(addMonths(a.start,tr))}.`:"",
    fixed?`After ${tr?"the trial":"the start date"}, the agreement runs for a fixed term of 12 months. After the 12 months it carries on month to month, and either party can end it by giving ${n} days' written notice.`
         :`The agreement runs month to month. There is no long contract: either party can end it at any time by giving ${n} days' written notice.`].filter(Boolean)],
   ["Fees and payment",[`The once-off setup fee of ${R(T.setup)} is payable before setup starts. It covers setting up your branding, business details, staff, services and banking details. Once setup has started, the setup fee is not refundable.`,
-   `The monthly fee of ${R(T.monthly)} is payable in advance, by the 7th day of each month, by EFT into the bank account on our invoice, using your invoice number as the reference.`,
+   `The monthly rental fee of ${R(T.monthly)} is payable in advance and must reach our bank account by no later than the 7th day of each month. Payment is by EFT into the bank account on our invoice, using your invoice number as the reference.`,
    P.vat?"Prices include VAT where shown.":`${biz} is not registered for VAT, so no VAT is charged.`,
    "Prices stay the same for the first 12 months. After that we may change them, but only after giving you at least 30 days' written notice."]],
-  ["Late payment",["If a monthly fee is not paid within 14 days of its due date, we will remind you in writing. If it is still unpaid 7 days after that reminder, we may pause your access until the account is up to date. Your data is kept safe while access is paused."]],
+  ["Non-payment: switching off and freezing the account",[`If the full monthly fee has not reached our bank account by the end of the 7th day of the month, ${biz} has the full right to switch off the system and freeze your account from the 8th day of the month, without further notice to you.`,
+   "While the account is frozen, you and your staff and clients cannot use the platform. This includes the booking page, the admin portal and the documents.",
+   "Monthly fees keep running while the account is frozen. Freezing the account does not end this agreement, and it does not cancel any amounts you owe.",
+   "We switch the system back on within one business day after all outstanding amounts have been paid in full.",
+   `${biz} is not responsible for any loss you suffer because the account was frozen for non-payment, including missed bookings or lost business.`,
+   "Your data is kept stored while the account is frozen. If the account stays unpaid for more than 2 months, we may end this agreement by written notice."]],
   ["What we do",["We set up the software for you and show you how to use it.",`We give support by WhatsApp, phone or email, Monday to Friday, 08:00–16:00 (public holidays excluded). We aim to reply within one business day.`,"We take reasonable care to keep the software running, secure and backed up. Planned maintenance is done outside business hours where possible.","Changes or extra features that are not part of your plan are quoted separately before any work is done."]],
   ["What you do",["Give us correct business details, and keep them up to date.","Keep your passwords private, and tell us straight away if you think someone else has used your account.","Use the software lawfully, and get your own clients' permission before you message them or store their details."]],
   ["Your data and privacy",["Your business information and your clients' details belong to you. We only use them to provide the services to you, and we treat them as confidential, in line with the Protection of Personal Information Act (POPIA).",`If this agreement ends, we will give you an export of your data if you ask within 30 days. After that, we delete it.`]],
-  ["Ownership of the software",[`The software, its design and code belong to ${biz}. While this agreement is active and paid up, you have the right to use it for your business. Your logo, content and data stay yours.`]],
+  ["Ownership of the software",[`The software platform, including its design, code, features, updates and any changes or extras built for you, is and stays the property of ${biz} at all times.`,
+   "This agreement is a monthly rental. It gives you the right to use the platform for your own business only while this agreement is active and your account is paid up. No ownership of the software ever passes to you, even after many months of payments.",
+   "You may not copy, resell, rent out, share or try to rebuild the software, or let anyone else do so.",
+   "When this agreement ends, your right to use the platform ends with it. Your logo, content and business data stay yours."]],
   ["Liability",["We do our best to keep the software available and correct, but we cannot promise it will never be interrupted. We are not responsible for indirect losses such as lost profits, or for problems caused by your internet connection, devices or third-party services.","Our total responsibility under this agreement is limited to the fees you paid us in the 3 months before the claim."]],
-  ["Ending the agreement",[`Either party can end the agreement by giving ${n} days' written notice${fixed?" once the 12-month fixed term has passed":""}.`,"Either party can also end it straight away by written notice if the other party seriously breaks this agreement and does not fix it within 14 days of being asked to.","Fees for the notice period are still payable. Fees already paid are not refunded."]],
+  ["Ending the agreement",[`Either party can end the agreement by giving ${n} days' written notice${fixed?" once the 12-month fixed term has passed":""}.`,"Either party can also end it straight away by written notice if the other party seriously breaks this agreement and does not fix it within 14 days of being asked to.","Fees for the notice period, and any amounts still owing, remain payable. Fees already paid are not refunded."]],
   ...(a.notes?[["Special terms",a.notes.split("\n").map(x=>x.trim()).filter(Boolean)]]:[]),
   ["General",["This document is the whole agreement between the parties. Any change must be in writing and accepted by both parties. Written notice can be given by email to the addresses in this agreement.","This agreement is governed by the laws of the Republic of South Africa."]]
  ];
@@ -1084,11 +1092,11 @@ function agrPaper(a){
  const D=agrDoc(a),T=agrTot(a),L=agrLines(a),P=S.profile,c=cli(a.clientId),tr=+a.trial||0;
  return `<div class="paper pp">${headHTML(D)}
  <div class="pp-desc"><span class="pp-lbl">Schedule of services</span><p class="pp-dt">${esc(agrName(a))}</p></div>
- <table class="pp-items"><thead><tr><th>Product &amp; plan</th><th class="num">Once-off setup</th><th class="num">Monthly fee</th></tr></thead><tbody>
+ <table class="pp-items"><thead><tr><th>Product &amp; plan</th><th class="num">Once-off setup</th><th class="num">Monthly rental</th></tr></thead><tbody>
  ${L.map(x=>`<tr><td><b>${esc(x.name)}</b><br><span class="pp-mute">${esc(x.sub)}</span></td><td class="num">${R(x.setup)}</td><td class="num">${R(x.monthly)}</td></tr>`).join("")}
  </tbody></table>
- <div class="pp-sum"><div class="pp-bank"><span class="pp-lbl">Payment</span><p>Setup fee: before setup starts<br>Monthly fee: in advance, by the 7th${tr?`<br>Free trial: ${tr} month${tr>1?"s":""}, monthly fee from ${esc(fd(addMonths(a.start,tr)))}`:""}</p></div>
- <table class="pp-tot"><tr><td>Total once-off setup</td><td>${R(T.setup)}</td></tr><tr class="bal"><td>MONTHLY FEE</td><td>${R(T.monthly)}</td></tr></table></div>
+ <div class="pp-sum"><div class="pp-bank"><span class="pp-lbl">Payment</span><p>Setup fee: before setup starts<br>Monthly rental: in advance, by the 7th<br><b>Unpaid by the 7th: account frozen on the 8th</b>${tr?`<br>Free trial: ${tr} month${tr>1?"s":""}, monthly fee from ${esc(fd(addMonths(a.start,tr)))}`:""}</p></div>
+ <table class="pp-tot"><tr><td>Total once-off setup</td><td>${R(T.setup)}</td></tr><tr class="bal"><td>MONTHLY RENTAL</td><td>${R(T.monthly)}</td></tr></table></div>
  <div class="pp-clauses">${agrClauses(a).map(([h,ps],k)=>`<div class="pp-cl"><h4><span>${k+1}.</span> ${esc(h)}</h4>${ps.map((p,j)=>`<p><span class="pp-cn">${k+1}.${j+1}</span>${esc(p)}</p>`).join("")}</div>`).join("")}</div>
  <div class="pp-sign">
   <div><span class="pp-lbl">For the client</span><b>${esc(c.name)}</b><div class="pp-sl"></div><small class="pp-sll">Full name</small><div class="pp-sl"></div><small class="pp-sll">Signature</small><div class="pp-sl"></div><small class="pp-sll">Date</small></div>
@@ -1167,16 +1175,16 @@ function makeAgreementPDF(a){
   headStyles:{fillColor:[17,17,17],textColor:[255,255,255],fontStyle:"bold",fontSize:8},bodyStyles:{lineWidth:{bottom:.25}},alternateRowStyles:{fillColor:[252,250,247]}};
  const L=agrLines(a),Tt=agrTot(a);
  lbl("Schedule of services",M,y);y+=6;d.setFont("helvetica","bold");d.setFontSize(10.5);d.setTextColor(...INK);T(agrName(a),M,y);y+=5;
- d.autoTable({...tbl,startY:y,margin:{left:M,right:M,top:20},head:[["PRODUCT & PLAN","ONCE-OFF SETUP","MONTHLY FEE"]],
+ d.autoTable({...tbl,startY:y,margin:{left:M,right:M,top:20},head:[["PRODUCT & PLAN","ONCE-OFF SETUP","MONTHLY RENTAL"]],
   body:L.map(x=>[{content:x.name+"\n"+x.sub},R(x.setup),R(x.monthly)]),
   columnStyles:{1:{halign:"right",cellWidth:36},2:{halign:"right",cellWidth:36,fontStyle:"bold"}},
   didParseCell:x=>{if(x.section==="head"&&x.column.index>0)x.cell.styles.halign="right"}});
  let ty=d.lastAutoTable.finalY+4;const TW=82,tr=+a.trial||0;
- const tt=[["Total once-off setup",R(Tt.setup)],["MONTHLY FEE",R(Tt.monthly),"bal"]];
+ const tt=[["Total once-off setup",R(Tt.setup)],["MONTHLY RENTAL",R(Tt.monthly),"bal"]];
  d.autoTable({startY:ty,margin:{left:W-M-TW,right:M},tableWidth:TW,body:tt.map(t=>[t[0],t[1]]),theme:"plain",
   styles:{fontSize:9.2,cellPadding:{top:2.2,bottom:2.2,left:3,right:3},textColor:INK,lineColor:LINE},bodyStyles:{lineWidth:{bottom:.25}},columnStyles:{1:{halign:"right",fontStyle:"bold"}},
   didParseCell:x=>{if(tt[x.row.index][2]==="bal"){x.cell.styles.fillColor=BLK;x.cell.styles.textColor=x.column.index?AMB:[255,255,255];x.cell.styles.fontStyle="bold";x.cell.styles.fontSize=x.column.index?12.5:9.5;x.cell.styles.cellPadding={top:4,bottom:4,left:4,right:4};x.cell.styles.lineWidth=0;x.cell.styles.valign="middle"}}});
- const bw=CW-TW-8,pl=["Setup fee: before setup starts","Monthly fee: in advance, by the 7th"].concat(tr?[`Free trial: ${tr} month${tr>1?"s":""}, monthly fee from ${fd(addMonths(a.start,tr))}`]:[]);
+ const bw=CW-TW-8,pl=["Setup fee: before setup starts","Monthly rental: in advance, by the 7th","Unpaid by the 7th: account frozen on the 8th"].concat(tr?[`Free trial: ${tr} month${tr>1?"s":""}, monthly fee from ${fd(addMonths(a.start,tr))}`]:[]);
  d.setFillColor(...SOFT);d.roundedRect(M,ty,bw,12+pl.length*4.4,2,2,"F");lbl("Payment",M+4,ty+6);d.setFont("helvetica","normal");d.setFontSize(8.4);d.setTextColor(...INK);pl.forEach((l,k)=>T(l,M+4,ty+11.5+k*4.4));
  y=Math.max(d.lastAutoTable.finalY,ty+12+pl.length*4.4)+9;
  agrClauses(a).forEach(([h,ps],k)=>{
@@ -1398,7 +1406,7 @@ function sendModal(id,kind){
  if(kind==="statement"){c=S.clients.find(x=>x.id===id);const D=stmtDoc(c);
   msg=`Hi ${c.contact||c.name},\n\nPlease find your statement from ${P.name} attached (PDF).\nAmount due: ${R(D.due)}\n\nBanking: ${P.bank} | Acc ${P.acc} | Branch ${P.branch}\n\nThank you,\n${P.owner}`}
  else if(kind==="agreement"){const a=S.agreements.find(x=>x.id===id),t=agrTot(a);c=cli(a.clientId);
-  msg=`Hi ${c.contact||c.name},\n\nThank you for choosing ${P.name}. Please find service agreement ${agrNo(a)} for ${agrName(a)} attached (PDF).\nOnce-off setup: ${R(t.setup)}\nMonthly fee: ${R(t.monthly)}${+a.trial?`\nFree trial: ${a.trial} month${a.trial>1?"s":""}`:""}\nStart date: ${fd(a.start)}\n\nPlease read through it, sign and send a copy back to me. Let me know if you have any questions.\n\nThank you,\n${P.owner}`}
+  msg=`Hi ${c.contact||c.name},\n\nThank you for choosing ${P.name}. Please find service agreement ${agrNo(a)} for ${agrName(a)} attached (PDF).\nOnce-off setup: ${R(t.setup)}\nMonthly rental: ${R(t.monthly)} (payable by the 7th of each month)${+a.trial?`\nFree trial: ${a.trial} month${a.trial>1?"s":""}`:""}\nStart date: ${fd(a.start)}\n\nPlease read through it, sign and send a copy back to me. Let me know if you have any questions.\n\nThank you,\n${P.owner}`}
  else if(kind==="quote"){const q=S.quotes.find(x=>x.id===id),t=qtot(q);c=cli(q.clientId);
   msg=`Hi ${c.contact||c.name},\n\nThank you for the opportunity. Please find quote ${qno(q)} from ${P.name} attached (PDF).\n${q.description?q.description+"\n":""}Quote total: ${R(t.total)}${q.validUntil?`\nValid until: ${fd(q.validUntil)}`:""}\n\nJust reply to this message to accept, or let me know if you have any questions.\n\nThank you,\n${P.owner}`}
  else{const i=S.invoices.find(x=>x.id===id),t=tot(i);c=cli(i.clientId);
