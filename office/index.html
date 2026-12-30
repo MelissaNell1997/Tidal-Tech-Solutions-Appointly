@@ -487,16 +487,16 @@ h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.005em
   <div class="as-foot"><span class="obw"><img src="office-buddy.png" alt="Office Buddy" width="140" height="26"></span><span>A product of Tidal Tech Solutions</span></div>
  </form>
 </div>
-<div id="boot" class="auth"><div class="boot-in"><img src="logo.png" alt="" width="72" height="72"><p class="sub">Loading…</p></div></div>
+<div id="boot" class="auth"><div class="boot-in"><img src="logo.png?v=2" alt="" width="72" height="72"><p class="sub">Loading…</p></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
 <script>
 {
-let LOGO="logo.png";
+let LOGO="logo.png?v=2";
 const BRAND=()=>{const c=(window.APP_CONFIG||{});let pn="";try{pn=S.profile.name}catch(e){}const n=pn||c.businessName||"Office Buddy",l1=c.nameLine1||n,l2=c.nameLine2||"";document.querySelectorAll(".bn1").forEach(e=>e.textContent=l1);document.querySelectorAll(".bn2").forEach(e=>e.textContent=l2);document.querySelectorAll(".bnf").forEach(e=>e.textContent=n);document.title=n};
-fetch("logo.png").then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const f=new FileReader();f.onload=()=>{if(LOGO==="logo.png"){LOGO=f.result;setLogo()}};f.readAsDataURL(b)}).catch(()=>{});
+fetch("logo.png?v=2").then(r=>r.ok?r.blob():null).then(b=>{if(!b)return;const f=new FileReader();f.onload=()=>{if(LOGO==="logo.png?v=2"){LOGO=f.result;setLogo()}};f.readAsDataURL(b)}).catch(()=>{});
 const setLogo=()=>{BRAND();document.getElementById('lg1').src=LOGO;document.getElementById('lg2').src=LOGO};setLogo();
 
 const I={
