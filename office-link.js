@@ -6,7 +6,7 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ───────── Admin: Office Buddy tab ───────── */
-const OB_URL = 'office/?v=7';
+const OB_URL = 'office/?v=8';
 let _obLoaded = false, _obQueue = [];
 
 function _obFrame(){ return document.getElementById('ob-frame'); }

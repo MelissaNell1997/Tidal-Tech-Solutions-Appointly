@@ -1110,7 +1110,7 @@ function render(){BRAND();if(!__codesDone&&S.clients.length){__codesDone=true;if
 /* ---------- actions ---------- */
 const defLab=()=>[];
 let plTab="materials";const PLONLY=true;
-const UNITS=["month","each","hr","day","post","project"];
+const UNITS=["month","year","each","project","hr","day"];
 function parseItem(line){
  line=line.replace(/\t/g,",").trim();if(!line)return null;
  const m=line.match(/^(.*?)[\s,;:-]+R?\s*(\d[\d\s]*(?:[.,]\d{1,2})?)\s*(?:\/|per\s+|,\s*)?\s*(each|ea|hr|hrs|hour|hours|day|days|month|months|pm|post|posts|project)?\s*$/i);
