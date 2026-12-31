@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css?v=6"/>
+  <link rel="stylesheet" href="styles.css?v=7"/>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
@@ -103,6 +103,7 @@
     <button class="adm-item" data-side="clients" onclick="admGo('clients')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clients</span></button>
     <button class="adm-item" data-side="payments" onclick="admGo('payments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Payments</span></button>
     <button class="adm-item" data-side="sales" onclick="admGo('sales')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg><span>Sales</span></button>
+    <button class="adm-item" data-side="team" onclick="admGo('team')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.2 5.5 5.3"/></svg><span>Team</span></button>
     <button class="adm-item" data-side="profile" onclick="admGo('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Profile</span></button>
   </nav>
   <button class="adm-item adm-out" onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></button>
@@ -327,6 +328,19 @@
         </table>
       </div></div>
     </div>
+    <div class="tab-panel" id="tab-admin-team">
+      <div class="title-row">
+        <h2 class="section-title">Team</h2>
+        <button class="btn btn-sun btn-sm" onclick="openTeamMember()">+ Add team member</button>
+      </div>
+      <p class="hint" style="margin:-6px 0 16px">These are the people or services clients can book. Switch someone off to stop new bookings with them. Their past bookings stay.</p>
+      <div class="card table-card"><div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Status</th><th></th></tr></thead>
+          <tbody id="adm-team-body"></tbody>
+        </table>
+      </div></div>
+    </div>
     <!-- ──────── ADMIN: QUOTES & INVOICES (Office Buddy) ──────── -->
     <div class="tab-panel" id="tab-admin-office">
       <div class="ob-frame-wrap"><iframe id="ob-frame" title="Office Buddy: quotes and invoices" style="display:block;width:100%;height:calc(100vh - 150px);min-height:560px;border:0;background:#0b0b0b"></iframe></div>
@@ -365,6 +379,7 @@
       <button class="adm-item" data-side="clients" onclick="closeModal('adm-more');admGo('clients')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Clients</span></button>
       <button class="adm-item" data-side="payments" onclick="closeModal('adm-more');admGo('payments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Payments</span></button>
       <button class="adm-item" data-side="sales" onclick="closeModal('adm-more');admGo('sales')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-4M12 16V8M17 16v-7"/></svg><span>Sales</span></button>
+      <button class="adm-item" data-side="team" onclick="closeModal('adm-more');admGo('team')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M16 14.2c3 .2 5.5 2.2 5.5 5.3"/></svg><span>Team</span></button>
       <button class="adm-item" data-side="profile" onclick="closeModal('adm-more');admGo('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>Profile</span></button>
       <button class="adm-item adm-out" onclick="closeModal('adm-more');logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span>Log out</span></button>
     </div>
@@ -375,6 +390,19 @@
   </footer>
 </section>
 
+<div class="modal-overlay" id="team-modal" role="dialog" aria-modal="true" aria-labelledby="team-modal-title">
+  <div class="modal">
+    <div class="modal-head"><h3 id="team-modal-title">Team member</h3><button class="icon-btn" onclick="closeModal('team-modal')" aria-label="Close">✕</button></div>
+    <form class="modal-body" onsubmit="event.preventDefault();saveTeamMember()">
+      <input type="hidden" id="tm-id"/>
+      <div class="fg"><label for="tm-name">Name *</label><input id="tm-name" required placeholder="e.g. Sonja Nell, or Support"/></div>
+      <div class="fg"><label for="tm-role">Role / what clients book them for</label><input id="tm-role" placeholder="e.g. Marketing, Product demo"/></div>
+      <div class="fg"><label>Colour in the diary</label><div class="tm-colors" id="tm-colors"></div></div>
+      <label class="check"><input type="checkbox" id="tm-active" checked/> Clients can book them</label>
+      <div class="modal-footer"><button type="button" class="btn btn-line" onclick="closeModal('team-modal')">Cancel</button><button type="submit" class="btn btn-sun" id="tm-save">Save</button></div>
+    </form>
+  </div>
+</div>
 <!-- ════════ MODALS ════════ -->
 <div class="modal-overlay" id="forgot-pw-modal" role="dialog" aria-modal="true">
   <div class="modal">
@@ -502,8 +530,8 @@
 <div id="toasts" aria-live="polite"></div>
 <div id="loading-overlay"><div class="loading-box"><div class="loading-spinner"></div><div class="loading-msg">Loading…</div></div></div>
 
-<script src="Java.js?v=5"></script>
-<script src="supabase.js?v=4"></script>
-<script src="office-link.js?v=15"></script>
+<script src="Java.js?v=6"></script>
+<script src="supabase.js?v=5"></script>
+<script src="office-link.js?v=16"></script>
 </body>
 </html>

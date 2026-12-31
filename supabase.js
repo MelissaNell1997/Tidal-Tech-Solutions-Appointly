@@ -34,7 +34,7 @@ async function handleSession(session){
     if ((u.email||'').toLowerCase() === ADMIN_EMAIL) {
       S.user = { id:u.id, name:'Melissa', email:u.email };
       S.profile = await _getProfile(u.id);
-      await Promise.all([loadBookings(), loadProfiles()]);
+      await Promise.all([loadBookings(), loadProfiles(), loadTeam(true)]);
       closeModal('admin-login-modal');
       enterAdminApp();
       _startRealtime(); _startAdminPolling(); _startActivityListeners(); _resetInactivityTimer();
@@ -43,7 +43,7 @@ async function handleSession(session){
       const p = await _ensureProfile(u);
       S.profile = p;
       S.user = { id:u.id, name:p.full_name || u.email, email:u.email, phone:p.phone || '', company:p.company || '' };
-      await Promise.all([loadBookings(), refreshTaken()]);
+      await Promise.all([loadBookings(), refreshTaken(), loadTeam(false)]);
       enterClientApp();
       _startRealtime();
     }
@@ -528,3 +528,44 @@ function _resetInactivityTimer(){
 }
 function _startActivityListeners(){ ['mousedown','keydown','touchstart','scroll'].forEach(ev=>document.addEventListener(ev, _resetInactivityTimer, { passive:true })); }
 function _stopActivityListeners(){ ['mousedown','keydown','touchstart','scroll'].forEach(ev=>document.removeEventListener(ev, _resetInactivityTimer)); clearTimeout(_idleTimer); clearTimeout(_warnTimer); }
+
+/* ═══════════════ TEAM (team_members table; falls back to the list in Java.js) ═══════════════ */
+async function loadTeam(admin){
+  try {
+    if (admin) {
+      const { data, error } = await _supa.from('team_members').select('id,name,role,color,active,sort_order').order('sort_order').order('id');
+      if (!error && data) { _setTeam(data); return; }
+    }
+    const { data, error } = await _supa.rpc('get_team');
+    if (!error && data) _setTeam(data);
+  } catch (e) { console.warn('[Team] using the default team:', e.message); }
+}
+async function saveTeamMember(){
+  const id = document.getElementById('tm-id').value;
+  const row = {
+    name:  document.getElementById('tm-name').value.trim(),
+    role:  document.getElementById('tm-role').value.trim(),
+    color: (document.querySelector('#tm-colors .tm-color.on')||{}).dataset?.c || '#3f3f46',
+    active: document.getElementById('tm-active').checked,
+  };
+  if (!row.name) { toast('Give the team member a name.', 'error'); return; }
+  busy('tm-save', true);
+  const q = id ? _supa.from('team_members').update(row).eq('id', Number(id)) : _supa.from('team_members').insert({ ...row, sort_order: TEAM_ALL.length + 1 });
+  const { error } = await q;
+  busy('tm-save', false);
+  if (error) { toast('Could not save: ' + friendlyError(error), 'error'); return; }
+  closeModal('team-modal');
+  await loadTeam(true);
+  renderAdminTeam(); _renderAdminAll();
+  toast(id ? 'Team member updated' : 'Team member added', 'success');
+}
+async function toggleTeamMember(id){
+  const t = TEAM_ALL.find(x=>x.id===id); if (!t) return;
+  if (t.active && DOCTORS.length <= 1) { toast('Keep at least one team member that can be booked.', 'warn'); return; }
+  const { error } = await _supa.from('team_members').update({ active: !t.active }).eq('id', id);
+  if (error) { toast('Could not change: ' + friendlyError(error), 'error'); return; }
+  await loadTeam(true);
+  renderAdminTeam(); _renderAdminAll();
+  toast(t.active ? `${t.name} is switched off. Past bookings stay.` : `${t.name} can be booked again.`, 'success');
+}
+loadTeam(false);

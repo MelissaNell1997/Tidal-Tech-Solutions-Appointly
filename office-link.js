@@ -51,6 +51,7 @@ function admMark(key){
 }
 function admGo(key){
   if (key === 'dashboard') { showTab('admin-home'); admMark('dashboard'); return; }
+  if (key === 'team')      { showTab('admin-team'); admMark('team'); return; }
   if (key === 'bookings')  { showTab('admin-schedule'); admMark('bookings'); return; }
   showTab('admin-office'); admMark(key);
   _obView = key; _obSend({ ob:'go', v:key });

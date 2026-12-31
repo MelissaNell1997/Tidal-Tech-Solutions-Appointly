@@ -13,14 +13,17 @@ const BUSINESS = {
   bookAheadDays  : 90,
 };
 
-// Who clients can book with. Keep the ids the same once bookings exist.
-const DOCTORS = [
+// Who clients can book with. These are only used until the Team list loads from the database
+// (admin → Team). Keep the ids the same once bookings exist.
+const TEAM_ALL = [
   { id:1, name:'Development Team', spec:'Technical consultation', color:'#ffc233' },
   { id:2, name:'Sales',            spec:'Product demo',           color:'#8af59a' },
   { id:3, name:'Support',          spec:'Technical support',      color:'#22d3ee' },
   { id:4, name:'Sonja Nell',       spec:'Marketing',              color:'#ff8a1f' },
   { id:5, name:'Melissa Nell',     spec:'Sales & development',    color:'#ff5a3c' },
-];
+].map(t => ({ active:true, ...t }));
+const DOCTORS = TEAM_ALL.filter(t => t.active);          // the ones that can be booked
+const TEAM_COLORS = ['#ffc233','#8af59a','#22d3ee','#ff8a1f','#ff5a3c','#a78bfa','#f472b6','#e5e5e5'];
 
 const SLOTS = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30'];
 
@@ -65,7 +68,7 @@ function isSlotPast(ds,slot){
   if (ds > t) return false;
   return slotMinutes(slot) <= nowMinutes() + 15;   // need at least 15 min notice
 }
-function deptById(id){ return DOCTORS.find(d => d.id === Number(id)) || { id, name:'Team', spec:'', color:'#888' }; }
+function deptById(id){ return TEAM_ALL.find(d => d.id === Number(id)) || { id, name:'Team', spec:'', color:'#888' }; }
 function initials(name){ return String(name||'?').trim().split(/\s+/).map(p=>p[0]).slice(0,2).join('').toUpperCase() || '?'; }
 function normPhone(p){
   let d=String(p||'').replace(/\D/g,'');
@@ -156,7 +159,7 @@ function showTab(id){
   panel.classList.add('active');
   document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab===id));
   document.body.classList.toggle('ob-on', id==='admin-office');
-  if (typeof admMark==='function' && id!=='admin-office') admMark({ 'admin-home':'dashboard','admin-schedule':'bookings','admin-bookings':'bookings','admin-clients':'clients' }[id]);
+  if (typeof admMark==='function' && id!=='admin-office') admMark({ 'admin-home':'dashboard','admin-schedule':'bookings','admin-bookings':'bookings','admin-clients':'clients','admin-team':'team' }[id]);
   window.scrollTo({top:0,behavior:'smooth'});
   if (id==='dashboard') renderDashboard();
   if (id==='book'){ refreshTaken().then(()=>{ renderDepartments(); renderCalendar(); renderSlots(); }); renderDepartments(); renderCalendar(); renderSlots(); }
@@ -166,6 +169,7 @@ function showTab(id){
   if (id==='admin-schedule'){ if(!document.getElementById('adm-date-picker').value) setAdminDateToday(); else renderAdminScheduleForDate(); }
   if (id==='admin-bookings') renderAdminBookings();
   if (id==='admin-clients') renderAdminClients();
+  if (id==='admin-team') renderAdminTeam();
   if (id==='admin-office' && typeof openOffice==='function') openOffice();
   if (id==='docs' && typeof renderDocs==='function') renderDocs();
 }
@@ -640,4 +644,37 @@ function showSuccess(a,emailNote){
   document.getElementById('success-gcal').href=buildGoogleCalendarUrl(a);
   document.getElementById('success-ics').onclick=()=>downloadICS(a);
   openModal('success-modal');
+}
+
+/* ════ TEAM (admin → Team) ════ */
+function _setTeam(rows){
+  if (!rows || !rows.length) return;
+  TEAM_ALL.splice(0, TEAM_ALL.length, ...rows.map(r=>({ id:Number(r.id), name:r.name, spec:r.role||'', color:r.color||'#3f3f46', active:r.active!==false, email:r.email||'' })));
+  DOCTORS.splice(0, DOCTORS.length, ...TEAM_ALL.filter(t=>t.active));
+  if (!DOCTORS.some(d=>d.id===S.adminScheduleDoc)) S.adminScheduleDoc=(DOCTORS[0]||TEAM_ALL[0]).id;
+}
+function renderAdminTeam(){
+  const body=document.getElementById('adm-team-body'); if(!body) return;
+  body.innerHTML = TEAM_ALL.length ? TEAM_ALL.map(t=>`<tr>
+    <td><span class="tm-dot" style="background:${esc(t.color)}"></span><b>${esc(t.name)}</b></td>
+    <td>${esc(t.spec||'')}</td>
+    <td>${t.active?'<span class="badge badge-ok">Can be booked</span>':'<span class="badge">Switched off</span>'}</td>
+    <td><div class="acts"><button class="btn btn-line btn-xs" onclick="openTeamMember(${Number(t.id)})">Edit</button>
+      <button class="btn btn-line btn-xs" onclick="toggleTeamMember(${Number(t.id)})">${t.active?'Switch off':'Switch on'}</button></div></td></tr>`).join('')
+    : '<tr><td colspan="5" class="fine">No team members yet.</td></tr>';
+}
+function openTeamMember(id){
+  const t = id!=null ? TEAM_ALL.find(x=>x.id===id) : null;
+  document.getElementById('team-modal-title').textContent = t ? 'Edit team member' : 'Add a team member';
+  document.getElementById('tm-id').value = t ? t.id : '';
+  document.getElementById('tm-name').value = t ? t.name : '';
+  document.getElementById('tm-role').value = t ? (t.spec||'') : '';
+  document.getElementById('tm-active').checked = t ? t.active : true;
+  const cur = t ? t.color : TEAM_COLORS[TEAM_ALL.length % TEAM_COLORS.length];
+  document.getElementById('tm-colors').innerHTML = TEAM_COLORS.map(c=>`<button type="button" class="tm-color${c===cur?' on':''}" data-c="${c}" style="background:${c}" aria-label="Colour ${c}" aria-pressed="${c===cur}" onclick="pickTeamColor(this)"></button>`).join('');
+  openModal('team-modal');
+  setTimeout(()=>document.getElementById('tm-name').focus(),50);
+}
+function pickTeamColor(btn){
+  document.querySelectorAll('#tm-colors .tm-color').forEach(b=>{ b.classList.toggle('on', b===btn); b.setAttribute('aria-pressed', b===btn); });
 }
