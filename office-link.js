@@ -6,13 +6,13 @@
    ═══════════════════════════════════════════════════════════════ */
 
 /* ───────── Admin: Office Buddy tab ───────── */
-const OB_URL = 'office/?v=15';
+const OB_URL = 'office/?v=16';
 let _obLoaded = false, _obQueue = [];
 
 function _obFrame(){ return document.getElementById('ob-frame'); }
 function openOffice(){
   const f = _obFrame(); if (!f) return;
-  if (!f.getAttribute('src')) f.setAttribute('src', OB_URL);
+  if (!f.getAttribute('src')) f.setAttribute('src', OB_URL + (_obView && _obView !== 'dashboard' ? '#go=' + _obView : ''));
 }
 function _obSend(msg){
   openOffice();
@@ -53,8 +53,9 @@ function admGo(key){
   if (key === 'dashboard') { showTab('admin-home'); admMark('dashboard'); return; }
   if (key === 'team')      { showTab('admin-team'); admMark('team'); return; }
   if (key === 'bookings')  { showTab('admin-schedule'); admMark('bookings'); return; }
+  _obView = key;
   showTab('admin-office'); admMark(key);
-  _obView = key; _obSend({ ob:'go', v:key });
+  _obSend({ ob:'go', v:key });
 }
 
 /* Money summary on the Dashboard (from Office Buddy) */

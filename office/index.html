@@ -1695,7 +1695,7 @@ async function enter(session){
  if(!USER&&window.top!==window.self){document.body.innerHTML='<div style="font-family:system-ui;padding:40px;text-align:center"><p>Please sign in to Appointly again.</p></div>';return}
  if(!USER){$("#boot").classList.remove("on");$("#auth").classList.add("on");return}
  $("#auth").classList.remove("on");$("#boot").classList.add("on");
- try{await load();route={v:OB_WANT||"dash",id:null,tab:"edit"};render();setSave("saved");schedule();if(recovering)pinModal();_obReady()}
+ try{await load();const hw=(location.hash.match(/go=(\w+)/)||[])[1];route={v:OB_WANT||(hw&&/^(jobs|quotes|invoices|agreements|clients|payments|sales|profile)$/.test(hw)?hw:"dash"),id:null,tab:"edit"};render();setSave("saved");schedule();if(recovering)pinModal();_obReady()}
  catch(e){console.error(e);toast("Couldn't load your data: "+(e.message||e))}
  $("#boot").classList.remove("on");
 }

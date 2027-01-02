@@ -678,3 +678,10 @@ function openTeamMember(id){
 function pickTeamColor(btn){
   document.querySelectorAll('#tm-colors .tm-color').forEach(b=>{ b.classList.toggle('on', b===btn); b.setAttribute('aria-pressed', b===btn); });
 }
+
+/* Phones: label each table cell with its column name (shown when tables stack into cards) */
+(function(){
+  const lab=t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((td,i)=>{ if(td.colSpan===1&&hs[i]&&td.dataset.label!==hs[i]) td.dataset.label=hs[i]; }));};
+  new MutationObserver(()=>document.querySelectorAll('.data-table').forEach(lab)).observe(document.body,{childList:true,subtree:true});
+})();

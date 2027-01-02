@@ -385,6 +385,7 @@ input[type=date]{color-scheme:dark}
 
 /* ═══ One platform: admin side menu (Appointly + Office Buddy) ═══ */
 .adm-side{display:none}
+@media (max-width:760px){body.is-admin .adm-side{display:none!important}}
 body.is-admin .adm-side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:240px;z-index:160;background:linear-gradient(180deg,#141414,#0b0b0b);border-right:1px solid var(--line);padding:22px 14px 18px}
 body.is-admin .adm-side::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--sun)}
 .adm-brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
@@ -430,3 +431,19 @@ body.ob-on #ob-frame{height:calc(100vh - 66px)!important;min-height:0!important}
 .badge{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted,#aaa)}
 .badge-ok{background:rgba(34,197,94,.15);color:#4ade80}
 #adm-team-body .acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+
+/* Phones: tables become stacked cards */
+@media (max-width:760px){
+  .data-table{min-width:0}
+  .data-table thead{display:none}
+  .data-table tbody tr{display:block;padding:12px 14px;border-top:1px solid var(--line)}
+  .data-table tbody tr:first-child{border-top:0}
+  .data-table td{display:flex;gap:12px;justify-content:space-between;align-items:center;border:0!important;padding:3px 0;font-size:.92rem;text-align:right}
+  .data-table td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-align:left;flex:0 0 auto}
+  .data-table td:first-child{font-weight:700;text-align:left;justify-content:flex-start}
+  .data-table td:first-child::before,.data-table td:last-child::before{content:none!important}
+  .data-table td:empty{display:none}
+  .data-table td[colspan]{display:block;text-align:left}
+  .data-table .acts{justify-content:flex-start;flex-wrap:wrap;margin-top:6px}
+  .data-table tr:hover td{background:none}
+}
