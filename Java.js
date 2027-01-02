@@ -68,7 +68,12 @@ function isSlotPast(ds,slot){
   if (ds > t) return false;
   return slotMinutes(slot) <= nowMinutes() + 15;   // need at least 15 min notice
 }
-function deptById(id){ return TEAM_ALL.find(d => d.id === Number(id)) || { id, name:'Team', spec:'', color:'#888' }; }
+function deptById(id){
+  const t = TEAM_ALL.find(d => d.id === Number(id)); if (t) return t;
+  // someone who was deleted from the Team: their old bookings keep the name they were booked under
+  const past = (S.appointments||[]).find(x => Number(x.departmentId) === Number(id) && x.departmentName);
+  return { id, name: past ? past.departmentName : 'Team', spec:'', color:'#888' };
+}
 function initials(name){ return String(name||'?').trim().split(/\s+/).map(p=>p[0]).slice(0,2).join('').toUpperCase() || '?'; }
 function normPhone(p){
   let d=String(p||'').replace(/\D/g,'');
@@ -660,7 +665,8 @@ function renderAdminTeam(){
     <td>${esc(t.spec||'')}</td>
     <td>${t.active?'<span class="badge badge-ok">Can be booked</span>':'<span class="badge">Switched off</span>'}</td>
     <td><div class="acts"><button class="btn btn-line btn-xs" onclick="openTeamMember(${Number(t.id)})">Edit</button>
-      <button class="btn btn-line btn-xs" onclick="toggleTeamMember(${Number(t.id)})">${t.active?'Switch off':'Switch on'}</button></div></td></tr>`).join('')
+      <button class="btn btn-line btn-xs" onclick="toggleTeamMember(${Number(t.id)})">${t.active?'Switch off':'Switch on'}</button>
+      <button class="btn btn-line btn-xs" style="color:#f87171;border-color:rgba(248,113,113,.45)" onclick="deleteTeamMember(${Number(t.id)})" aria-label="Delete ${esc(t.name)}">Delete</button></div></td></tr>`).join('')
     : '<tr><td colspan="5" class="fine">No team members yet.</td></tr>';
 }
 function openTeamMember(id){

@@ -569,3 +569,18 @@ async function toggleTeamMember(id){
   toast(t.active ? `${t.name} is switched off. Past bookings stay.` : `${t.name} can be booked again.`, 'success');
 }
 loadTeam(false);
+
+async function deleteTeamMember(id){
+  const t = TEAM_ALL.find(x=>x.id===id); if (!t) return;
+  if (t.active && DOCTORS.length <= 1) { toast('Keep at least one team member that can be booked.', 'warn'); return; }
+  const upcoming = (S.appointments||[]).filter(a => Number(a.departmentId)===id && a.status!=='cancelled' && a.date >= todayStr()).length;
+  const ok = await confirmDialog(`Delete ${t.name}?`,
+    (upcoming ? `${t.name} still has ${upcoming} upcoming booking${upcoming===1?'':'s'}. Those bookings stay in the diary under their name, so move or cancel them if needed. ` : 'Their past bookings stay in the diary under their name. ')
+    + 'This can\'t be undone. To stop bookings but keep them on the list, use Switch off instead.', 'Yes, delete');
+  if (!ok) return;
+  const { error } = await _supa.from('team_members').delete().eq('id', id);
+  if (error) { toast('Could not delete: ' + friendlyError(error), 'error'); return; }
+  await loadTeam(true);
+  renderAdminTeam(); _renderAdminAll();
+  toast(`${t.name} deleted.`, 'success');
+}
